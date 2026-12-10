@@ -13,3 +13,7 @@ ignore:
   - FONDATEUR.md
   - README.md
   - LICENSE
+
+manual-changelog:
+  filename: Vestiges/CHANGELOG.md
+  markup-type: markdown
