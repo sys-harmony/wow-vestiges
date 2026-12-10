@@ -1,0 +1,59 @@
+# Corrections de l'Atelier, lues par tools/gen_seeds.py.
+# Colle ce texte dans tools/corrections.txt (il remplace le contenu). Ne pas retoucher à la main.
+#   deplace ID X Y            nouvelle position (centièmes de pour cent de la carte)
+#   retire ID                 vestige supprimé
+#   ajout ID CARTE X Y T1 W1 C T2 W2   vestige créé dans l'Atelier
+deplace s00001 3164 6437   # Forêt d'Elwynn : Gare à l'ennemi rare
+deplace s00002 3807 8392   # Forêt d'Elwynn : Kobold en vue mais probablement un ennemi rare
+deplace s00003 6703 4269   # Forêt d'Elwynn : Gnoll en vue et puis peut-être un coffre ?
+deplace s00004 2919 8682   # Forêt d'Elwynn : Ennemi rare ?
+deplace s00005 4450 2616   # Marche de l'Ouest : Ennemi rare en vue
+deplace s00006 4596 3850   # Marche de l'Ouest : Défias ! et puis trésor ?
+deplace s00007 4255 7175   # Marche de l'Ouest : Défias en vue donc groupe ?
+deplace s00008 3771 3162   # Marche de l'Ouest : Peut-être un ennemi rare ?
+deplace s00009 4360 7870   # Marche de l'Ouest : Peut-être un ennemi élite ?
+deplace s00010 8667 5125   # Bois de la Pénombre : Araignée en vue mais probablement un ennemi rare
+deplace s00011 2473 3143   # Bois de la Pénombre : Cherchez un ennemi rare
+deplace s00012 3975 4763   # Dun Morogh : Cherchez un ennemi rare
+deplace s00013 3371 4067   # Dun Morogh : Ennemi rare ? et puis butin !
+deplace s00016 7053 5733   # Dun Morogh : Si seulement j'avais de la chance…
+deplace s00017 3540 1831   # Loch Modan : Ennemi rare ? et puis butin !
+deplace s00018 7828 5219   # Loch Modan : Araignée ?
+deplace s00019 7003 6625   # Loch Modan : Probablement un coffre cependant gare au trogg
+deplace s00020 5465 5285   # Teldrassil : Si seulement j'avais de la chance…
+deplace s00022 3769 4045   # Teldrassil : Ennemi rare ? mais prudence !
+deplace s00026 4053 4174   # Sombrivage : Peut-être un ennemi rare ? ou bien illusion ?
+deplace s00027 5500 3274   # Sombrivage : Ennemi rare ? mais prudence !
+deplace s00031 4796 7822   # Durotar : Ennemi rare ? mais prudence !
+deplace s00032 5890 5830   # Durotar : Probablement un ennemi rare mais patience !
+deplace s00033 3906 4629   # Durotar : Ennemi rare ?
+deplace s00034 5511 1003   # Durotar : Peut-être un ennemi élite ?
+deplace s00035 4711 7261   # Mulgore : Peut-être un ennemi rare ? et puis peut-être un trésor ?
+deplace s00036 3774 5101   # Clairières de Tirisfal : Ennemi rare ?
+deplace s00038 4632 3653   # Clairières de Tirisfal : Peut-être un fantôme ?
+deplace s00040 7480 6285   # Clairières de Tirisfal : Fantôme ?
+deplace s00041 3575 1398   # Forêt des Pins argentés : Peut-être un ennemi rare ?
+deplace s00042 6203 6418   # Forêt des Pins argentés : Probablement un ennemi rare
+deplace s00043 6063 7248   # Forêt des Pins argentés : Cherchez un ennemi rare
+deplace s00045 4740 1866   # Les Tarides : Probablement un ennemi rare
+deplace s00047 5363 4142   # Les Tarides : Ennemi élite ?
+deplace s00048 4474 5222   # Les Tarides : Cherchez un ennemi rare
+deplace s00050 6052 3285   # Les Tarides : Peut-être un ennemi élite ?
+deplace s00054 3737 5060   # Marche de l'Ouest : Visions d'un voyage…
+deplace s00055 4951 1259   # Loch Modan : Gare à la chute mortelle mais essayez le saut
+deplace s00056 4555 3421   # Les Tarides : Cherchez un passage caché et puis quête !
+deplace s00057 4557 1189   # Terres ingrates : Donjon ! mais si seulement j'avais un groupe…
+deplace s00058 2989 6248   # Désolace : Donjon en vue donc groupe ?
+deplace s00059 5213 7579   # Marécage d'Âprefange : Boss ! mais si seulement j'avais une clé…
+deplace s00062 5685 4714   # Marche de l'Ouest : Vue magnifique !
+deplace s00063 4812 4212   # Forêt d'Elwynn : Ah… le bon vieux temps
+deplace s00064 4329 6885   # Durotar : Visions de nostalgie…
+deplace s00065 4694 5248   # Dun Morogh : L'heure de la sieste
+deplace s00066 2591 4774   # Marche de l'Ouest : Si seulement j'avais une quête… mais essayez le murloc
+deplace s00067 2440 5820   # Forêt d'Elwynn : Si seulement j'avais de la nourriture…
+deplace s00069 1290 6590   # Clairières de Tirisfal : entrée de la cave de Shadowvale
+deplace s00070 4445 8788   # Bois de la Pénombre : Pas de lieu sûr en vue donc prudence !
+deplace s00071 6487 6985   # Forêt d'Elwynn : Cherchez un livre donc regarder en haut !
+deplace s00072 5964 5195   # Clairières de Tirisfal : Livre ?
+deplace s00075 6287 3650   # Les Tarides : Visions d'un livre…
+deplace s00076 1627 3885   # Bois de la Pénombre : Livre ? mais prudence !

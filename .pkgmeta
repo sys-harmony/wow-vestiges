@@ -1,0 +1,15 @@
+# BigWigs packager configuration.
+# Only the player addon is published. The Atelier, the tests and the tools stay in the repository.
+package-as: Vestiges
+
+move-folders:
+  Vestiges/Vestiges: Vestiges
+
+ignore:
+  - Vestiges_Atelier
+  - tests
+  - tools
+  - CURSEFORGE.md
+  - FONDATEUR.md
+  - README.md
+  - LICENSE

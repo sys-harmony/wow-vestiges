@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: |cff66ccffVestiges Atelier|r
+## Notes: Founder's workshop: place the Keeper's vestiges and export Seeds.lua. Not for players.
+## Notes-frFR: Atelier du fondateur : placez les vestiges du Gardien et exportez Seeds.lua. Pas pour les joueurs.
+## Author: sys-harmony
+## Version: 1.3.4
+## Dependencies: Vestiges
+## SavedVariables: VestigesAtelierDB
+
+Atelier.lua

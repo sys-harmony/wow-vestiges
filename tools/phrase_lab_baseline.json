@@ -1,0 +1,13 @@
+{
+ "version": "1.7.7",
+ "naturel_parmi_sensés": {
+  "English": 0.6513,
+  "Français": 0.3942,
+  "Deutsch": 0.3167,
+  "Español (AL/EU)": 0.3942,
+  "Português (BR)": 0.3942,
+  "Русский": 0.3167,
+  "한국어": 0.4829,
+  "繁體中文": 0.9911
+ }
+}
