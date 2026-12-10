@@ -10,6 +10,8 @@
 ## Notes-koKR: 다른 모험가들을 위해 세상에 메시지를 새기고, 그들의 흔적을 발견하세요.
 ## Notes-zhTW: 在世界中刻下訊息給其他冒險者，並發現他們留下的印記。
 ## Author: sys-harmony
+## X-Curse-Project-ID: 1836060
+## X-Wago-ID: mKOadENx
 ## Version: @project-version@
 ## SavedVariables: VestigesDB
 ## IconTexture: Interface\Icons\INV_Misc_Rune_01
