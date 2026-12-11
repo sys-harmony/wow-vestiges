@@ -27,7 +27,8 @@ Open an [issue](../../issues) with your Vestiges version, what you were doing, a
 | `Vestiges_Atelier/` | The founder's workshop, a second addon for placing the Keeper's vestiges. Not published |
 | `tests/` | Offline tests, run with Python and `lupa` (`python3 tests/run_tests.py`) |
 | `tools/` | Generators and phrase tools |
-| `FONDATEUR.md`, `CURSEFORGE.md` | Founder's guide and the CurseForge page text (in the repository only) |
+| `docs/development.md` | How the Keeper's vestiges are made and placed, and how to add words |
+| `docs/description.md` | The text of the CurseForge and Wago page, in English and French |
 | `.pkgmeta` | Packaging rules for the BigWigs packager |
 
 Releases are built and published by the [BigWigs packager](https://github.com/BigWigsMods/packager).

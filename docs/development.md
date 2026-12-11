@@ -1,65 +1,79 @@
-# Guide du fondateur — vestiges du Gardien
+# Developing Vestiges: the Keeper's vestiges
 
-Les vestiges du Gardien sont livrés avec l'addon. Ils évitent que les premiers joueurs trouvent une carte vide. Ils sont signés « Gardien des Vestiges » et ont une teinte bleu pâle.
+The Keeper's vestiges ship with the addon, so the first players never find an empty map. They are signed "Keeper of the Vestiges" and have a pale blue tint.
 
-- Ils ne passent jamais par le réseau.
-- Chaque joueur peut les réprouver : ils disparaissent alors pour lui seul.
-- Ils se retirent d'eux-mêmes dès que 3 vrais vestiges sont gravés à moins de 60 m. Les joueurs prennent ainsi le relais naturellement.
+- They never travel over the network.
+- Any player can disparage them: they then disappear for that player only.
+- They step aside on their own once 3 real vestiges are engraved within 60 yd. Players take over naturally.
 
-## Le pack de départ (déjà fait)
-`tools/gen_seeds.py` génère `Vestiges/Seeds.lua` à partir de données publiques croisées : 67 vestiges dans 20 zones (au plus 3 rares par zone). Chaque ligne du fichier indique sa source et son niveau de confiance :
-- **V (vérifié)** : coordonnées du client Forever (metabot.gg) confirmées par une seconde source, ou un lieu que deux guides placent au même endroit. 19 vestiges : 7 autour de Stormwind, 5 entrées de donjons, les 3 étapes vérifiées du sac de couchage et 4 clins d'œil.
-- **P (probable)** : une seule source, précise à environ 50 yards. Les phrases utilisent « ? » ou « Probablement » pour rester honnêtes.
+## The starter pack (done)
 
-Ces vestiges n'ont que des coordonnées de carte : l'addon les place lui-même, personne n'a besoin d'aller sur place. Pour corriger ou compléter le pack, modifie la liste `DATA` du générateur puis relance `python3 tools/gen_seeds.py`, ou passe par l'Atelier (qui importe le pack existant). **Les corrections faites en jeu ne sont jamais perdues** : le générateur relit `tools/corrections.txt` (déplacements, retraits, ajouts, par identifiant) à chaque exécution. Il refuse une correction visant un identifiant inconnu.
+`tools/gen_seeds.py` generates `Vestiges/Seeds.lua` from cross-checked public data: 67 vestiges in 20 zones (at most 3 rares per zone). Each line of the file states its source and its confidence level:
 
-**Recul automatique des rares et élites** : le générateur ne pose pas ces vestiges sur le lieu d'apparition du monstre. Il les avance de 35 m sur le chemin d'arrivée le plus probable, avec une direction pondérée qui mélange trois indices :
-- **Villages et relais de quêtes** (liste `HUBS`, jamais les portes des capitales) : ils attirent tous, les plus proches beaucoup plus fort.
-- **Routes probables** : faute de tracé disponible, le générateur relie chaque village à ses voisins les plus proches. La route ainsi approximée la plus proche (à moins de 400 m) attire le point.
-- **Bords de carte**, souvent montagnes ou côtes : à moins de 250 m, ils repoussent le point.
+- **V (verified)**: coordinates from the Forever client (metabot.gg) confirmed by a second source, or a place two guides put at the same spot. 19 vestiges: 7 around Stormwind, 5 dungeon entrances, the 3 verified steps of the sleeping bag and 4 winks.
+- **P (probable)**: a single source, accurate to about 50 yd. Their phrases use "?" or "Likely" to stay honest.
 
-On lit ainsi « Gare à l'ennemi rare » vers 45 m du monstre, avant qu'il n'attaque. Le commentaire de chaque ligne de `Seeds.lua` indique les indices utilisés. Un `/vga move` fait en jeu remplace toujours ce recul : tu n'as qu'à corriger les cas qui tombent mal (eau, falaise, autre camp).
+These vestiges only have map coordinates: the addon places them itself, nobody has to go there. To fix or extend the pack, edit the `DATA` list of the generator and run `python3 tools/gen_seeds.py` again, or use the Atelier (which imports the existing pack). **Corrections made in game are never lost**: the generator reads `tools/corrections.txt` (moves, removals, additions, by identifier) on every run. It refuses a correction aimed at an unknown identifier.
 
-**Identifiants figés** : chaque entrée du générateur porte son identifiant (`s00001`…). Ne jamais renuméroter ni réutiliser un identifiant (liste `RETIRED`), sinon les votes et découvertes des joueurs se retrouvent sur le mauvais vestige. Une nouvelle entrée prend un nouvel identifiant.
+**Rares and elites are moved back automatically**: the generator does not put these vestiges on the monster's spawn point. It moves them 35 yd out along the most likely way in, in a weighted direction that mixes three clues:
 
-Exclus volontairement : les rares à plusieurs points d'apparition, et les lieux sans coordonnées fiables pour Forever (Hogger, Mor'Ladim).
+- **Villages and quest hubs** (the `HUBS` list, never the gates of a capital): they all pull, the closest ones much harder.
+- **Likely roads**: with no road data available, the generator links each village to its nearest neighbours. The closest of these approximate roads (within 400 yd) pulls the point.
+- **Map edges**, often mountains or coasts: within 250 yd, they push the point away.
 
-## Installation (toi seul)
-Copie `Vestiges` **et** `Vestiges_Atelier` dans `Interface/AddOns`. L'Atelier n'est jamais publié : le fichier `.pkgmeta` l'exclut du paquet CurseForge.
+Players thus read "Be wary of the rare enemy" about 45 yd from the monster, before it attacks. The comment on each line of `Seeds.lua` lists the clues used. A `/vga move` made in game always overrides this: only the cases that land badly (water, cliff, the other faction's camp) need fixing.
 
-## Le circuit
-1. **Placer** : rends-toi sur place, tape `/vga`, compose la phrase et grave. Le vestige apparaît aussitôt, comme le verront les joueurs. L'Atelier te prévient si un autre vestige du Gardien est à moins de 40 m.
-2. **Vérifier** : `/vga check` signale les vestiges trop proches, les doublons, les zones trop chargées (plus de 12) et les phrases invalides.
-3. **Corriger** : un vestige est mal placé (un rare dont le point tombe dans une maison, par exemple) ? Va te mettre à l'endroit logique : sur le chemin d'approche, hors de portée des monstres agressifs. Tape `/vga move N` (ou `/vga move` seul pour le vestige le plus proche) : il vient se poser **sous tes pieds, en une seule étape**, avec son identifiant et sa phrase. La fenêtre de découverte s'ouvre aussitôt, ce qui te confirme la position. Un faux pas ? `/vga undo`. Au-delà de 300 m, l'Atelier refuse (numéro probablement faux). Le rayon de déclenchement reste de 10 m pour tous les vestiges, ceux du Gardien comme ceux des joueurs.
-4. **Repasser** : `/vga next` pose un point de navigation sur chaque vestige, l'un après l'autre. Relis-les sur place, à froid. `/vga del N` supprime un vestige. `/vga undo` annule la dernière action (gravure, déplacement ou suppression).
-5. **Exporter** : `/vga export` ouvre une fenêtre. Fais Ctrl+A puis Ctrl+C, et remplace tout le contenu de `Vestiges/Seeds.lua` par ce texte. Sans retouche. Ensuite, `/vga corrections` ouvre une seconde fenêtre : colle son contenu dans `tools/corrections.txt` (il remplace l'ancien).
-6. **Publier** : ajoute `Seeds.lua` à un commit, monte la version de l'addon, et le packager fait le reste.
+**Frozen identifiers**: each entry of the generator carries its identifier (`s00001`…). Never renumber or reuse an identifier (the `RETIRED` list), or the players' votes and discoveries end up on the wrong vestige. A new entry takes a new identifier.
 
-Les identifiants (`s00001`, `s00002`…) ne sont jamais réutilisés, même après une suppression. Une mise à jour du pack ne casse donc pas les votes déjà donnés par les joueurs.
+Left out on purpose: rares with several spawn points, and places with no reliable coordinates for Forever (Hogger, Mor'Ladim).
 
-## Ce qui fait un bon vestige du Gardien
-Un vestige du Gardien doit **apprendre quelque chose** au joueur, ou lui **faire lever les yeux**. Sinon il vaut mieux ne rien mettre.
+## Setup (maintainer only)
 
-| Type de lieu | Exemples de phrases |
+Copy `Vestiges` **and** `Vestiges_Atelier` into `Interface/AddOns`. The Atelier is never published: `.pkgmeta` keeps it out of the package.
+
+## The workflow
+
+1. **Place**: go to the spot, type `/vga`, compose the phrase and engrave. The vestige appears at once, as players will see it. The Atelier warns you when another Keeper's vestige is within 40 yd.
+2. **Check**: `/vga check` reports vestiges too close together, duplicates, crowded zones (more than 12) and invalid phrases.
+3. **Fix**: a vestige is badly placed (a rare whose point falls inside a house, for example)? Stand at the logical spot: on the way in, out of reach of aggressive monsters. Type `/vga move N` (or `/vga move` alone for the nearest vestige): it lands **under your feet, in a single step**, with its identifier and its phrase. The discovery window opens at once, which confirms the position. A misstep? `/vga undo`. Beyond 300 yd, the Atelier refuses (probably a wrong number). The trigger radius stays 10 yd for every vestige, the Keeper's and the players' alike.
+4. **Review**: `/vga next` sets a waypoint on each vestige, one after the other. Read them again on the spot, with fresh eyes. `/vga del N` deletes a vestige. `/vga undo` cancels the last action (engraving, move or deletion).
+5. **Export**: `/vga export` opens a window. Press Ctrl+A then Ctrl+C, and replace the whole content of `Vestiges/Seeds.lua` with that text, untouched. Then `/vga corrections` opens a second window: paste its content into `tools/corrections.txt` (it replaces the old one).
+6. **Publish**: commit `Seeds.lua`, add the version to `Vestiges/CHANGELOG.md`, tag it, and the packager does the rest.
+
+Identifiers (`s00001`, `s00002`…) are never reused, even after a deletion. Updating the pack therefore never breaks the votes players have already cast.
+
+## What makes a good Keeper's vestige
+
+A Keeper's vestige must **teach the player something**, or **make them look up**. Otherwise, better to place nothing.
+
+| Kind of place | Example phrases |
 |---|---|
-| Raccourci ou passage peu visible | « Cherchez un passage caché », « Raccourci ! » |
-| Élite ou patrouille sur une route de quête | « Gare à la patrouille », « Ennemi élite en vue mais essayez le détour » |
-| Chute mortelle, falaise trompeuse | « Gare à la chute mortelle » |
-| Point de vue remarquable | « Vue magnifique ! », « Ah… le voyage » |
-| Lieu sûr pour se reposer près d'une zone dure | « Lieu sûr ? », « L'heure du repos » |
-| Coffre ou trésor bien caché (pas trop près) | « Cherchez : regarder en haut », « Peut-être un trésor ? » |
-| Endroit où tout le monde meurt la première fois | « Ici reposait un imbécile », « Si seulement j'avais de la patience… » |
-| Clin d'œil nostalgique | « Ah… le bon vieux temps », « Visions de : murloc… » |
+| Shortcut or hard-to-see passage | "Seek a hidden passage", "Shortcut!" |
+| Elite or patrol on a quest route | "Be wary of the patrol", "Elite enemy ahead but try going around" |
+| Deadly fall, treacherous cliff | "Be wary of the deadly fall" |
+| Remarkable view | "Beautiful view!", "Ahh, the journey..." |
+| Safe spot to rest near a hard area | "Safe spot?", "Time for resting" |
+| Well-hidden chest or treasure (not too close) | "Seek: try looking up", "Could this be a treasure?" |
+| Where everyone dies the first time | "Here lay a fool", "If only I had patience..." |
+| Nostalgic wink | "Ahh, the good old days...", "Visions of murloc..." |
 
-### Règles d'or
-- **Vérifié sur place, dans la version actuelle.** Forever change le monde : on ne place jamais un vestige de mémoire.
-- **20 à 30 vestiges pour les zones de départ**, puis 5 à 8 par zone. Moins, mais mieux.
-- **Au moins 40 m entre deux vestiges**, et jamais devant un PNJ de quête ou une boîte aux lettres, là où tout le monde s'arrête.
-- **Varie les formules** : jamais deux fois la même phrase, et un mélange d'aide, d'humour et de contemplation.
-- **Aucun spoil** de quête ou d'histoire importante : le but est d'aider à découvrir, pas de tout dévoiler.
+### Golden rules
 
-## Laboratoire des phrases
+- **Checked on the spot, in the current version.** Forever changes the world: never place a vestige from memory.
+- **20 to 30 vestiges for the starting zones**, then 5 to 8 per zone. Fewer, but better.
+- **At least 40 yd between two vestiges**, and never in front of a quest giver or a mailbox, where everyone stops.
+- **Vary the templates**: never the same phrase twice, and a mix of help, humour and contemplation.
+- **No spoilers** of quests or major story: the point is to help players discover, not to give everything away.
 
-`python3 tools/phrase_lab.py` rend chaque morceau de phrase (15 formules × chaque mot) dans les 8 langues du client avec le code de l'addon, lance les contrôles automatiques (ponctuation de chaque langue, élision, liaisons, mots en double…), note chaque morceau (Naturel, Acceptable, Bancal) et écrit `tools/phrase_lab.xlsx` : résumé, une feuille par langue, vestiges du Gardien dans toutes les langues, contrôles, mots manquants, méthode. Les règles de notation sont en tête du script. Le relancer après chaque changement de mots ou de formules pour comparer les chiffres. Un mot ajouté sans classe dans le script arrête l'outil : lui donner sa classe.
+## The phrase lab
 
-**Ajouter un mot** : `MORE_WORDS` dans `Locales.lua` (index dans le bloc de sa catégorie), sa traduction dans chaque langue de `Translations.lua`, sa fiche de grammaire dans `Grammar.lua` (anglais : rien pour un nom dénombrable, `m` sans article, `t` toujours avec « the » ; français, espagnol, portugais, allemand : genre et marques, voir l'en-tête de chaque langue), sa classe dans `tools/phrase_lab.py`. Puis relancer les tests et le laboratoire.
+`python3 tools/phrase_lab.py` renders every phrase fragment (15 templates × every word) in the 8 client languages with the addon's own code, runs the automatic checks (each language's punctuation, elision, conjunctions, repeated words…), grades each fragment (Natural, Acceptable, Awkward) and writes `tools/phrase_lab.xlsx`: summary, one sheet per language, the Keeper's vestiges in every language, checks, missing words, method. The grading rules are at the top of the script. Run it again after every change to words or templates and compare the figures. A word added without a class in the script stops the tool: give it its class.
+
+**Adding a word**: `MORE_WORDS` in `Locales.lua` (index within its category's block), its translation in each language of `Translations.lua`, its grammar card in `Grammar.lua` (English: nothing for a countable noun, `m` for no article, `t` for always "the"; French, Spanish, Portuguese, German: gender and markers, see the header of each language), its class in `tools/phrase_lab.py`. Then run the tests and the lab again.
+
+## Checking
+
+```sh
+pip install lupa              # once
+python3 tests/run_tests.py    # offline tests of the addon's code
+```
