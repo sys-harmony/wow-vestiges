@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.3 (2026-12-11)
+
+- New Keeper vestige in Dustwallow Marsh, at the entrance of Bloodfen Burrow: *"Cave ahead but if only I had a quest..."*. With the bridge in Swamp of Sorrows and the waterfall in the Hinterlands, the three clues of Cortello's Riddle now each have their vestige.
+- The Darkshore library book vestige now points the right way: the Nar'thalas Almanac lies down the stairs of the Ruins of Mathystra. It reads *"Try looking down and then seek a book"*.
+- Four Keeper vestiges moved to their exact spot, checked in game: Thandol Span (Arathi Highlands), the Hinterlands waterfall, the Scholomance entrance (Western Plaguelands) and the Darkshore book.
+
 ## 1.8.2 (2026-12-10)
 
 - The Swamp of Sorrows vestige now sits on the ornate bridge, right above the clue of Cortello's Riddle, and says what it is: *"If only I had a quest... but try looking down"*. The clue only matters with the quest in hand.

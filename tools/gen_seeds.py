@@ -163,8 +163,8 @@ DATA = [
         "wowhandbook.com library books (Forever)", ("?", "book")),
     ("s00073", "Silverpine Forest", "Library book: Ataeric, On Arcane Curiosities (The Sepulcher)", 43.4, 41.2, "book", "P",
         "wowhandbook.com library books (Forever)", ("seek", "book")),
-    ("s00074", "Darkshore", "Library book: Nar'thalas Almanac, Vol. 74 (Ruins of Mathystra, third landing)", 59.6, 22.2, "book", "P",
-        "wowhandbook.com library books (Forever)", ("seek", "book", "therefore", "!", "looking up")),
+    ("s00074", "Darkshore", "Library book: Nar'thalas Almanac, Vol. 74 (Ruins of Mathystra, down the stairs)", 59.6, 22.2, "book", "P",
+        "wowhandbook.com library books (Forever) + founder in game (down the stairs)", ("try", "looking down", "and then", "seek", "book")),
     ("s00075", "The Barrens", "Library book: Baxtan, On Destructive Magics (Ratchet, engineering building)", 62.7, 36.3, "book", "P",
         "wowhandbook.com library books (Forever)", ("visions", "book")),
     ("s00076", "Duskwood", "Library book: Crimes Against Anatomy", 16.6, 28.5, "book", "P",
@@ -172,6 +172,9 @@ DATA = [
     ("s00077", "Teldrassil", "Deadly fall spot chosen by the founder (was the Aldrassil ramp)", 71.8, 52.5, "danger", "P",
         "classicdb.ch (Gilshalan, base of the ramp) + warcrafttavern.com (Shadowglen fall hotspot)",
         ("wary", "deadly fall")),
+    # v1.8.3: second clue of Cortello's Riddle, so the three steps of the chain are covered
+    ("s00078", "Dustwallow Marsh", "Cortello's Riddle: Musty Scroll in Bloodfen Burrow (quest needed)", 34.2, 63.5, "secret", "P",
+        "warcraft.wiki.gg (Cortello's Riddle quest chain) + founder in game", ("ahead", "cave", "but", "ifonly", "quest")),
 ]
 
 # Retired ids: never reuse them (players may have votes/discoveries on them).

@@ -7,7 +7,7 @@ Les vestiges du Gardien sont livrés avec l'addon. Ils évitent que les premiers
 - Ils se retirent d'eux-mêmes dès que 3 vrais vestiges sont gravés à moins de 60 m. Les joueurs prennent ainsi le relais naturellement.
 
 ## Le pack de départ (déjà fait)
-`tools/gen_seeds.py` génère `Vestiges/Seeds.lua` à partir de données publiques croisées : 66 vestiges dans 20 zones (au plus 3 rares par zone). Chaque ligne du fichier indique sa source et son niveau de confiance :
+`tools/gen_seeds.py` génère `Vestiges/Seeds.lua` à partir de données publiques croisées : 67 vestiges dans 20 zones (au plus 3 rares par zone). Chaque ligne du fichier indique sa source et son niveau de confiance :
 - **V (vérifié)** : coordonnées du client Forever (metabot.gg) confirmées par une seconde source, ou un lieu que deux guides placent au même endroit. 19 vestiges : 7 autour de Stormwind, 5 entrées de donjons, les 3 étapes vérifiées du sac de couchage et 4 clins d'œil.
 - **P (probable)** : une seule source, précise à environ 50 yards. Les phrases utilisent « ? » ou « Probablement » pour rester honnêtes.
 

@@ -39,13 +39,16 @@ deplace s00045 4740 1866   # Les Tarides : Probablement un ennemi rare
 deplace s00047 5363 4142   # Les Tarides : Ennemi élite ?
 deplace s00048 4474 5222   # Les Tarides : Cherchez un ennemi rare
 deplace s00050 6052 3285   # Les Tarides : Peut-être un ennemi élite ?
+deplace s00051 4500 9286   # Hautes-terres d'Arathi : Essayez le saut et puis regarder en bas !
 deplace s00052 2244 4863   # Marais des Chagrins : Rien à voir ! et pourtant regarder en bas !
+deplace s00053 8053 4726   # Les Hinterlands : Essayez le saut donc secret ?
 deplace s00054 3737 5060   # Marche de l'Ouest : Visions d'un voyage…
 deplace s00055 4951 1259   # Loch Modan : Gare à la chute mortelle mais essayez le saut
 deplace s00056 4555 3421   # Les Tarides : Cherchez un passage caché et puis quête !
 deplace s00057 4557 1189   # Terres ingrates : Donjon ! mais si seulement j'avais un groupe…
 deplace s00058 2989 6248   # Désolace : Donjon en vue donc groupe ?
 deplace s00059 5213 7579   # Marécage d'Âprefange : Boss ! mais si seulement j'avais une clé…
+deplace s00060 6982 7366   # Maleterres de l’ouest : Peut-être un donjon ? ou bien illusion ?
 deplace s00062 5685 4714   # Marche de l'Ouest : Vue magnifique !
 deplace s00063 4812 4212   # Forêt d'Elwynn : Ah… le bon vieux temps
 deplace s00064 4329 6885   # Durotar : Visions de nostalgie…
@@ -55,5 +58,6 @@ deplace s00067 2440 5820   # Forêt d'Elwynn : Si seulement j'avais de la nourri
 deplace s00070 4445 8788   # Bois de la Pénombre : Pas de lieu sûr en vue donc prudence !
 deplace s00071 6487 6985   # Forêt d'Elwynn : Cherchez un livre donc regarder en haut !
 deplace s00072 5964 5195   # Clairières de Tirisfal : Livre ?
+deplace s00074 5955 2222   # Sombrivage : Cherchez un livre donc regarder en haut !
 deplace s00075 6287 3650   # Les Tarides : Visions d'un livre…
 deplace s00076 1627 3885   # Bois de la Pénombre : Livre ? mais prudence !
