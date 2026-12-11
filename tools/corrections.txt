@@ -39,6 +39,7 @@ deplace s00045 4740 1866   # Les Tarides : Probablement un ennemi rare
 deplace s00047 5363 4142   # Les Tarides : Ennemi élite ?
 deplace s00048 4474 5222   # Les Tarides : Cherchez un ennemi rare
 deplace s00050 6052 3285   # Les Tarides : Peut-être un ennemi élite ?
+deplace s00052 2244 4863   # Marais des Chagrins : Rien à voir ! et pourtant regarder en bas !
 deplace s00054 3737 5060   # Marche de l'Ouest : Visions d'un voyage…
 deplace s00055 4951 1259   # Loch Modan : Gare à la chute mortelle mais essayez le saut
 deplace s00056 4555 3421   # Les Tarides : Cherchez un passage caché et puis quête !
@@ -51,7 +52,6 @@ deplace s00064 4329 6885   # Durotar : Visions de nostalgie…
 deplace s00065 4694 5248   # Dun Morogh : L'heure de la sieste
 deplace s00066 2591 4774   # Marche de l'Ouest : Si seulement j'avais une quête… mais essayez le murloc
 deplace s00067 2440 5820   # Forêt d'Elwynn : Si seulement j'avais de la nourriture…
-deplace s00069 1290 6590   # Clairières de Tirisfal : entrée de la cave de Shadowvale
 deplace s00070 4445 8788   # Bois de la Pénombre : Pas de lieu sûr en vue donc prudence !
 deplace s00071 6487 6985   # Forêt d'Elwynn : Cherchez un livre donc regarder en haut !
 deplace s00072 5964 5195   # Clairières de Tirisfal : Livre ?

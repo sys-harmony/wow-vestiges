@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.2 (2026-12-10)
+
+- The Swamp of Sorrows vestige now sits on the ornate bridge, right above the clue of Cortello's Riddle, and says what it is: *"If only I had a quest... but try looking down"*. The clue only matters with the quest in hand.
+- The Teldrassil deadly fall vestige moved away from the ramp of Aldrassil. The addon cannot tell the top of the ramp from the ground below it, so the warning showed up at the foot of the tree too.
+
 ## 1.8.1 (2026-12-10)
 
 - Seven Keeper vestiges moved to their exact spot, checked in game: four in Tirisfal Glades (including the library book in Brill) and three in Silverpine Forest.

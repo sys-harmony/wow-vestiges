@@ -121,7 +121,7 @@ DATA = [
     ("s00051", "Arathi Highlands", "Thandol Span: letter under the bridge", 44, 93, "secret", "P", C,
         ("try", "jumping", "and then", "!", "looking down")),
     ("s00052", "Swamp of Sorrows", "Riddle clue under the ornate bridge", 22, 48, "secret", "P", C,
-        ("!", "nothing to see", "and yet", "!", "looking down")),
+        ("ifonly", "quest", "but", "try", "looking down")),
     ("s00053", "The Hinterlands", "Riddle clue: waterfall jump", 80, 47, "secret", "P", C,
         ("try", "jumping", "therefore", "?", "secret")),
     # v1.3.2: Forever secrets (two sources each) and dungeon entrances -----------
@@ -152,7 +152,7 @@ DATA = [
         "wowhandbook.com (Forever)", ("ifonly", "food")),
     ("s00068", "Wetlands", "The Drunken Dwarf: hidden tavern above Dun Algaz", 53.0, 79.6, "secret", "P",
         "wowhandbook.com + lostwow.com (Forever)", ("praise", "summit")),
-    ("s00069", "Tirisfal Glades", "Shadowvale cellar: the Whispering Horror", 9.4, 59.9, "secret", "P",
+    ("s00069", "Tirisfal Glades", "Shadowvale cellar entrance (Whispering Horror inside)", 12.9, 65.9, "secret", "P",
         "wowhandbook.com (Forever)", ("try", "looking down", "but", "wary", "monster")),
     ("s00070", "Duskwood", "South road to Stranglethorn Vale (level 30+ zone ahead)", 45.5, 79.2, "danger", "P",
         "wowhandbook.com (road point, Forever)", ("no", "safe spot", "therefore", "!", "caution")),
@@ -169,7 +169,7 @@ DATA = [
         "wowhandbook.com library books (Forever)", ("visions", "book")),
     ("s00076", "Duskwood", "Library book: Crimes Against Anatomy", 16.6, 28.5, "book", "P",
         "wowhandbook.com library books (Forever)", ("?", "book", "but", "!", "caution")),
-    ("s00077", "Teldrassil", "Aldrassil ramp: falls from the tree kill many new night elves", 58.0, 42.0, "danger", "P",
+    ("s00077", "Teldrassil", "Deadly fall spot chosen by the founder (was the Aldrassil ramp)", 71.8, 52.5, "danger", "P",
         "classicdb.ch (Gilshalan, base of the ramp) + warcrafttavern.com (Shadowglen fall hotspot)",
         ("wary", "deadly fall")),
 ]

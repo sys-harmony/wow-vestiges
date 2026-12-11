@@ -47,7 +47,7 @@ ns.SEEDS = {
     { id = "s00048", map = 1413, x = 4474, y = 5222, t1 = 12, w1 = 10, c = 0, t2 = 0, w2 = 0 }, -- P | The Barrens | Geopriest Gukk'rok: lfcarry.com | corrected in game
     { id = "s00050", map = 1413, x = 6052, y = 3285, t1 = 5, w1 = 9, c = 0, t2 = 0, w2 = 0 }, -- P | The Barrens | Swiftmane: lfcarry.com | corrected in game
     { id = "s00051", map = 1417, x = 4400, y = 9300, t1 = 4, w1 = 47, c = 1, t2 = 9, w2 = 59 }, -- P | Arathi Highlands | Thandol Span: letter under the bridge: classicdb.ch player notes (Classic position, check in Forever)
-    { id = "s00052", map = 1435, x = 2200, y = 4800, t1 = 9, w1 = 91, c = 10, t2 = 9, w2 = 59 }, -- P | Swamp of Sorrows | Riddle clue under the ornate bridge: classicdb.ch player notes (Classic position, check in Forever)
+    { id = "s00052", map = 1435, x = 2244, y = 4863, t1 = 6, w1 = 41, c = 2, t2 = 4, w2 = 59 }, -- P | Swamp of Sorrows | Riddle clue under the ornate bridge: classicdb.ch player notes (Classic position, check in Forever) | corrected in game
     { id = "s00053", map = 1425, x = 8000, y = 4700, t1 = 4, w1 = 47, c = 3, t2 = 10, w2 = 70 }, -- P | The Hinterlands | Riddle clue: waterfall jump: classicdb.ch player notes (Classic position, check in Forever)
     { id = "s00054", map = 1436, x = 3737, y = 5060, t1 = 7, w1 = 86, c = 0, t2 = 0, w2 = 0 }, -- V | Westfall | Alexston Farmstead: burned remains (Cozy Sleeping Bag): method.gg (/way #1436) + leprestore.com | corrected in game
     { id = "s00055", map = 1432, x = 4951, y = 1259, t1 = 3, w1 = 61, c = 2, t2 = 4, w2 = 47 }, -- V | Loch Modan | Stonewrought Dam: carved figurine on a ledge: warcrafttavern.com (Forever) + dotesports.com | corrected in game
@@ -64,7 +64,7 @@ ns.SEEDS = {
     { id = "s00066", map = 1436, x = 2591, y = 4774, t1 = 6, w1 = 41, c = 2, t2 = 4, w2 = 3 }, -- P | Westfall | Captain Sander's Hidden Treasure: footlocker by the anchor: wowhandbook.com + gamer.org (Forever) | corrected in game
     { id = "s00067", map = 1429, x = 2440, y = 5820, t1 = 6, w1 = 45, c = 0, t2 = 0, w2 = 0 }, -- P | Elwynn Forest | Applejack Still by Thunder Falls (4 Shiny Red Apples): wowhandbook.com (Forever) | corrected in game
     { id = "s00068", map = 1437, x = 5300, y = 7960, t1 = 11, w1 = 74, c = 0, t2 = 0, w2 = 0 }, -- P | Wetlands | The Drunken Dwarf: hidden tavern above Dun Algaz: wowhandbook.com + lostwow.com (Forever)
-    { id = "s00069", map = 1420, x = 1290, y = 6590, t1 = 4, w1 = 59, c = 2, t2 = 3, w2 = 2 }, -- P | Tirisfal Glades | Shadowvale cellar: the Whispering Horror: wowhandbook.com (Forever) | corrected in game
+    { id = "s00069", map = 1420, x = 1290, y = 6590, t1 = 4, w1 = 59, c = 2, t2 = 3, w2 = 2 }, -- P | Tirisfal Glades | Shadowvale cellar entrance (Whispering Horror inside): wowhandbook.com (Forever)
     { id = "s00070", map = 1431, x = 4445, y = 8788, t1 = 2, w1 = 68, c = 3, t2 = 9, w2 = 55 }, -- P | Duskwood | South road to Stranglethorn Vale (level 30+ zone ahead): wowhandbook.com (road point, Forever) | corrected in game
     { id = "s00071", map = 1429, x = 6487, y = 6985, t1 = 12, w1 = 93, c = 3, t2 = 9, w2 = 58 }, -- P | Elwynn Forest | Library book: Archmage Theocritus' Research Journal (Tower of Azora): wowhandbook.com library books (Forever) | corrected in game
     { id = "s00072", map = 1420, x = 5964, y = 5195, t1 = 10, w1 = 93, c = 0, t2 = 0, w2 = 0 }, -- P | Tirisfal Glades | Library book: The Apothecary's Metaphysical Primer (Brill): wowhandbook.com library books (Forever) | corrected in game
@@ -72,7 +72,7 @@ ns.SEEDS = {
     { id = "s00074", map = 1439, x = 5960, y = 2220, t1 = 12, w1 = 93, c = 3, t2 = 9, w2 = 58 }, -- P | Darkshore | Library book: Nar'thalas Almanac, Vol. 74 (Ruins of Mathystra, third landing): wowhandbook.com library books (Forever)
     { id = "s00075", map = 1413, x = 6287, y = 3650, t1 = 7, w1 = 93, c = 0, t2 = 0, w2 = 0 }, -- P | The Barrens | Library book: Baxtan, On Destructive Magics (Ratchet, engineering building): wowhandbook.com library books (Forever) | corrected in game
     { id = "s00076", map = 1431, x = 1627, y = 3885, t1 = 10, w1 = 93, c = 2, t2 = 9, w2 = 55 }, -- P | Duskwood | Library book: Crimes Against Anatomy: wowhandbook.com library books (Forever) | corrected in game
-    { id = "s00077", map = 1438, x = 5800, y = 4200, t1 = 3, w1 = 61, c = 0, t2 = 0, w2 = 0 }, -- P | Teldrassil | Aldrassil ramp: falls from the tree kill many new night elves: classicdb.ch (Gilshalan, base of the ramp) + warcrafttavern.com (Shadowglen fall hotspot)
+    { id = "s00077", map = 1438, x = 7180, y = 5250, t1 = 3, w1 = 61, c = 0, t2 = 0, w2 = 0 }, -- P | Teldrassil | Deadly fall spot chosen by the founder (was the Aldrassil ramp): classicdb.ch (Gilshalan, base of the ramp) + warcrafttavern.com (Shadowglen fall hotspot)
 }
 -- Retired ids: never shipped again. The Atelier drops them from its saved copy.
 ns.SEEDS_RETIRED = { s00014 = true, s00015 = true, s00023 = true, s00024 = true, s00025 = true, s00029 = true, s00030 = true, s00037 = true, s00039 = true, s00044 = true, s00049 = true, }
