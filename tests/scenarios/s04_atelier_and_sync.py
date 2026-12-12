@@ -2,7 +2,7 @@
 from harness import Client, ROOT, check, network_step
 import pathlib, sys
 
-print("18. Atelier: deplacer, annuler, corrections, generateur")
+print("18. Atelier: move, undo, corrections, generator")
 import importlib.util, tempfile, contextlib, io
 spec = importlib.util.spec_from_file_location("gen_seeds", ROOT.parent / "tools" / "gen_seeds.py")
 gen = importlib.util.module_from_spec(spec); spec.loader.exec_module(gen)
@@ -34,10 +34,10 @@ check(F.eval("VestigesAtelierDB.seeds[1].y") != old_y, "move without a number ta
 F.run(f"SIM.pos.x = {wx_ + 600}; SIM.prints = {{}}")
 F.run("SlashCmdList.VESTIGESATELIER('move 1')")
 msg = "\n".join(F.lua.globals().SIM.prints.values())
-check("Trop loin" in msg and not F.errors(), "move refuses a vestige 600 yd away (probably a wrong number)")
+check("Too far" in msg and not F.errors(), "move refuses a vestige 600 yd away (probably a wrong number)")
 F.run(f"SIM.pos.x = {wx_ + 600}; SIM.pos.y = {wy_}")
 
-# suppression, ajout, then the corrections file round-trips through the generator
+# deletion, addition, then the corrections file round-trips through the generator
 F.run("SlashCmdList.VESTIGESATELIER('del 2')")
 F.run("SIM.pos.x = 700; SIM.pos.y = -8000")
 F.run("""
@@ -49,7 +49,7 @@ VestigesAPI.OpenComposer = orig
 F.eval("_PLACE(9, 70, 0, 0, 0)")
 new_id = F.eval("VestigesAtelierDB.seeds[#VestigesAtelierDB.seeds].id")
 corr = F.eval("VestigesAtelier_BuildCorrections()")
-check("deplace s00001 " in corr and "retire s00002" in corr and f"ajout {new_id} " in corr,
+check("move s00001 " in corr and "remove s00002" in corr and f"add {new_id} " in corr,
       "corrections text lists the move, the removal and the addition")
 tmp = pathlib.Path(tempfile.mkdtemp())
 (tmp / "corrections.txt").write_text(corr, encoding="utf-8")
@@ -72,7 +72,7 @@ check(count == n_before, f"same number of vestiges (-1 removed, +1 added) ({coun
 with contextlib.redirect_stdout(io.StringIO()):
     gen.main(tmp / "corrections.txt", tmp / "Seeds2.lua")
 check((tmp / "Seeds2.lua").read_text(encoding="utf-8") == out_src, "generator output is deterministic")
-(tmp / "bad.txt").write_text("deplace s09999 100 100\n", encoding="utf-8")
+(tmp / "bad.txt").write_text("move s09999 100 100\n", encoding="utf-8")
 try:
     with contextlib.redirect_stdout(io.StringIO()):
         gen.main(tmp / "bad.txt", tmp / "Seeds3.lua")
@@ -116,7 +116,7 @@ check(ST.eval("VestigesAtelierDB.added['s09000']") == True and ST.eval("NS.seeds
 ST.run("SIM.pos.x = 700; SIM.pos.y = -8000; SIM.prints = {}; SlashCmdList.VESTIGESATELIER('go s00002')")
 check(ST.eval("VestigesAtelierDB.tour") == 2, "commands accept a stable id (go s00002)")
 ST.run("SIM.prints = {}; SlashCmdList.VESTIGESATELIER('move s99999')")
-check("Aucun vestige s99999" in "\n".join(ST.lua.globals().SIM.prints.values()) and not ST.errors(), "unknown id: clear message")
+check("No vestige s99999" in "\n".join(ST.lua.globals().SIM.prints.values()) and not ST.errors(), "unknown id: clear message")
 # a forged author cannot smuggle WoW escape codes (icons, colors, links)
 XS = Client("Xss", seed=190)
 for evil in ["|TInterface\\Icons\\X:500|t-Realm", "|cffff0000Fake|r-Realm", "|Hitem:1|h[x]|h-Realm", "Bad\tName-Realm"]:

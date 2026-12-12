@@ -152,7 +152,7 @@ SIM.prints = {}
 """)
 AT2.eval("_PLACE(9, 70, 0, 0, 0)")
 txt = "\n".join(AT2.lua.globals().SIM.prints.values())
-check("Attention" in txt, "Atelier warns when placing next to a map-only seed")
+check("Careful" in txt, "Atelier warns when placing next to a map-only seed")
 AT2.run("SlashCmdList.VESTIGESATELIER('check')")
 exp = AT2.eval("VestigesAtelier_BuildExport(3)")
 check('{ id = "s00010", map = 1429, x = 4400, y = 6000, t1 = 3' in exp and "wx" in exp, "export keeps map-only seeds map-only, Atelier ones with world coords")

@@ -104,9 +104,9 @@ corr = R.eval("VestigesAtelier_BuildCorrections()")
 check("s00014" not in corr and "s00049" not in corr, "retired seeds left in an old save are not listed as additions")
 check(R.eval("NS.seeds['s00014']") is None and R.eval("NS.seeds['s00049']") is None and R.eval("VestigesAtelierDB.added.s00049") is None,
       "retired seeds are not previewed in game and lose their 'added' flag")
-check("ajout s00090 " in corr and "deplace s00001 3164 6437" in corr and not R.errors(), "real additions and moves are kept")
+check("add s00090 " in corr and "move s00001 3164 6437" in corr and not R.errors(), "real additions and moves are kept")
 buf = io.StringIO()
-(tmp / "old.txt").write_text("deplace s00001 3164 6437\najout s00014 1426 2200 5300 6 78 0 0 0\n", encoding="utf-8")
+(tmp / "old.txt").write_text("move s00001 3164 6437\nadd s00014 1426 2200 5300 6 78 0 0 0\n", encoding="utf-8")
 with contextlib.redirect_stdout(buf):
     gen.main(tmp / "old.txt", tmp / "Seeds3.lua")
 s3 = (tmp / "Seeds3.lua").read_text(encoding="utf-8")

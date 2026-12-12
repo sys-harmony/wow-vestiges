@@ -1,22 +1,22 @@
 -- Vestiges Atelier - Atelier: the founder's workshop, a development tool never published
 --
---   /vga                 graver un vestige du Gardien là où tu te trouves
---   /vga list            lister les vestiges      /vga check      rapport qualité
---   /vga go N            point de navigation      /vga next       vestige suivant
---   /vga move [N]        amener le vestige N (ou le plus proche) sous tes pieds
---   /vga del N           supprimer le vestige N   /vga undo       annuler la dernière action
---   /vga export          fenêtre avec Seeds.lua complet, prêt à coller
---   /vga corrections     fenêtre avec tools/corrections.txt (lu par le générateur)
+--   /vga                 engrave a Keeper's vestige where you stand
+--   /vga list            list the vestiges         /vga check      quality report
+--   /vga go N            map waypoint              /vga next       next vestige
+--   /vga move [N]        bring vestige N (or the nearest) under your feet
+--   /vga del N           delete vestige N          /vga undo       undo the last action
+--   /vga export          window with the whole Seeds.lua, ready to paste
+--   /vga corrections     window with tools/corrections.txt (read by the generator)
 --
--- Les identifiants sont stables (s00001, s00002...) et jamais réutilisés : un nouvel
--- export ne casse jamais les votes déjà donnés par les joueurs.
+-- Ids are stable (s00001, s00002...) and never reused: a new export never breaks the
+-- votes players have already cast.
 
 local ADDON = ...
 local API
 local DB
 
-local MIN_SPACING = 40      -- mètres : en dessous, /vga check signale les vestiges trop proches
-local MAX_PER_ZONE = 12     -- au-delà, une carte paraît surchargée
+local MIN_SPACING = 40      -- yards: closer than that, /vga check reports the vestiges
+local MAX_PER_ZONE = 12     -- beyond that, a map looks crowded
 
 local function P(fmt, ...)
     local msg = select("#", ...) > 0 and fmt:format(...) or fmt
@@ -54,15 +54,15 @@ local function init()
     DB.seeds = DB.seeds or {}
     DB.nextId = DB.nextId or 1
     DB.tour = DB.tour or 0
-    DB.moved = DB.moved or {}      -- id -> true : position corrigée sur place
-    DB.removed = DB.removed or {}  -- id -> true : vestige du générateur supprimé
-    DB.added = DB.added or {}      -- id -> true : vestige créé dans l'Atelier
+    DB.moved = DB.moved or {}      -- id -> true: position fixed in game
+    DB.removed = DB.removed or {}  -- id -> true: generator vestige deleted
+    DB.added = DB.added or {}      -- id -> true: vestige created in the Atelier
     local shipped = API.ShippedSeeds()
     local retired = API.RetiredSeeds and API.RetiredSeeds() or {}
 
-    -- La liste est reconstruite à chaque connexion : le pack livré fait foi, et
-    -- seules tes modifications (déplacements, suppressions, ajouts) s'y ajoutent.
-    -- Ainsi une nouvelle version de l'addon n'est jamais masquée par une vieille copie.
+    -- The list is rebuilt at every login: the shipped pack is the reference, and only
+    -- your changes (moves, deletions, additions) are applied on top of it. So a new
+    -- version of the addon is never hidden by an old copy.
     local old, shippedIds = {}, {}
     for _, s in ipairs(DB.seeds) do old[s.id] = s end
     for _, s in ipairs(shipped) do shippedIds[s.id] = true end
@@ -81,22 +81,22 @@ local function init()
     local extra = {}
     for id, o in pairs(old) do
         if retired[id] then
-            -- Vestige du Gardien retiré du pack : ce n'est pas un ajout de l'Atelier.
+            -- A Keeper's vestige retired from the pack: not an Atelier addition.
             DB.added[id], DB.moved[id], DB.removed[id] = nil, nil, nil
         elseif shippedIds[id] then
-            DB.added[id] = nil            -- désormais livré dans le pack
+            DB.added[id] = nil            -- shipped in the pack from now on
         elseif not DB.removed[id] then
-            DB.added[id] = true           -- vestige créé ici (anciennes versions : sans marque)
+            DB.added[id] = true           -- created here (older versions did not mark it)
             extra[#extra + 1] = o
         end
     end
     table.sort(extra, function(a, b) return a.id < b.id end)
     for _, o in ipairs(extra) do table.insert(DB.seeds, o) end
-    -- Ne jamais réutiliser un identifiant, même après une réinstallation.
+    -- Never reuse an id, even after a reinstall.
     for _, s in ipairs(DB.seeds) do DB.nextId = math.max(DB.nextId, seedIdNumber(s.id) + 1) end
     for _, s in ipairs(shipped) do DB.nextId = math.max(DB.nextId, seedIdNumber(s.id) + 1) end
 
-    -- Aperçu en direct : ce que tu places est ce que les joueurs verront.
+    -- Live preview: what you place is what players will see.
     for _, s in ipairs(DB.seeds) do API.AddSeed(s) end
 end
 
@@ -104,7 +104,7 @@ end
 -- Engraving
 -------------------------------------------------------------------------------
 local function canPlace()
-    if not API.GetPlayerPos() then return false, "Position inconnue (instance ?)." end
+    if not API.GetPlayerPos() then return false, "Unknown position (in an instance?)." end
     return true
 end
 
@@ -119,13 +119,13 @@ local function nearestSeed(pos, exceptId)
     return best, bestD
 end
 
--- Historique de la session (pour /vga undo)
+-- The session's history (for /vga undo)
 local HIST = {}
 local function push(action) HIST[#HIST + 1] = action end
 
 local function place(t1, w1, c, t2, w2)
     local pos = API.GetPlayerPos()
-    if not pos then P("Impossible ici."); return false end
+    if not pos then P("Not possible here."); return false end
     local s = {
         id = ("s%05d"):format(DB.nextId),
         map = pos.map, x = round(pos.x), y = round(pos.y), inst = pos.inst,
@@ -133,7 +133,7 @@ local function place(t1, w1, c, t2, w2)
         t1 = t1, w1 = w1, c = c or 0, t2 = t2 or 0, w2 = w2 or 0,
         zone = zoneName(pos.map),
     }
-    if not API.ValidSeed(s) then P("Vestige invalide."); return false end
+    if not API.ValidSeed(s) then P("Invalid vestige."); return false end
     DB.nextId = DB.nextId + 1
     table.insert(DB.seeds, s)
     DB.added[s.id] = true
@@ -142,7 +142,7 @@ local function place(t1, w1, c, t2, w2)
     P("#%d |cffffffff%s|r — %s (%.1f, %.1f)", #DB.seeds, phrase(s), s.zone, s.x / 100, s.y / 100)
     local n, d = nearestSeed(pos, s.id)
     if n and d < MIN_SPACING then
-        P("|cffffaa00Attention :|r le vestige #%d n'est qu'à %d m.", n, round(d))
+        P("|cffffaa00Careful:|r vestige #%d is only %d yd away.", n, round(d))
     end
     return true
 end
@@ -151,7 +151,7 @@ local function indexOfId(id)
     for i, s in ipairs(DB.seeds) do if s.id == id then return i end end
 end
 
--- "12" (numéro de /vga list) ou "s00012" (identifiant stable, ne change jamais)
+-- "12" (number in /vga list) or "s00012" (stable id, never changes)
 local function resolve(arg)
     if not arg or arg == "" then return nil end
     local id = arg:lower():match("^s%d%d%d%d%d$")
@@ -161,20 +161,20 @@ end
 
 local function delete(i, silent)
     local s = DB.seeds[i]
-    if not s then P("Aucun vestige #%s.", tostring(i)); return end
+    if not s then P("No vestige #%s.", tostring(i)); return end
     table.remove(DB.seeds, i)
     API.RemoveSeed(s.id)
     local wasAdded, wasMoved = DB.added[s.id], DB.moved[s.id]
     if wasAdded then DB.added[s.id] = nil else DB.removed[s.id] = true end
     if not silent then
         push({ kind = "delete", seed = s, index = i, wasAdded = wasAdded, wasMoved = wasMoved })
-        P("Supprimé #%d : %s (|cffffffff/vga undo|r pour le rétablir)", i, phrase(s))
+        P("Deleted #%d: %s (|cffffffff/vga undo|r to bring it back)", i, phrase(s))
     end
 end
 
--- Déplacer : le vestige vient se poser sous tes pieds, en une seule étape.
--- Il garde son identifiant et sa phrase : les votes et découvertes restent valables.
-local MOVE_MAX = 300   -- yards : au-delà, c'est sans doute une erreur de numéro
+-- Move: the vestige lands under your feet, in one step. It keeps its id and its
+-- phrase: votes and discoveries stay valid.
+local MOVE_MAX = 300   -- yards: further than that, the number is most likely wrong
 
 local function nearestOnMap(pos)
     local best, bestD
@@ -189,20 +189,20 @@ end
 
 local function move(i)
     local pos = API.GetPlayerPos()
-    if not pos then P("Position inconnue (instance ?)."); return end
+    if not pos then P("Unknown position (in an instance?)."); return end
     local d
     if not i then
         i, d = nearestOnMap(pos)
-        if not i then P("Aucun vestige sur cette carte."); return end
+        if not i then P("No vestige on this map."); return end
     end
     local s = DB.seeds[i]
-    if not s then P("Aucun vestige #%s.", tostring(i)); return end
+    if not s then P("No vestige #%s.", tostring(i)); return end
     if s.map ~= pos.map then
-        P("Le vestige #%d est sur une autre carte (%s).", i, s.zone or zoneName(s.map)); return
+        P("Vestige #%d is on another map (%s).", i, s.zone or zoneName(s.map)); return
     end
     d = d or API.Distance(s, pos)
     if d and d > MOVE_MAX then
-        P("|cffffaa00Trop loin :|r le vestige #%d est à %d m (maximum %d m). Vérifie le numéro.", i, round(d), MOVE_MAX)
+        P("|cffffaa00Too far:|r vestige #%d is %d yd away (at most %d yd). Check the number.", i, round(d), MOVE_MAX)
         return
     end
     local old = copySeed(s)
@@ -210,26 +210,26 @@ local function move(i)
     local new = copySeed(s)
     new.zone = s.zone
     new.x, new.y = round(pos.x), round(pos.y)
-    new.inst, new.wx, new.wy = nil, nil, nil   -- position de carte uniquement, comme le générateur
-    if not API.ValidSeed(new) then P("Position invalide."); return end
+    new.inst, new.wx, new.wy = nil, nil, nil   -- map position only, as the generator does
+    if not API.ValidSeed(new) then P("Invalid position."); return end
     DB.seeds[i] = new
     API.RemoveSeed(s.id)
     API.AddSeed(new)
     local wasMoved = DB.moved[s.id]
     if not DB.added[s.id] then DB.moved[s.id] = true end
     push({ kind = "move", id = s.id, old = old, wasMoved = wasMoved })
-    P("Vestige #%d déplacé de %d m : %s (%.2f, %.2f). |cffffffff/vga undo|r pour revenir.",
+    P("Vestige #%d moved %d yd: %s (%.2f, %.2f). |cffffffff/vga undo|r to go back.",
         i, round(d or 0), phrase(new), new.x / 100, new.y / 100)
 end
 
 local function undo()
     local a = table.remove(HIST)
-    if not a then P("Rien à annuler."); return end
+    if not a then P("Nothing to undo."); return end
     if a.kind == "place" then
         local i = indexOfId(a.id)
         if i then delete(i, true) end
-        DB.added[a.id] = nil   -- jamais exporté : l'identifiant reste brûlé
-        P("Annulé : gravure %s.", a.id)
+        DB.added[a.id] = nil   -- never exported: the id stays burnt
+        P("Undone: engraving %s.", a.id)
     elseif a.kind == "move" then
         local i = indexOfId(a.id)
         if i then
@@ -238,13 +238,13 @@ local function undo()
             API.AddSeed(a.old)
         end
         DB.moved[a.id] = a.wasMoved
-        P("Annulé : déplacement de %s.", a.id)
+        P("Undone: move of %s.", a.id)
     elseif a.kind == "delete" then
         table.insert(DB.seeds, math.min(a.index, #DB.seeds + 1), a.seed)
         API.AddSeed(a.seed)
         DB.removed[a.seed.id] = nil
         DB.added[a.seed.id] = a.wasAdded
-        P("Annulé : suppression de %s.", a.seed.id)
+        P("Undone: deletion of %s.", a.seed.id)
     end
 end
 
@@ -253,7 +253,7 @@ end
 -------------------------------------------------------------------------------
 local function goTo(i)
     local s = DB.seeds[i]
-    if not s then P("Aucun vestige #%s.", tostring(i)); return end
+    if not s then P("No vestige #%s.", tostring(i)); return end
     DB.tour = i
     if C_Map.CanSetUserWaypointOnMap and C_Map.CanSetUserWaypointOnMap(s.map) and UiMapPoint then
         C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(s.map, s.x / 10000, s.y / 10000))
@@ -261,7 +261,7 @@ local function goTo(i)
             C_SuperTrack.SetSuperTrackedUserWaypoint(true)
         end
     end
-    P("Cap sur #%d/%d : %s — %s (%.1f, %.1f)", i, #DB.seeds, phrase(s), s.zone or zoneName(s.map), s.x / 100, s.y / 100)
+    P("Heading for #%d/%d: %s — %s (%.1f, %.1f)", i, #DB.seeds, phrase(s), s.zone or zoneName(s.map), s.x / 100, s.y / 100)
 end
 
 -------------------------------------------------------------------------------
@@ -273,27 +273,27 @@ local function check()
         local z = s.zone or zoneName(s.map)
         perZone[z] = (perZone[z] or 0) + 1
         if not API.ValidSeed(s) then
-            P("|cffff5555#%d invalide|r (phrase ou coordonnées).", i); issues = issues + 1
+            P("|cffff5555#%d invalid|r (phrase or coordinates).", i); issues = issues + 1
         end
         for j = i + 1, #DB.seeds do
             local o = DB.seeds[j]
             local d = API.Distance(s, o)
             if d then
                 if d < MIN_SPACING then
-                    P("|cffffaa00#%d et #%d trop proches|r (%d m).", i, j, round(d)); issues = issues + 1
+                    P("|cffffaa00#%d and #%d too close|r (%d yd).", i, j, round(d)); issues = issues + 1
                 end
             end
             if o.t1 == s.t1 and o.w1 == s.w1 and o.c == s.c and o.t2 == s.t2 and o.w2 == s.w2 then
-                P("|cffffaa00#%d et #%d identiques|r : %s", i, j, phrase(s)); issues = issues + 1
+                P("|cffffaa00#%d and #%d are the same|r: %s", i, j, phrase(s)); issues = issues + 1
             end
         end
     end
     for z, n in pairs(perZone) do
-        local warn = n > MAX_PER_ZONE and (" |cffffaa00(plus de %d)|r"):format(MAX_PER_ZONE) or ""
-        P("%s : %d vestige(s)%s", z, n, warn)
+        local warn = n > MAX_PER_ZONE and (" |cffffaa00(more than %d)|r"):format(MAX_PER_ZONE) or ""
+        P("%s: %d vestige(s)%s", z, n, warn)
         if n > MAX_PER_ZONE then issues = issues + 1 end
     end
-    P(issues == 0 and "|cff55ff55Aucun problème. Prêt à exporter.|r" or ("%d point(s) à revoir."):format(issues))
+    P(issues == 0 and "|cff55ff55No problem. Ready to export.|r" or ("%d point(s) to look at."):format(issues))
     return issues
 end
 
@@ -306,8 +306,8 @@ function VestigesAtelier_BuildExport(version)
     version = version or (GetServerTime and GetServerTime()) or time()
     local lines = {
         "-- Vestiges - Seeds: the Keeper's vestiges",
-        "-- Généré par Vestiges_Atelier (/vga export). Ne pas modifier à la main :",
-        "-- réexporter depuis l'Atelier.",
+        "-- Generated by Vestiges_Atelier (/vga export). Do not edit by hand:",
+        "-- export again from the Atelier.",
         "local ADDON, ns = ...",
         ("ns.SEED_VERSION = %d"):format(version),
         "ns.SEEDS = {",
@@ -326,15 +326,16 @@ function VestigesAtelier_BuildExport(version)
     return table.concat(lines, "\n") .. "\n"
 end
 
--- Corrections lues par tools/gen_seeds.py : ainsi, relancer le générateur
--- ne perd jamais ce qui a été fait ici (déplacements, retraits, ajouts).
+-- Corrections read by tools/gen_seeds.py: running the generator again never loses
+-- what was done here (moves, removals, additions).
 function VestigesAtelier_BuildCorrections()
     local lines = {
-        "# Corrections de l'Atelier, lues par tools/gen_seeds.py.",
-        "# Colle ce texte dans tools/corrections.txt (il remplace le contenu). Ne pas retoucher à la main.",
-        "#   deplace ID X Y            nouvelle position (centièmes de pour cent de la carte)",
-        "#   retire ID                 vestige supprimé",
-        "#   ajout ID CARTE X Y T1 W1 C T2 W2   vestige créé dans l'Atelier",
+        "# Corrections from the Atelier, read by tools/gen_seeds.py.",
+        "# Paste this text into tools/corrections.txt (it replaces the content). Do not edit by hand.",
+        "#   move ID X Y                          new map position (hundredths of a percent)",
+        "#   remove ID                            vestige removed",
+        "#   add ID MAP X Y T1 W1 C T2 W2         vestige created in the Atelier",
+        "# After each line, the zone and the phrase as the game client showed them.",
     }
     local removed = {}
     for id in pairs(DB.removed) do removed[#removed + 1] = id end
@@ -343,15 +344,15 @@ function VestigesAtelier_BuildCorrections()
     for _, s in ipairs(DB.seeds) do seeds[#seeds + 1] = s end
     table.sort(seeds, function(a, b) return a.id < b.id end)
     for _, s in ipairs(seeds) do
-        local tag = ("# %s : %s"):format(sanitize(s.zone or zoneName(s.map)), sanitize(phrase(s)))
+        local tag = ("# %s: %s"):format(sanitize(s.zone or zoneName(s.map)), sanitize(phrase(s)))
         if DB.added[s.id] and API.ValidSeed(s) then
-            lines[#lines + 1] = ("ajout %s %d %d %d %d %d %d %d %d   %s"):format(
+            lines[#lines + 1] = ("add %s %d %d %d %d %d %d %d %d   %s"):format(
                 s.id, s.map, s.x, s.y, s.t1, s.w1, s.c or 0, s.t2 or 0, s.w2 or 0, tag)
         elseif DB.moved[s.id] then
-            lines[#lines + 1] = ("deplace %s %d %d   %s"):format(s.id, s.x, s.y, tag)
+            lines[#lines + 1] = ("move %s %d %d   %s"):format(s.id, s.x, s.y, tag)
         end
     end
-    for _, id in ipairs(removed) do lines[#lines + 1] = "retire " .. id end
+    for _, id in ipairs(removed) do lines[#lines + 1] = "remove " .. id end
     return table.concat(lines, "\n") .. "\n"
 end
 
@@ -369,7 +370,7 @@ local function showText(title, text)
         tinsert(UISpecialFrames, "VestigesAtelierExport")
         f.title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         f.title:SetPoint("TOP", 0, -5)
-        f.title:SetText("Ctrl+A puis Ctrl+C")
+        f.title:SetText("Ctrl+A then Ctrl+C")
         local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
         scroll:SetPoint("TOPLEFT", 12, -32)
         scroll:SetPoint("BOTTOMRIGHT", -32, 12)
@@ -392,14 +393,14 @@ local function showText(title, text)
 end
 
 local function showExport()
-    if check() > 0 then P("Export quand même : corrige si possible avant la publication.") end
-    showText("Seeds.lua — Ctrl+A puis Ctrl+C", VestigesAtelier_BuildExport())
+    if check() > 0 then P("Exported anyway: fix what you can before the release.") end
+    showText("Seeds.lua — Ctrl+A then Ctrl+C", VestigesAtelier_BuildExport())
 end
 
 -------------------------------------------------------------------------------
 -- Slash commands
 -------------------------------------------------------------------------------
-local HELP = "/vga · list · check · go N · next · move [N] · del N · undo · export · corrections   (N = numéro ou identifiant, ex. s00001)"
+local HELP = "/vga · list · check · go N · next · move [N] · del N · undo · export · corrections   (N = number or id, e.g. s00001)"
 
 SLASH_VESTIGESATELIER1 = "/vga"
 SlashCmdList.VESTIGESATELIER = function(input)
@@ -407,11 +408,11 @@ SlashCmdList.VESTIGESATELIER = function(input)
     local cmd, arg = (input or ""):match("^%s*(%S*)%s*(.-)%s*$")
     cmd = cmd:lower()
     local n = resolve(arg)
-    if n == -1 then P("Aucun vestige %s.", arg); return end
+    if n == -1 then P("No vestige %s.", arg); return end
     if cmd == "" then
-        API.OpenComposer({ handler = place, canEngrave = canPlace, title = "Atelier — vestige du Gardien" })
+        API.OpenComposer({ handler = place, canEngrave = canPlace, title = "Atelier — Keeper's vestige" })
     elseif cmd == "list" then
-        if #DB.seeds == 0 then P("Aucun vestige du Gardien pour l'instant.") end
+        if #DB.seeds == 0 then P("No Keeper's vestige yet.") end
         for i, s in ipairs(DB.seeds) do
             P("#%d [%s] %s — %s (%.1f, %.1f)", i, s.id, phrase(s), s.zone or zoneName(s.map), s.x / 100, s.y / 100)
         end
@@ -430,7 +431,7 @@ SlashCmdList.VESTIGESATELIER = function(input)
     elseif cmd == "export" then
         showExport()
     elseif cmd == "corrections" then
-        showText("tools/corrections.txt — Ctrl+A puis Ctrl+C", VestigesAtelier_BuildCorrections())
+        showText("tools/corrections.txt — Ctrl+A then Ctrl+C", VestigesAtelier_BuildCorrections())
     else
         P(HELP)
     end
@@ -444,7 +445,7 @@ f:RegisterEvent("ADDON_LOADED")
 f:SetScript("OnEvent", function(_, _, name)
     if name ~= ADDON then return end
     API = VestigesAPI
-    if not API then P("|cffff5555Vestiges est introuvable.|r"); return end
+    if not API then P("|cffff5555Vestiges is missing.|r"); return end
     init()
-    P("Prêt — %d vestige(s) du Gardien. %s", #DB.seeds, HELP)
+    P("Ready — %d Keeper's vestige(s). %s", #DB.seeds, HELP)
 end)

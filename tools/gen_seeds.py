@@ -184,9 +184,10 @@ RETIRED = {"s00049",
 
 # --- Corrections made in game with the Atelier (/vga corrections) -------------
 # tools/corrections.txt survives every regeneration:
-#   deplace ID X Y                       new map position (hundredths of a percent)
-#   retire ID                            seed removed
-#   ajout ID MAP X Y T1 W1 C T2 W2       seed created in the Atelier
+#   move ID X Y                          new map position (hundredths of a percent)
+#   remove ID                            seed removed
+#   add ID MAP X Y T1 W1 C T2 W2         seed created in the Atelier
+# Text after "#" is a comment; for "add", it becomes the note of the seed.
 CORRECTIONS = ROOT / "tools" / "corrections.txt"
 
 def load_corrections(path=CORRECTIONS):
@@ -202,11 +203,11 @@ def load_corrections(path=CORRECTIONS):
             op, sid, nums = parts[0], parts[1], [int(v) for v in parts[2:]]
             if not re.fullmatch(r"s\d{5}", sid):
                 raise ValueError("bad id")
-            if op == "deplace" and len(nums) == 2 and all(0 <= v <= 10000 for v in nums):
+            if op == "move" and len(nums) == 2 and all(0 <= v <= 10000 for v in nums):
                 moves[sid] = (nums[0], nums[1])
-            elif op == "retire" and not nums:
+            elif op == "remove" and not nums:
                 removed.add(sid)
-            elif op == "ajout" and len(nums) == 8 and all(0 <= v <= 10000 for v in nums[1:3]):
+            elif op == "add" and len(nums) == 8 and all(0 <= v <= 10000 for v in nums[1:3]):
                 added[sid] = (nums, comment.strip())
             else:
                 raise ValueError("bad fields")
