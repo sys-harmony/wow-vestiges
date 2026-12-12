@@ -12,6 +12,7 @@
 ## Author: sys-harmony
 ## X-Curse-Project-ID: 1836060
 ## X-Wago-ID: mKOadENx
+## X-License: MIT
 ## Version: @project-version@
 ## SavedVariables: VestigesDB
 ## IconTexture: Interface\Icons\INV_Misc_Rune_01

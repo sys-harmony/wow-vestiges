@@ -3,6 +3,7 @@
 ## Notes: Founder's workshop: place the Keeper's vestiges and export Seeds.lua. Not for players.
 ## Notes-frFR: Atelier du fondateur : placez les vestiges du Gardien et exportez Seeds.lua. Pas pour les joueurs.
 ## Author: sys-harmony
+## X-License: MIT
 ## Version: 1.3.4
 ## Dependencies: Vestiges
 ## SavedVariables: VestigesAtelierDB
