@@ -93,7 +93,41 @@ function UnitClass() return "Mage", "MAGE" end
 function UnitLevel() return 23 end
 SIM.facing = 0
 function GetPlayerFacing() return SIM.facing end
-function issecretvalue() return false end
+-- Secret values. In combat the game hides part of what it hands addons: a
+-- secret can be passed along or tested with issecretvalue, and nothing else
+-- (comparing it, adding to it, indexing or joining it errors). SIM.Secret(v)
+-- makes one. Tables that come with an event are secret field by field in
+-- combat, all together: SIM.Fire fails when the addon read fields of such a
+-- table without asking issecretvalue about any of them, since testing one
+-- directly errors in the game (an "if" on a secret is the one misuse only the
+-- game itself can see).
+local secretMT, checked = {}, setmetatable({}, { __mode = "k" })
+local function misuse(op) return function() error("SECRET MISUSE: " .. op, 2) end end
+for _, op in ipairs({ "index", "newindex", "call", "concat", "add", "sub", "mul", "div", "mod", "pow", "unm", "lt", "le", "eq" }) do
+    secretMT["__" .. op] = misuse(op)
+end
+secretMT.__tostring = function() return "<secret>" end
+function SIM.Secret(v)
+    local s = setmetatable({}, secretMT)
+    rawset(s, "\0v", v)
+    return s
+end
+function issecretvalue(v)
+    local secret = type(v) == "table" and getmetatable(v) == secretMT
+    if secret then checked[v] = true end
+    return secret
+end
+local function secretFields(t, reads)
+    return setmetatable({}, {
+        __index = function(_, k)
+            if t[k] == nil then return nil end
+            local s = SIM.Secret(t[k])
+            table.insert(reads, { k, s })
+            return s
+        end,
+        __newindex = misuse("newindex"),
+    })
+end
 function UnitPosition()
     if SIM.inInstance then return nil end
     return SIM.pos.y, SIM.pos.x, 0, SIM.pos.inst
@@ -155,9 +189,28 @@ function SIM.Advance(sec)
 end
 
 function SIM.Fire(event, ...)
+    local n, args, reads = select("#", ...), { ... }, {}
+    if SIM.combat then
+        for i = 1, n do
+            if type(args[i]) == "table" and not issecretvalue(args[i]) then
+                reads[i] = {}
+                args[i] = secretFields(args[i], reads[i])
+            end
+        end
+    end
     for f in pairs(SIM.frames) do
         local h = f.__scripts.OnEvent
-        if h then h(f, event, ...) end
+        if h then h(f, event, unpack(args, 1, n)) end
+    end
+    for _, list in pairs(reads) do
+        local fields, asked = {}, false
+        for _, r in ipairs(list) do
+            fields[#fields + 1] = tostring(r[1])
+            asked = asked or checked[r[2]] == true
+        end
+        if #fields > 0 and not asked then
+            error(("SECRET MISUSE: %s: field %s read in combat without issecretvalue"):format(event, table.concat(fields, ", ")), 2)
+        end
     end
 end
 
