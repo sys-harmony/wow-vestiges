@@ -14,7 +14,7 @@ jobs:
     name: Lint (luacheck)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install luacheck
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends lua-check
       - name: Run luacheck
@@ -24,7 +24,7 @@ jobs:
     name: Tests (Lua 5.1 through lupa)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install lupa
         run: |
           python3 -m venv .venv
