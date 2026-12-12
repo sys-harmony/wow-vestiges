@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: |cffd8b56aVestiges|r
+## Title: Vestiges
 ## Notes: Leave messages engraved in the world for other adventurers. Discover theirs.
 ## Notes-frFR: Gravez des messages dans le monde pour les autres aventuriers. Découvrez les leurs.
 ## Notes-deDE: Graviere Botschaften für andere Abenteurer in die Welt. Entdecke ihre.
@@ -10,16 +10,16 @@
 ## Notes-koKR: 다른 모험가들을 위해 세상에 메시지를 새기고, 그들의 흔적을 발견하세요.
 ## Notes-zhTW: 在世界中刻下訊息給其他冒險者，並發現他們留下的印記。
 ## Author: sys-harmony
-## X-Curse-Project-ID: 1836060
-## X-Wago-ID: mKOadENx
-## X-License: MIT
 ## Version: @project-version@
-## SavedVariables: VestigesDB
+## Category: Map & Minimap
 ## IconTexture: Interface\Icons\INV_Misc_Rune_01
 ## AddonCompartmentFunc: Vestiges_OnCompartmentClick
 ## AddonCompartmentFuncOnEnter: Vestiges_OnCompartmentEnter
 ## AddonCompartmentFuncOnLeave: Vestiges_OnCompartmentLeave
-## Category: Map & Minimap
+## SavedVariables: VestigesDB
+## X-License: MIT
+## X-Curse-Project-ID: 1836060
+## X-Wago-ID: mKOadENx
 
 Locales.lua
 Translations.lua

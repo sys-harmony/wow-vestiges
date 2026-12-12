@@ -1,7 +1,9 @@
+# Packager output and local secrets
 .release/
 .env
 *.zip
+
+# Python caches, and the output of tools/phrase_lab.py
 __pycache__/
 *.pyc
-# Output of tools/phrase_lab.py
 tools/phrase_lab.xlsx
