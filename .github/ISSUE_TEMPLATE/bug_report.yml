@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in Vestiges does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. The more precise the report, the faster the fix.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected instead
+      placeholder: 'For example: "a vestige I engraved never showed for my friend", "the arrow points the wrong way".'
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Zone and place
+      placeholder: Westfall, Sentinel Hill
+  - type: input
+    id: language
+    attributes:
+      label: Client language
+      placeholder: frFR
+    validations:
+      required: true
+  - type: textarea
+    id: stats
+    attributes:
+      label: Output of /vg stats
+      description: Known vestiges and graves, and the network status.
+      render: text
+  - type: textarea
+    id: error
+    attributes:
+      label: Lua error
+      description: If one showed up (/console scriptErrors 1, or BugSack).
+      render: text
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here if you can.

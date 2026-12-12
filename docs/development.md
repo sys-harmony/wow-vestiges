@@ -38,7 +38,7 @@ Copy `Vestiges` **and** `Vestiges_Atelier` into `Interface/AddOns`. The Atelier 
 3. **Fix**: a vestige is badly placed (a rare whose point falls inside a house, for example)? Stand at the logical spot: on the way in, out of reach of aggressive monsters. Type `/vga move N` (or `/vga move` alone for the nearest vestige): it lands **under your feet, in a single step**, with its identifier and its phrase. The discovery window opens at once, which confirms the position. A misstep? `/vga undo`. Beyond 300 yd, the Atelier refuses (probably a wrong number). The trigger radius stays 10 yd for every vestige, the Keeper's and the players' alike.
 4. **Review**: `/vga next` sets a waypoint on each vestige, one after the other. Read them again on the spot, with fresh eyes. `/vga del N` deletes a vestige. `/vga undo` cancels the last action (engraving, move or deletion).
 5. **Export**: `/vga export` opens a window. Press Ctrl+A then Ctrl+C, and replace the whole content of `Vestiges/Seeds.lua` with that text, untouched. Then `/vga corrections` opens a second window: paste its content into `tools/corrections.txt` (it replaces the old one).
-6. **Publish**: commit `Seeds.lua`, add the version to `Vestiges/CHANGELOG.md`, tag it, and the packager does the rest.
+6. **Publish**: commit `Seeds.lua` and `tools/corrections.txt`, then release a version (see below).
 
 Identifiers (`s00001`, `s00002`…) are never reused, even after a deletion. Updating the pack therefore never breaks the votes players have already cast.
 
@@ -74,6 +74,29 @@ A Keeper's vestige must **teach the player something**, or **make them look up**
 ## Checking
 
 ```sh
+luacheck .                    # lint, configured in .luacheckrc
 pip install lupa              # once
-python3 tests/run_tests.py    # offline tests of the addon's code
+python3 tests/run_tests.py    # multi-client tests of the addon's code, on Lua 5.1
+python3 tools/gen_seeds.py    # must leave Vestiges/Seeds.lua unchanged
 ```
+
+The CI runs all three on every push, and before every release: it fails if `Seeds.lua` differs from what the generator produces, so the shipped pack always matches `DATA` and `tools/corrections.txt`. `.luacheckrc` lists the WoW API the addon and the Atelier use: luacheck reports any other global, which is either new API to add to the list or a typo.
+
+## Saved data
+
+`VestigesDB` carries a version number. `MIGRATIONS` in `Vestiges/Core.lua` upgrades an older save one version at a time, once; a save from a newer version of the addon is left as it is. Never edit a published migration: add a new one, and a test in `tests/run_tests.py`.
+
+## Releasing a version
+
+The version number comes from the git tag: the TOC holds `@project-version@`, which the BigWigs packager fills in.
+
+1. In `Vestiges/CHANGELOG.md`, turn `## Unreleased` into the version and its date (or add the version at the top).
+2. If the page changes, update `docs/description.md`: it is the source of the CurseForge and Wago page.
+3. Commit and push, then tag the version and push the tag:
+
+   ```sh
+   git tag -a 1.8.4 -m "Vestiges 1.8.4"
+   git push origin 1.8.4
+   ```
+
+The release workflow runs the lint and the tests on the tagged commit, then the packager publishes to CurseForge, Wago and GitHub Releases.

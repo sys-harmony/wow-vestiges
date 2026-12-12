@@ -1,0 +1,21 @@
+name: Keeper's vestige or word
+description: Suggest a place for a Keeper's vestige, or a word players are missing.
+labels: [suggestion]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Suggestion
+      options:
+        - A Keeper's vestige
+        - A new word
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: 'For a place: zone, coordinates (from your map addon) and what the vestige should say. For a word: the word and the sentences it would make.'
+    validations:
+      required: true
