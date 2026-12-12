@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (luacheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install luacheck
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends lua-check
+      - name: Run luacheck
+        run: luacheck .
+
+  test:
+    name: Tests (Lua 5.1 through lupa)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install lupa
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet lupa==2.8
+      - name: Run the tests
+        run: .venv/bin/python tests/run_tests.py
+      - name: Check that Seeds.lua matches its generator
+        run: |
+          python3 tools/gen_seeds.py > /dev/null
+          git diff --exit-code -- Vestiges/Seeds.lua

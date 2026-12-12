@@ -3,3 +3,5 @@
 *.zip
 __pycache__/
 *.pyc
+# Output of tools/phrase_lab.py
+tools/phrase_lab.xlsx
