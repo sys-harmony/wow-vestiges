@@ -32,6 +32,8 @@ Commands.lua
 Net.lua
 World.lua
 UI.lua
+Composer.lua
+MapPins.lua
 Minimap.lua
 Pins.xml
 API.lua
