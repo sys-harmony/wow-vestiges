@@ -97,7 +97,7 @@ It must **teach the player something**, or **make them look up**; otherwise, pla
 
 ## Phrases and words
 
-`python3 tools/phrase_lab.py` renders every phrase fragment (every template with every word) in the 8 client languages with the addon's own code, runs automatic checks (punctuation, elision, conjunctions, repeated words…), grades each fragment and writes `tools/phrase_lab.xlsx`. Run it again after every change to words or templates and compare the figures.
+`python3 tools/phrase_lab.py` renders every phrase fragment (every template with every word) in the 9 client languages with the addon's own code, runs automatic checks (punctuation, elision, conjunctions, repeated words…), grades each fragment and writes `tools/phrase_lab.xlsx`. Run it again after every change to words or templates and compare the figures.
 
 **Adding a word**: `MORE_WORDS` in `Locales.lua` (index within its category's block), its translation in each language of `Translations.lua`, its grammar card in `Grammar.lua`, its class in `tools/phrase_lab.py`. Then run the tests and the lab again.
 

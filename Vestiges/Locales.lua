@@ -10,7 +10,7 @@ local LOCALE = GetLocale and GetLocale() or "enUS"
 local isFR = (LOCALE == "frFR")
 ns.isFR = isFR
 -- Other languages (Translations.lua) override the English texts below.
-ns.lang = ({ frFR = "fr", deDE = "de", esES = "es", esMX = "es",
+ns.lang = ({ frFR = "fr", deDE = "de", esES = "es", esMX = "es", itIT = "it",
              ptBR = "pt", ptPT = "pt", ruRU = "ru", koKR = "ko", zhTW = "zhTW" })[LOCALE] or "en"
 
 local function T(fr, en) return isFR and fr or en end

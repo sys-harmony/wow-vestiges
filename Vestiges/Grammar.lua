@@ -192,6 +192,101 @@ G.pt = {
 }
 
 -------------------------------------------------------------------------------
+-- Italian: gender, the articles' many forms (il, lo, l', la, i, gli, le; un,
+-- uno, un', una), a/di + article in one word (al, allo, dell'...).
+-- Card: m/f · p plural · * mass (dell'oro) · d abstract (no article: "di gloria",
+-- but "la speranza" where one is needed) · ! always with its article (l'Orda) ·
+-- i infinitive · x set phrase, as is.
+-- Slots: a (un, del, or nothing), the (il...), to_the (al...), of_a (di un, di,
+-- dell'...), try (il..., or "a" + infinitive), time (del..., or "di" +
+-- infinitive), no (nessun, nessuno, nessuna, nessun'), one (un..., or il... for
+-- what cannot be counted).
+-------------------------------------------------------------------------------
+-- "lo", "uno", "gli" go before s + consonant, z, gn, ps, pn, x and y; not before
+-- an acronym, read letter by letter ("il PNG").
+local function itImpure(text)
+    if text:match("^%u%u+$") then return false end
+    local a, b = text:sub(1, 1):lower(), text:sub(2, 2):lower()
+    return (a == "s" and b:match("^[bcdfghjklmnpqrstvwxz]$") ~= nil) or a == "z" or a == "x" or a == "y"
+        or (a == "g" and b == "n") or (a == "p" and (b == "s" or b == "n"))
+end
+local function itThe(text, fem, pl)
+    if pl then
+        if fem then return "le " end
+        return (startsWithVowel(text) or itImpure(text)) and "gli " or "i "
+    end
+    if startsWithVowel(text) then return "l'" end
+    if fem then return "la " end
+    return itImpure(text) and "lo " or "il "
+end
+local function itOne(text, fem)
+    if fem then return startsWithVowel(text) and "un'" or "una " end
+    return itImpure(text) and "uno " or "un "
+end
+local IT_WITH = {
+    a  = { ["il "] = "al ",  ["lo "] = "allo ",  ["l'"] = "all'",  ["la "] = "alla ",  ["i "] = "ai ",  ["gli "] = "agli ",  ["le "] = "alle " },
+    di = { ["il "] = "del ", ["lo "] = "dello ", ["l'"] = "dell'", ["la "] = "della ", ["i "] = "dei ", ["gli "] = "degli ", ["le "] = "delle " },
+}
+G.it = {
+    templates = { [2] = "{no} in vista", [3] = "Attenzione {to_the}", [4] = "Prova {try}", [5] = "Forse {a}?",
+        [6] = "Se solo avessi {a}…", [7] = "Visioni {of_a}…", [8] = "È l'ora {time}",
+        [11] = "Gloria {to_the}", [12] = "Cerca {a}", [13] = "Probabilmente {a}", [15] = "Qui giaceva {one}" },
+    cards = {
+        [1] = "m", [2] = "m", [3] = "m", [4] = "mp!", [5] = "m", [6] = "m", [7] = "m", [8] = "m", [9] = "m",
+        [10] = "m", [11] = "f", [12] = "f", [13] = "m", [14] = "m", [15] = "m", [16] = "m", [17] = "m",
+        [18] = "m", [19] = "m", [20] = "m", [21] = "m", [22] = "m", [23] = "m", [24] = "m", [25] = "m",
+        [26] = "f!", [27] = "f!", [28] = "x", [29] = "m", [30] = "m", [31] = "m", [32] = "m", [33] = "m",
+        [34] = "f", [35] = "f", [36] = "f", [37] = "m", [38] = "f", [39] = "m*", [40] = "m", [41] = "f",
+        [42] = "m", [43] = "m", [44] = "m", [45] = "m*", [46] = "m", [47] = "i", [48] = "i", [49] = "fd",
+        [50] = "x", [51] = "md", [52] = "i", [53] = "fd", [54] = "fd", [55] = "fd", [56] = "i", [57] = "i",
+        [58] = "i", [59] = "i", [60] = "i", [61] = "f", [62] = "fp*", [63] = "f", [64] = "f", [65] = "m",
+        [66] = "m", [67] = "f", [68] = "m", [69] = "m", [70] = "m", [71] = "f", [72] = "f", [73] = "f",
+        [74] = "f", [75] = "m", [76] = "fd", [77] = "fd", [78] = "fd", [79] = "fd", [80] = "fd", [81] = "fd",
+        [82] = "fd", [83] = "fd", [84] = "fd", [85] = "fd", [86] = "m", [87] = "f", [88] = "m", [89] = "m",
+        [90] = "x", [91] = "x", [92] = "m", [93] = "m", [94] = "m",
+        [101] = "f", [102] = "m", [103] = "m", [104] = "m", [105] = "m", [106] = "m", [107] = "m", [108] = "m",
+        [109] = "m", [110] = "m", [111] = "m", [112] = "m", [113] = "m", [114] = "f!",
+        [126] = "m", [127] = "m", [128] = "m", [129] = "m", [130] = "m", [131] = "m",
+        [151] = "f", [152] = "f", [153] = "f*",
+        [201] = "f", [202] = "m", [203] = "f", [204] = "m", [205] = "m", [206] = "f", [207] = "m",
+        [226] = "m", [227] = "md", [228] = "x",
+    },
+    form = function(text, card, slot)
+        if has(card, "x") then return nil end
+        local fem, pl = has(card, "f"), has(card, "p")
+        local mass, abstract, always = has(card, "*"), has(card, "d"), has(card, "!")
+        local function with(prep) return IT_WITH[prep][itThe(text, fem, pl)] .. text end
+        if has(card, "i") then
+            if slot == "try" then return (text:sub(1, 1) == "a" and "ad " or "a ") .. text end
+            if slot == "time" then return "di " .. text end
+            return nil                                            -- "Se solo avessi: saltare…"
+        end
+        if slot == "the" or slot == "try" then return itThe(text, fem, pl) .. text end
+        if slot == "to_the" then return with("a") end
+        if slot == "time" then return with("di") end
+        if slot == "no" then
+            if pl or mass or abstract or always then return nil end  -- "Niente oro in vista"
+            if fem then return (startsWithVowel(text) and "nessun'" or "nessuna ") .. text end
+            return (itImpure(text) and "nessuno " or "nessun ") .. text
+        end
+        if slot == "one" then
+            if pl then return nil end                             -- "giaceva" would need a plural
+            if always or mass or abstract then return itThe(text, fem, pl) .. text end
+            return itOne(text, fem) .. text
+        end
+        if slot == "of_a" then
+            if always then return with("di") end
+            if mass or abstract or pl then return "di " .. text end
+            return "di " .. itOne(text, fem) .. text
+        end
+        if always then return itThe(text, fem, pl) .. text end    -- slot a
+        if abstract or pl then return text end
+        if mass then return with("di") end
+        return itOne(text, fem) .. text
+    end,
+}
+
+-------------------------------------------------------------------------------
 -- German: gender, case, article, adjective endings, weak nouns.
 -- Card: m/f/n gender, p plural · * mass (no article after "ein", "der" kept) ·
 -- ~ verbal noun, never an article (Springen) · ! always with its article ·

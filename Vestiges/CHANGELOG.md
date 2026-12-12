@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Italiano**: vestiges now read in Italian too, with their own grammar (il, lo, l', la; al, allo, dell'…). The Forever client has no other language left to add.
+
 ## 1.8.5 (2026-12-12)
 
 - Opening the world map no longer makes the game warn "assertion failed!" (visible with error-catching addons such as BugSack). The same fault could leave some vestiges and deaths off the map the first time it opened.

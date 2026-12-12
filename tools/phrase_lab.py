@@ -31,6 +31,7 @@ LANGS = [  # (sheet name, client locale, label, confidence)
     ("FR", "frFR", "Français", "bonne"),
     ("DE", "deDE", "Deutsch", "bonne"),
     ("ES", "esES", "Español (AL/EU)", "bonne"),
+    ("IT", "itIT", "Italiano", "bonne"),
     ("PT", "ptBR", "Português (BR)", "bonne"),
     ("RU", "ruRU", "Русский", "moyenne"),
     ("KO", "koKR", "한국어", "moyenne"),
@@ -151,6 +152,7 @@ def colon_rules(colon, plain):
 OTHER_PLAIN = {
     "deDE": {1: rule(a=(A, VERB), x=(A, FIXED))},
     "esES": {1: rule(a=(A, VERB), x=(A, FIXED)), 2: rule(x=(A, FIXED))},
+    "itIT": {1: rule(a=(A, VERB), x=(A, FIXED)), 2: rule(x=(A, FIXED))},
     "ptBR": {1: rule(a=(A, VERB), x=(A, FIXED)), 2: rule(x=(A, FIXED))},
     "koKR": {t: rule(x=(A, FIXED)) for t in (1, 2, 3, 5, 6, 7, 8, 13)},
     "ruRU": colon_rules({2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 15}, {1: rule(a=(A, VERB), x=(A, FIXED))}),
@@ -251,7 +253,7 @@ def auto_checks(loc, s):
         if re.search(r"\S[!?]", s.replace("…", "")): issues.append("espace manquante avant ! ou ?")
         if re.search(r"\S:", s): issues.append("espace manquante avant :")
         if re.search(r" de [aeiouyéèêàâîôûAEIOUYÉ]", s): issues.append("élision manquante")
-    elif loc in ("enUS", "deDE", "esES", "ptBR", "ruRU"):
+    elif loc in ("enUS", "deDE", "esES", "itIT", "ptBR", "ruRU"):
         if re.search(r" [!?:]", s): issues.append("espace avant ponctuation")
     if loc == "enUS":
         if re.search(r"\ba [aeiouAEIOU]", s): issues.append("« a » devant une voyelle")
@@ -259,6 +261,7 @@ def auto_checks(loc, s):
         if re.search(r"\bthe the\b|\ba the\b", s): issues.append("article en double")
     if loc == "frFR" and re.search(r" (à|de) les? ", s): issues.append("contraction manquante (au, aux, du, des)")
     if loc == "esES" and re.search(r" (a|de) el ", s): issues.append("contraction manquante (al, del)")
+    if loc == "itIT" and re.search(r" (a|di) (il|lo|la|i|gli|le) | (a|di) l'", s): issues.append("contraction manquante (al, del, dell'…)")
     if loc == "ptBR" and re.search(r" (a|de) (o|a|os|as) ", s): issues.append("contraction manquante (ao, à, do, da)")
     if loc == "deDE" and re.search(r"\b(der|die|das|dem|den|ein|eine|einen|einem|einer|kein|keine) (der|die|das|dem|den|ein|eine)\b", s):
         issues.append("article en double")

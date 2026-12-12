@@ -2,7 +2,7 @@
 from harness import Client, check
 
 print("30. Grammar: each word's card, in every language")
-GR = {loc: Client("G" + loc, locale=loc, seed=260) for loc in ("enUS", "frFR", "deDE", "esES", "ptBR", "ruRU", "koKR", "zhTW")}
+GR = {loc: Client("G" + loc, locale=loc, seed=260) for loc in ("enUS", "frFR", "deDE", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhTW")}
 def r(loc, *idx): return GR[loc].eval("NS.RenderPhrase(%s)" % ", ".join(map(str, idx + (0,) * (5 - len(idx)))))
 expect = [
     ("enUS", (6, 35), "If only I had a key..."), ("enUS", (6, 45), "If only I had food..."),
@@ -22,6 +22,11 @@ expect = [
     ("deDE", (12, 114), "Sucht den Scharlachroten Kreuzzug"), ("deDE", (4, 47), "Versucht es mit Springen"),
     ("esES", (11, 14), "Gloria al jefe"), ("esES", (8, 14), "Hora del jefe"), ("esES", (3, 153), "Cuidado con el agua"),
     ("esES", (5, 39), "¿Quizás oro?"), ("esES", (3, 62), "Cuidado con las aguas profundas"),
+    ("itIT", (3, 1), "Attenzione al nemico"), ("itIT", (3, 6), "Attenzione allo gnoll"), ("itIT", (3, 12), "Attenzione all'imboscata"),
+    ("itIT", (3, 42), "Attenzione al PNG"), ("itIT", (2, 37), "Nessuno scudo in vista"), ("itIT", (2, 34), "Nessun'erba in vista"),
+    ("itIT", (6, 39), "Se solo avessi dell'oro…"), ("itIT", (7, 4), "Visioni dei Defias…"), ("itIT", (7, 81), "Visioni di gloria…"),
+    ("itIT", (8, 92), "È l'ora del pisolino"), ("itIT", (8, 57), "È l'ora di nuotare"), ("itIT", (4, 52), "Prova ad aggirare"),
+    ("itIT", (11, 26), "Gloria all'Orda"), ("itIT", (12, 130), "Cerca uno sciamano"), ("itIT", (15, 76), "Qui giaceva la speranza"),
     ("ptBR", (11, 26), "Glória à Horda"), ("ptBR", (8, 14), "Hora do chefe"), ("ptBR", (11, 14), "Glória ao chefe"),
     ("koKR", (12, 1), "적을 찾아라"), ("koKR", (12, 14), "우두머리를 찾아라"), ("koKR", (15, 18), "여기 영웅이 잠들다"),
     ("koKR", (15, 14), "여기 우두머리가 잠들다"), ("koKR", (3, 63), "함정 주의"),
@@ -31,11 +36,12 @@ bad = [(loc, i, r(loc, *i), want) for loc, i, want in expect if r(loc, *i) != wa
 check(not bad, f"grammar forms in every language: articles, gender, contractions, cases, particles {bad[:3] or ''}")
 fallback = [("frFR", (3, 58), "Gare à : regarder en haut"), ("frFR", (15, 4), "Ici reposait : Défias"),
             ("deDE", (11, 4), "Gepriesen sei: Defias"), ("deDE", (2, 91), "Voraus keine Spur von: nichts zu sehen"),
-            ("esES", (15, 62), "Aquí yacía: aguas profundas"), ("koKR", (12, 42), "찾아라: NPC")]
+            ("esES", (15, 62), "Aquí yacía: aguas profundas"), ("itIT", (6, 47), "Se solo avessi: saltare…"),
+            ("itIT", (2, 39), "Niente oro in vista"), ("koKR", (12, 42), "찾아라: NPC")]
 bad = [(loc, i, r(loc, *i)) for loc, i, want in fallback if r(loc, *i) != want]
 check(not bad, f"a word with no fitting form keeps the plain template (verbs, set phrases, plural subjects, NPC) {bad or ''}")
 check(r("frFR", 1, 1, 2, 3, 108) == "Ennemi en vue mais gare au troll" and r("deDE", 1, 1, 2, 2, 1) == "Feind voraus aber kein Feind voraus"
-      and r("esES", 1, 1, 2, 5, 14) == "Enemigo más adelante pero ¿quizás un jefe?" and r("enUS", 9, 14, 2, 6, 35) == "Boss! but if only I had a key...",
+      and r("esES", 1, 1, 2, 5, 14) == "Enemigo más adelante pero ¿quizás un jefe?" and r("itIT", 9, 14, 2, 8, 92) == "Boss! ma è l'ora del pisolino" and r("enUS", 9, 14, 2, 6, 35) == "Boss! but if only I had a key...",
       "after a conjunction: the template is lowercased, the article too, a German noun keeps its capital")
 check(GR["frFR"].eval("NS.TemplateLabel(3)") == "Gare à ****" and GR["enUS"].eval("NS.TemplateLabel(6)") == "If only I had ****..."
       and GR["ruRU"].eval("NS.TemplateLabel(3)") == "Осторожно: ****" and GR["koKR"].eval("NS.TemplateLabel(12)") == "**** 찾아라",

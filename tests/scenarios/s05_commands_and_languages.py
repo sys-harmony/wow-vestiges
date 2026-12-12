@@ -40,6 +40,7 @@ def specs(txt): return sorted(_re.findall(r"%[+]?[ds]", txt))
 for code, locale, sample, expect in [("de", "deDE", "(1, 1, 2, 3, 61)", "Feind voraus aber hütet euch vor dem tödlichen Sturz"),
                                      ("es", "esES", "(9, 1, 2, 9, 56)", "¡Enemigo! pero ¡huir!"),
                                      ("es", "esMX", "(10, 93, 0, 0, 0)", "¿Libro?"),
+                                     ("it", "itIT", "(1, 1, 2, 3, 61)", "Nemico in vista ma attenzione alla caduta mortale"),
                                      ("pt", "ptBR", "(1, 10, 2, 12, 31)", "Inimigo raro à frente mas procure um tesouro"),
                                      ("ru", "ruRU", "(1, 1, 2, 3, 61)", "Враг впереди но осторожно: смертельное падение"),
                                      ("ko", "koKR", "(3, 10, 0, 0, 0)", "희귀 적 주의"),
@@ -65,21 +66,21 @@ check(ZH.eval("NS.RenderPhrase(9, 14, 2, 6, 35)") == "首領！但是要是有�
       "zhTW: no comma after a first part ending in ！ or ？")
 check(ZH.eval("NS.RenderPhrase(1, 1, 2, 3, 61)") == "前方有敵人，但是小心致命墜落", "zhTW: comma kept otherwise")
 # alignment: a shift of one index would garble every message, so check anchors
-ANCHORS = {10: ["seltener Gegner", "enemigo raro", "inimigo raro", "редкий враг", "희귀 적", "稀有敵人"],
-           31: ["Schatz", "tesoro", "tesouro", "сокровище", "보물", "寶藏"],
-           55: ["Vorsicht", "prudencia", "cautela", "осторожность", "신중함", "謹慎"],
-           61: ["tödlicher Sturz", "caída mortal", "queda mortal", "смертельное падение", "치명적인 낙하", "致命墜落"],
-           75: ["versteckter Durchgang", "pasaje oculto", "passagem secreta", "тайный проход", "숨겨진 통로", "隱密通道"],
-           93: ["Buch", "libro", "livro", "книга", "책", "書"],
-           94: ["Trogg", "trogg", "trogg", "трогг", "트로그", "穴居人"],
-           101: ["Harpyie", "arpía", "harpia", "гарпия", "하피", "鷹身人"],
-           112: ["Dämon", "demonio", "demônio", "демон", "악마", "惡魔"],
-           152: ["Reittier", "montura", "montaria", "ездовое животное", "탈것", "坐騎"],
-           205: ["Stufe zu hoch", "nivel demasiado alto", "nível alto demais", "слишком высокий уровень", "너무 높은 레벨", "等級太高"]}
+ANCHORS = {10: ["seltener Gegner", "enemigo raro", "nemico raro", "inimigo raro", "редкий враг", "희귀 적", "稀有敵人"],
+           31: ["Schatz", "tesoro", "tesoro", "tesouro", "сокровище", "보물", "寶藏"],
+           55: ["Vorsicht", "prudencia", "prudenza", "cautela", "осторожность", "신중함", "謹慎"],
+           61: ["tödlicher Sturz", "caída mortal", "caduta mortale", "queda mortal", "смертельное падение", "치명적인 낙하", "致命墜落"],
+           75: ["versteckter Durchgang", "pasaje oculto", "passaggio nascosto", "passagem secreta", "тайный проход", "숨겨진 통로", "隱密通道"],
+           93: ["Buch", "libro", "libro", "livro", "книга", "책", "書"],
+           94: ["Trogg", "trogg", "trogg", "trogg", "трогг", "트로그", "穴居人"],
+           101: ["Harpyie", "arpía", "arpia", "harpia", "гарпия", "하피", "鷹身人"],
+           112: ["Dämon", "demonio", "demone", "demônio", "демон", "악마", "惡魔"],
+           152: ["Reittier", "montura", "cavalcatura", "montaria", "ездовое животное", "탈것", "坐騎"],
+           205: ["Stufe zu hoch", "nivel demasiado alto", "livello troppo alto", "nível alto demais", "слишком высокий уровень", "너무 높은 레벨", "等級太高"]}
 TR = REF.lua.eval("NS.Translations")
-misaligned = [(i, c) for i, names in ANCHORS.items() for c, name in zip(["de", "es", "pt", "ru", "ko", "zhTW"], names)
+misaligned = [(i, c) for i, names in ANCHORS.items() for c, name in zip(["de", "es", "it", "pt", "ru", "ko", "zhTW"], names)
               if TR[c].words[i] != name]
-check(not misaligned, f"every language aligned with the phrase book on 6 anchor words {misaligned or ''}")
+check(not misaligned, f"every language aligned with the phrase book on 11 anchor words {misaligned or ''}")
 DEk = Client("TdeK", locale="deDE", seed=161)
 check(DEk.eval("NS.RenderPhrase(1, 1, 1, 8, 80)") == "Feind voraus und dann Zeit für die Freundschaft", "German: a noun template keeps its capital after a conjunction")
 DT = Client("Detect", seed=170)
@@ -88,8 +89,8 @@ check(DT.eval("VestigesCompass:IsShown()") == True and DT.eval("VestigesCompass.
       "detector: distance and arrow both show")
 DT.run("SIM.prints = {}; SlashCmdList.VESTIGES('compass')")
 check("/vg detector" in "\n".join(DT.lua.globals().SIM.prints.values()), "old 'compass' word is gone: help lists /vg detector")
-IT = Client("Tit", locale="itIT", seed=160)
-check(IT.eval("NS.RenderPhrase(1, 1, 0, 0, 0)") == "Enemy ahead", "itIT (no Forever client): falls back to English")
+CN = Client("TzhCN", locale="zhCN", seed=160)
+check(CN.eval("NS.RenderPhrase(1, 1, 0, 0, 0)") == "Enemy ahead", "zhCN (no Forever client): falls back to English")
 
 print("22. Atelier: retired Keeper vestiges are not Atelier additions")
 OLD = """VestigesAtelierDB = { nextId = 80, moved = { s00001 = true }, removed = {}, added = {}, seeds = {
@@ -129,7 +130,7 @@ check(FW.eval('NS.db.msgs["fw0003aa"] == nil') and FW.eval('NS.db.msgs["fw0004aa
       "gap (95-100) and out-of-range words are refused, without error")
 check(FW.eval("#NS.WordOrder") == 127 and FW.eval("NS.WordOrder[95]") == 101, "the composer lists the 127 known words only, new ones after the old")
 check(FW.eval('NS.Words[94].text') == "trogg" and FW.eval('NS.Words[94].cat') == 1, "'trogg' is a creature")
-for loc in ("deDE", "esES", "ptBR", "ruRU", "koKR", "zhTW"):
+for loc in ("deDE", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhTW"):
     X = Client("Fw" + loc, locale=loc, seed=191)
     check(X.eval("NS.RenderPhrase(1, 120, 0, 0, 0)") == X.eval("NS.RenderPhrase(1, 1, 0, 0, 0)"), f"{loc}: stand-in uses the translated 'enemy'")
 

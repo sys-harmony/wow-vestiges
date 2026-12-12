@@ -15,7 +15,7 @@ restent gravés plus longtemps.
 - **Tombes** : votre mort laisse un crâne aux couleurs de votre classe sur la carte. Si plusieurs aventuriers sont tombés au même endroit, une alerte de **fosse commune** vous prévient.
 - **Vestiges du Gardien** : 67 vestiges sont livrés avec l'addon (rares, élites, trésors, livres de bibliothèque, entrées de donjons, secrets à deviner, une route dangereuse et quelques clins d'œil), pour que le monde ne soit jamais vide. Ils ont une teinte bleu pâle et s'effacent d'eux-mêmes quand les joueurs ont gravé les leurs à côté.
 - **Comme un trésor** : un vestige est invisible sur la carte tant que vous ne l'avez pas trouvé. À 200 m, vous sentez sa présence et la distance s'affiche ; sur place, « Nouveau vestige découvert » et votre total grimpe. Ensuite seulement, il apparaît sur votre carte du monde.
-- **Multilingue sans traduction** : seuls des numéros circulent sur le réseau, et chaque client affiche la phrase dans sa langue. Toutes les langues du client Forever sont prises en charge : anglais, français, allemand, espagnol (Europe et Amérique latine), portugais du Brésil, russe, coréen et chinois traditionnel, chacune avec sa grammaire (articles, genre, cas, particules).
+- **Multilingue sans traduction** : seuls des numéros circulent sur le réseau, et chaque client affiche la phrase dans sa langue. Toutes les langues du client Forever sont prises en charge : anglais, français, allemand, espagnol (Europe et Amérique latine), italien, portugais du Brésil, russe, coréen et chinois traditionnel, chacune avec sa grammaire (articles, genre, cas, particules).
 
 ## Respect des règles de Blizzard
 - Aucun texte libre : pas d'insultes possibles, rien à modérer.

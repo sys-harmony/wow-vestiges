@@ -1,6 +1,6 @@
 -- Vestiges - Translations: every language of the WoW Forever client
--- (German, Spanish, Brazilian Portuguese, Russian, Korean, Traditional Chinese).
--- Forever has no Italian or Simplified Chinese client (Battle.net shop, Nov 2026).
+-- (German, Spanish, Italian, Brazilian Portuguese, Russian, Korean, Traditional
+-- Chinese). Forever has no Simplified Chinese client.
 -- French and English live in Locales.lua. Each language here replaces the
 -- English texts. Phrase tables keep the SAME ORDER as Locales.lua (indices
 -- travel on the network): append-only, one entry per index, never reorder.
@@ -159,6 +159,84 @@ T.es = {
         -- v1.6.9: future words sit in their category block (Locales.lua)
         [101] = "arpía", [102] = "centauro", [103] = "jabaespín", [104] = "lobo", [105] = "oso", [106] = "no-muerto", [107] = "ogro", [108] = "trol", [109] = "naga", [110] = "dragón", [111] = "elemental", [112] = "demonio", [151] = "buzón", [152] = "montura", [201] = "mina", [202] = "campamento", [203] = "torre", [204] = "puente", [205] = "nivel demasiado alto", [206] = "mazmorra",
         [113] = "goblin", [114] = "Cruzada Escarlata", [126] = "guerrero", [127] = "sacerdote", [128] = "paladín", [129] = "druida", [130] = "chamán", [131] = "brujo", [153] = "agua", [207] = "cementerio", [226] = "peligro", [227] = "ayuda", [228] = "gracias",
+    },
+}
+
+-------------------------------------------------------------------------------
+-- Italiano
+-------------------------------------------------------------------------------
+T.it = {
+    L = {
+        ENGRAVED_HERE = "Qui è inciso un vestigio",
+        BY = "Inciso da %s, %s",
+        APPRAISE = "Approva", DISPARAGE = "Disapprova",
+        APPRAISED = "Hai approvato questo vestigio.", DISPARAGED = "Hai disapprovato questo vestigio.",
+        COMPOSE_TITLE = "Incidi un vestigio",
+        TEMPLATE = "Formula", WORD = "Parola", CONJ = "Congiunzione (facoltativa)", NONE = "— nessuna —",
+        ENGRAVE = "Incidi qui", CANCEL = "Annulla",
+        ENGRAVED_OK = "Vestigio inciso. Altri viaggiatori lo troveranno.",
+        CANT_HERE = "Non puoi incidere qui (istanza, combattimento o posizione sconosciuta).",
+        TRIAL = "Gli account di prova possono leggere i vestigi, ma non inciderli.",
+        LIMIT = "Limite raggiunto: il tuo vestigio più vecchio è svanito.",
+        COMPASS = "Vestigio a %d m",
+        MASS_GRAVE = "Fossa comune: qui sono caduti %d avventurieri.",
+        DEATH_TIP = "%s (liv. %d) ha perso la vita qui",
+        SCORE = "Reputazione: %+d",
+        STATS = "%d vestigi (+%d del Custode) e %d tombe conosciuti. Rete: %s.",
+        SENSED = "Percepisci la presenza di un vestigio…",
+        NEW_VESTIGE = "Nuovo vestigio scoperto",
+        DISCOVERED_COUNT = "Vestigi scoperti: %d",
+        UNDISCOVERED = "Vestigio non scoperto", UNDISCOVERED_HINT = "Vai sul posto per leggerlo.",
+        BY_SEED = "Lasciato dal Custode dei Vestigi",
+        NET_ON = "connesso", NET_OFF = "non in linea (istanza o canale non disponibile)",
+        TOGGLED = "%s: %s", ON = "attivo", OFF = "disattivato",
+        HELP = "/vg: incidi un vestigio · /vg stats · /vg sync · /vg detector · /vg deaths · /vg popups · /vg minimap · /vg mine · /vg delete · /vg hidden · /vg unhide · /vg purge · /vg where · /vg demo [keeper]",
+        MINE_NONE = "Non hai vestigi attivi.",
+        MINE_PENDING = "non ancora inviato",
+        ERASE_HOW = "/vg delete N cancella per tutti il vestigio n. N di questo elenco (/vg delete da solo: il tuo più vicino, entro 30 m).",
+        ERASE_CONFIRM = "Cancellare questo vestigio per tutti i giocatori?\n\n«%s»\n\nÈ definitivo.",
+        ERASED_LOCAL = "Vestigio cancellato prima dell'invio: nessuno l'ha visto.",
+        ERASED_NET = "Vestigio cancellato. I giocatori connessi lo perdono subito, gli altri man mano che si sincronizzano.",
+        HIDE_LINK = "Non mostrare più questo vestigio",
+        HIDDEN_UNDO = "Vestigio nascosto · Annulla",
+        HIDDEN_MAP = "Nascosto · clic destro per mostrarlo di nuovo",
+        UNHIDDEN = "Vestigio di nuovo visibile: %s",
+        UNHIDDEN_ALL = "%d vestigi di nuovo visibili.",
+        NONE_HIDDEN = "Nessun vestigio nascosto.",
+        HIDDEN_LIST = "Vestigi nascosti: %d. /vg unhide mostra di nuovo l'ultimo (/vg unhide 3: il n. 3), /vg unhide all: tutti. Clic destro su uno nella mappa del mondo per sceglierlo.",
+        LABEL_COMPASS = "Rilevatore", LABEL_DEATHS = "Tombe", LABEL_POPUPS = "Finestre di scoperta",
+        LABEL_DEBUG = "Diagnostica", LABEL_MINIMAP = "Icona della minimappa",
+        MINIMAP_TIP = "Clic sinistro: incidi un vestigio\nClic destro: statistiche\nTrascina: sposta l'icona\n/vg minimap: nascondi l'icona",
+        AGO_MIN = "%d min fa", AGO_HOUR = "%d h fa", AGO_DAY = "%d g fa",
+        COMPARTMENT_TIP = "Clic: incidi un vestigio\nMaiusc-clic: statistiche",
+    },
+    templates = { "%s in vista", "Niente %s in vista", "Attenzione a: %s", "Prova: %s",
+        "Forse: %s?", "Se solo avessi: %s…", "Visioni di: %s…", "È l'ora di: %s", "%s!", "%s?",
+        "Gloria a: %s", "Cerca: %s", "Probabilmente: %s", "Ah… %s", "Qui giaceva: %s" },
+    conj = { "e poi", "ma", "quindi", "oppure", "tuttavia", "a maggior ragione", "insomma", "tranne", "a proposito", "eppure" },
+    cats = { "Creature", "Gente", "Oggetti", "Tattiche", "Luoghi e situazioni", "Concetti" },
+    words = {
+        "nemico", "mostro", "murloc", "Defias", "coboldo", "gnoll", "raptor", "ragno", "nemico élite",
+        "nemico raro", "pattuglia", "imboscata", "guardiano", "boss", "branco",
+        "avventuriero", "amico", "eroe", "guaritore", "tank", "mago", "ladro", "cacciatore", "bugiardo", "sciocco",
+        "Orda", "Alleanza", "Skyborne", "gruppo", "fantasma",
+        "tesoro", "forziere", "filone", "erba", "chiave", "pozione", "scudo", "spada", "oro",
+        "bottino", "missione", "PNG", "fuoco da campo", "maestro di volo", "cibo",
+        "attacco alle spalle", "saltare", "correre", "furtività", "uno alla volta", "combattimento a distanza",
+        "aggirare", "pazienza", "perseveranza", "prudenza", "fuggire", "nuotare", "guardare in alto",
+        "guardare in basso", "riposare",
+        "caduta mortale", "acque profonde", "trappola", "scorciatoia", "vicolo cieco", "nascondiglio",
+        "vista magnifica", "posto sicuro", "sentiero", "segreto", "illusione", "rigenerazione rapida",
+        "grotta", "vetta", "passaggio nascosto",
+        "speranza", "disperazione", "fortuna", "sfortuna", "amicizia", "gloria", "sofferenza", "morte", "vita",
+        "nostalgia", "viaggio", "avventura", "mistero", "trionfo", "i bei vecchi tempi",
+        "niente da vedere", "pisolino", "libro", "trogg",
+        -- future words sit in their category block (Locales.lua)
+        [101] = "arpia", [102] = "centauro", [103] = "verrospino", [104] = "lupo", [105] = "orso", [106] = "non morto", [107] = "ogre", [108] = "troll", [109] = "naga", [110] = "drago", [111] = "elementale", [112] = "demone", [113] = "goblin", [114] = "Crociata Scarlatta",
+        [126] = "guerriero", [127] = "sacerdote", [128] = "paladino", [129] = "druido", [130] = "sciamano", [131] = "stregone",
+        [151] = "cassetta della posta", [152] = "cavalcatura", [153] = "acqua",
+        [201] = "miniera", [202] = "accampamento", [203] = "torre", [204] = "ponte", [205] = "livello troppo alto", [206] = "spedizione", [207] = "cimitero",
+        [226] = "pericolo", [227] = "aiuto", [228] = "grazie",
     },
 }
 
