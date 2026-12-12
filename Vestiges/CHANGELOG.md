@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.8.4 (2026-12-12)
 
 - A Keeper vestige you had disparaged before 1.7.0, then shown again with `/vg unhide`, no longer hides itself again at the next login.
 - Saved data now carries a version number, and each upgrade of it runs once. A save from a newer version of the addon is left as it is.
