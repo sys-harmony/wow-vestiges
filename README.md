@@ -32,7 +32,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/vestiges), [Wago](h
 |---|---|
 | [`Vestiges/`](Vestiges) | The addon, exactly as players get it |
 | [`Vestiges_Atelier/`](Vestiges_Atelier) | The maintainer's workshop: a second addon to place the Keeper's vestiges in game and export them. Never published |
-| [`tests/`](tests) | Multi-client tests: a WoW stub and the scenarios, driven from Python through `lupa` |
+| [`tests/`](tests) | Multi-client tests driven from Python through `lupa`: a WoW stub, the harness and one scenario file per theme in `tests/scenarios/` |
 | [`tools/`](tools) | The Keeper's vestiges generator and its in-game corrections, the phrase lab |
 | [`docs/`](docs) | [Development guide](docs/development.md) (Keeper's vestiges, the Atelier, adding words), the CurseForge and Wago page text, images |
 | [`.github/workflows/`](.github/workflows) | Lint and tests on every push; release on every tag |

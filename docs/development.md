@@ -80,6 +80,8 @@ python3 tests/run_tests.py    # multi-client tests of the addon's code, on Lua 5
 python3 tools/gen_seeds.py    # must leave Vestiges/Seeds.lua unchanged
 ```
 
+`tests/run_tests.py` runs the files of `tests/scenarios/` in order. Each scenario starts its own simulated clients with the tools of `tests/harness.py` (`Client`, `check`, `network_step`); a new test goes in the scenario of its theme, or in a new file added to `SCENARIOS` in `run_tests.py`.
+
 The CI runs all three on every push, and before every release: it fails if `Seeds.lua` differs from what the generator produces, so the shipped pack always matches `DATA` and `tools/corrections.txt`. `.luacheckrc` lists the WoW API the addon and the Atelier use: luacheck reports any other global, which is either new API to add to the list or a typo.
 
 ## Saved data
