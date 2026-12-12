@@ -167,7 +167,7 @@ local RAW_WORDS = {
 
 -- Future words do not follow on from 94: each category gets its own block of
 -- numbers, so a player on an older version who receives a vestige with a word
--- he does not know yet still reads it, with a stand-in word of the same kind
+-- they do not know yet still reads it, with a stand-in word of the same kind
 -- ("enemy" for a new creature) instead of losing the whole message.
 -- Add new words to MORE_WORDS with an index inside their category's block,
 -- and the same index in every language of Translations.lua. Never reuse one.
