@@ -26,6 +26,9 @@ Translations.lua
 Grammar.lua
 Seeds.lua
 Core.lua
+Geo.lua
+Store.lua
+Commands.lua
 Net.lua
 World.lua
 UI.lua
