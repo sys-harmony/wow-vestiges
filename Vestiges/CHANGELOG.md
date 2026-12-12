@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.9.0 (2026-12-12)
 
 - **Italiano**: vestiges now read in Italian too, with their own grammar (il, lo, l', la; al, allo, dell'…). The Forever client has no other language left to add.
 
