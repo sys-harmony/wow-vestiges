@@ -69,13 +69,12 @@ end
 
 local ID_CHARS = "0123456789abcdefghijklmnopqrstuvwxyz"
 function ns.NewId()
-    local t, out = {}, nil
+    local t = {}
     for i = 1, 10 do
         local r = math.random(1, #ID_CHARS)
         t[i] = ID_CHARS:sub(r, r)
     end
-    out = table.concat(t)
-    return out
+    return table.concat(t)
 end
 
 function ns.Ago(ts)
