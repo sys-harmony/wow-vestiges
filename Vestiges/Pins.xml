@@ -7,11 +7,11 @@
                 <Texture parentKey="Icon" setAllPoints="true"/>
             </Layer>
         </Layers>
+        <!-- Only OnLoad here: the map sets the mouse scripts itself, calling the mixin's
+             OnMouseEnter, OnMouseLeave and OnMouseUp (it asserts that a pin defines no
+             OnEnter / OnLeave of its own). -->
         <Scripts>
             <OnLoad method="OnLoad"/>
-            <OnEnter method="OnMouseEnter"/>
-            <OnLeave method="OnMouseLeave"/>
-            <OnMouseUp method="OnMouseUp"/>
         </Scripts>
     </Frame>
 </Ui>

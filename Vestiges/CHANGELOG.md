@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Opening the world map no longer makes the game warn "assertion failed!" (visible with error-catching addons such as BugSack). The same fault could leave some vestiges and deaths off the map the first time it opened.
+- The addon's name in the add-on list is no longer gold, like the other addons.
+
 ## 1.8.4 (2026-12-12)
 
 - A Keeper vestige you had disparaged before 1.7.0, then shown again with `/vg unhide`, no longer hides itself again at the next login.
