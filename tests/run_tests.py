@@ -691,6 +691,7 @@ check(DC.eval("NS.DiscoveredCount()") == 1, "the count survives when the vestige
 # migration of an old save: own ids and leftovers are not counted, real ones are
 OLD = Client("OldSave", seed=221)
 OLD.run("""
+VestigesDB.version = 1
 VestigesDB.discoveredTotal = nil
 VestigesDB.discovered = { s00001 = 1, s00002 = 1, gone000000 = 1 }
 SIM.Fire("ADDON_LOADED", "Vestiges")
@@ -890,7 +891,13 @@ check(KV.eval('NS.db.hidden["s00001"] ~= nil') and KV.eval('NS.IsVisible(NS.seed
       "a Keeper vestige disparaged before 1.7 is now hidden, and can be shown again")
 KV.run('SlashCmdList.VESTIGES("unhide")')
 check(KV.eval('NS.db.hidden["s00001"] == nil'), "...with /vg unhide")
-check(not HV.errors() and not KV.errors(), "no Lua error")
+check(KV.eval("NS.db.version") == 2, "the old save is now at version 2")
+KV.run('SIM.Fire("ADDON_LOADED", "Vestiges")')
+check(KV.eval('NS.db.hidden["s00001"] == nil'), "...and it stays shown after a reload (the migration runs once)")
+NEWER = Client("Newer", seed=212, pre_lua='VestigesDB = { version = 99, seedVotes = { s00001 = -1 } }')
+check(NEWER.eval("NS.db.version") == 99 and NEWER.eval('NS.db.hidden["s00001"] == nil'),
+      "a save from a newer version is left as it is")
+check(not HV.errors() and not KV.errors() and not NEWER.errors(), "no Lua error")
 
 print("26. Erasing your own vestige (/vg delete)")
 # not sent yet: it never leaves

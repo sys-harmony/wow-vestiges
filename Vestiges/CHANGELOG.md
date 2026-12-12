@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A Keeper vestige you had disparaged before 1.7.0, then shown again with `/vg unhide`, no longer hides itself again at the next login.
+- Saved data now carries a version number, and each upgrade of it runs once. A save from a newer version of the addon is left as it is.
+
 ## 1.8.3 (2026-12-11)
 
 - New Keeper vestige in Dustwallow Marsh, at the entrance of Bloodfen Burrow: *"Cave ahead but if only I had a quest..."*. With the bridge in Swamp of Sorrows and the waterfall in the Hinterlands, the three clues of Cortello's Riddle now each have their vestige.

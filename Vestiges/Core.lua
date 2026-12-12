@@ -18,7 +18,7 @@ ns.PENDING_VOTE_MAX   = 400        -- waiting votes, all voters together
 ns.PENDING_VOTE_PER   = 40         -- waiting votes from one voter
 
 local DEFAULTS = {
-    version  = 1,
+    version  = 1,    -- saved data version, see MIGRATIONS (1: saves before numbered versions)
     settings = { compass = true, deaths = true, popups = true, minimap = true },
     msgs     = {},
     deaths   = {},
@@ -649,6 +649,34 @@ local function copyDefaults(dst, src)
     end
 end
 
+-------------------------------------------------------------------------------
+-- Saved data versions
+-- MIGRATIONS[v] upgrades a save from version v - 1 to v, once. Saves made before
+-- numbered versions carry version 1. A save from a newer version of the addon is
+-- left as it is. Never edit a published migration: add a new one.
+-------------------------------------------------------------------------------
+local SCHEMA = 2
+local MIGRATIONS = {
+    -- 2: the fixes earlier versions applied at every login, now applied once.
+    [2] = function(db)
+        -- Saves from before the lifetime counter: start from the valid discoveries
+        -- (before pruning, so nothing found is lost), without own vestiges or leftovers.
+        if db.discoveredTotal == nil then db.discoveredTotal = validDiscoveries() end
+        -- Before 1.7.0 a disparaged Keeper vestige vanished for good: it is now
+        -- hidden, which can be undone. Applied once, so that /vg unhide sticks.
+        for id, v in pairs(db.seedVotes) do
+            if v == -1 and ns.seeds[id] and not db.hidden[id] then db.hidden[id] = ns.Now() end
+        end
+    end,
+}
+
+local function migrate(db)
+    local from = tonumber(db.version) or 1
+    if from > SCHEMA then return end
+    for v = from + 1, SCHEMA do MIGRATIONS[v](db) end
+    db.version = SCHEMA
+end
+
 ns.On("ADDON_LOADED", function(name)
     if name ~= ADDON then return end
     VestigesDB = VestigesDB or {}
@@ -660,14 +688,7 @@ ns.On("ADDON_LOADED", function(name)
     for _, s in ipairs(ns.SEEDS or {}) do
         if ns.ValidSeed(s) then ns.seeds[s.id] = seedEntry(s) end
     end
-    -- Saves from before the lifetime counter: start from the valid discoveries
-    -- (before pruning, so nothing found is lost), without own vestiges or leftovers.
-    if ns.db.discoveredTotal == nil then ns.db.discoveredTotal = validDiscoveries() end
-    -- Before 1.7.0 a disparaged Keeper vestige vanished for good: it is now hidden,
-    -- which can be undone.
-    for id, v in pairs(ns.db.seedVotes) do
-        if v == -1 and ns.seeds[id] and not ns.db.hidden[id] then ns.db.hidden[id] = ns.Now() end
-    end
+    migrate(ns.db)   -- after the seeds are known, before pruning
     ns.Prune()
     ns.RebuildIndexes()
     ns.UpdateSeedRetirement()
