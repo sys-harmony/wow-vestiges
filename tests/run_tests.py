@@ -5,7 +5,10 @@ from lupa import lua51
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "Vestiges"
 STUB = (pathlib.Path(__file__).parent / "wowstub.lua").read_text()
-FILES = ["Locales.lua", "Translations.lua", "Grammar.lua", "Seeds.lua", "Core.lua", "Net.lua", "World.lua", "UI.lua", "Minimap.lua", "API.lua"]
+# The addon's Lua files in the order the game loads them: the TOC is the source of truth.
+# XML files are left out: the stub creates their frames and mixins itself.
+FILES = [line.strip() for line in (ROOT / "Vestiges.toc").read_text(encoding="utf-8").splitlines()
+         if line.strip().endswith(".lua") and not line.startswith("#")]
 ATELIER = ROOT.parent / "Vestiges_Atelier" / "Atelier.lua"
 
 failures = 0
