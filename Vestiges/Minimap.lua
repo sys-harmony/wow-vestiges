@@ -7,7 +7,7 @@
 local ADDON, ns = ...
 local L = ns.L
 
-local ICON = "Interface\\Icons\\INV_Misc_Rune_01"
+local ICON = "Interface\\AddOns\\Vestiges\\Media\\icon"   -- the logo, drawn round for this button
 local PAD = 5             -- distance outside the minimap edge (same as LibDBIcon)
 local DEFAULT_ANGLE = 220 -- degrees, bottom-left of the minimap
 
@@ -54,9 +54,8 @@ local function create()
 
     local icon = b:CreateTexture(nil, "ARTWORK")
     icon:SetTexture(ICON)
-    icon:SetSize(18, 18)
+    icon:SetSize(20, 20)
     icon:SetPoint("CENTER", 0, 1)
-    icon:SetTexCoord(0.05, 0.95, 0.05, 0.95)
     b.icon = icon
 
     local border = b:CreateTexture(nil, "OVERLAY")

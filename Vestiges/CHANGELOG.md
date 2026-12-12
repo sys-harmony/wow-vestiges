@@ -4,6 +4,7 @@
 
 - Opening the world map no longer makes the game warn "assertion failed!" (visible with error-catching addons such as BugSack). The same fault could leave some vestiges and deaths off the map the first time it opened.
 - The addon's name in the add-on list is no longer gold, like the other addons.
+- The minimap button, the add-on list and the add-ons menu now show the addon's own logo, redrawn to stay recognisable at that small size.
 
 ## 1.8.4 (2026-12-12)
 

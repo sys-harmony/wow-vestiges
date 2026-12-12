@@ -12,7 +12,7 @@
 ## Author: sys-harmony
 ## Version: @project-version@
 ## Category: Map & Minimap
-## IconTexture: Interface\Icons\INV_Misc_Rune_01
+## IconTexture: Interface\AddOns\Vestiges\Media\icon
 ## AddonCompartmentFunc: Vestiges_OnCompartmentClick
 ## AddonCompartmentFuncOnEnter: Vestiges_OnCompartmentEnter
 ## AddonCompartmentFuncOnLeave: Vestiges_OnCompartmentLeave
