@@ -7,9 +7,10 @@
 -- Wire format (":"-separated, decimal integers, coordinates x10000):
 --   N/R  id:author:map:x:y:inst:wx:wy:t1:w1:c:t2:w2:ts     new / relayed vestige
 --   D/E  id:author:map:x:y:inst:wx:wy:lvl:class:ts         new / relayed death
---   V    id:vote                                           vote (+1 / -1)
+--   V    id:vote                                           vote (+1 / -1), sent live
+--   W    id:vote:ts                                        a voter repeating his own vote
 --   Q    map:count:hash                                    "what do you know here?"
--- N, D and V must come from their author (sender is authenticated by the server).
+-- N, D, V and W must come from their author (sender is authenticated by the server).
 -- R and E are relays used by the gossip sync.
 --   S  map:count:hash:buckets   sync request; buckets = 16 x 3 hex digits, one
 --      fingerprint per bucket of ids, so peers send only what differs.
