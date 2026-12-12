@@ -48,7 +48,7 @@ check(A.eval(f'NS.db.msgs["{mid}"].score') == 0, "author's own vote recorded loc
 
 import math
 print("5. Discovery: compass then popup")
-B.run("wipe(NS.db.discovered)")   # Bob read it on arrival (he stood on it): forget, so it is treasure again
+B.run("wipe(NS.db.discovered)")   # Bob read it on arrival (they stood on it): forget, so it is treasure again
 B.move(600 + 40, -8900)  # player 40 yd north of the vestige
 B.clear_events(); B.advance(1)
 comp = [e for e in B.events("COMPASS") if e[2] is not None]

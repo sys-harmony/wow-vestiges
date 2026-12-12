@@ -152,7 +152,7 @@ check(DM.eval("_G.VestigesReader.entry.seed") == True, "/vg demo keeper shows a 
 DM.run('_G.VestigesReader.down:GetScript("OnClick")(); _G.VestigesReader.up:GetScript("OnClick")()')
 check(DM.eval("next(NS.db.seedVotes) == nil") and DM.eval("next(NS.db.votes) == nil") and not DM.errors(), "demo votes change nothing, no error")
 
-print("29. Votes: the latest wins, early votes wait, each voter repeats his own")
+print("29. Votes: the latest wins, early votes wait, each voter repeats their own")
 V1 = Client("Vera", seed=250)
 now = V1.eval("NS.Now()")
 def vmsg(vid, ts): return f"N:{vid}:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:3:0:0:0:{ts}"
@@ -190,7 +190,7 @@ check(V2.eval("NS.PendingVoteCount()") == 400, "and all of them together stay un
 check(V2.eval("next(VestigesDB.pendingVotes) ~= nil"), "waiting votes are saved with the rest (a reload keeps them)")
 V2.run("for _, l in pairs(NS.db.pendingVotes) do for _, p in pairs(l) do p.at = NS.Now() - 8 * 86400 end end; NS.Prune()")
 check(V2.eval("NS.PendingVoteCount()") == 0, "they are dropped after a week without their vestige")
-# each voter repeats his own votes, for the zone he is in
+# each voter repeats their own votes, for the zone they are in
 VR = Client("Rex", seed=252); OT = Client("Otto", seed=253)
 for c in (VR, OT): c.advance(40); c.outbox()
 VR.deliver(vmsg("vtst0001", now), "Neo-Ysondre"); VR.deliver(vmsg("vtst0004", now), "Neo-Ysondre")
@@ -211,13 +211,13 @@ VR.deliver(q.replace("S:1429:", "S:1436:", 1), OT.full); VR.advance(20)
 check(not [m for m in VR.outbox() if m.startswith("W:")], "someone arriving in another zone: nothing")
 VR.deliver(q, OT.full); VR.advance(20)
 ws = [m for m in VR.outbox() if m.startswith("W:")]
-check(len(ws) == 2, "someone arriving in your zone: you repeat your votes for him")
+check(len(ws) == 2, "someone arriving in your zone: you repeat your votes for them")
 OT.deliver(vmsg("vtst0001", now), "Neo-Ysondre")
 for m in ws: OT.deliver(m, VR.full)
 check(OT.eval('NS.db.votes["vtst0001"]["Rex-Ysondre"]') == 1 and score(OT, "vtst0001") == 1,
-      "he gets your vote although he was not there when you cast it")
+      "they get your vote although they were not there when you cast it")
 check(OT.eval('NS.db.votes["vtst0004"] == nil') and OT.eval("NS.PendingVoteCount()") == 1,
-      "a vote on a vestige he lacks waits for it")
+      "a vote on a vestige they lack waits for it")
 VR.run("NS.VOTE_BURST = 1; NS.VOTE_COOLDOWN = 0"); VR.run("NS.AnnounceVotes(1429)"); VR.advance(1)
 ws = [m for m in VR.outbox() if m.startswith("W:")]
 check(len(ws) == 1, "at most VOTE_BURST votes at a time, newest first")

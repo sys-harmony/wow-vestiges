@@ -75,19 +75,19 @@ end
 -- Votes (v1.8.0)
 -- One slot per voter and vestige, holding the vote and its server time. The
 -- latest vote wins, so a vote can arrive twice, late or out of order: every
--- client ends with the same slot. Votes only ever come from the voter himself
+-- client ends with the same slot. Votes only ever come from the voter themselves
 -- (the server vouches for the sender), never relayed by someone else.
 -------------------------------------------------------------------------------
 local function countPending(voter)
-    local all, his, oldest, oldestId, oldestVoter = 0, 0, nil, nil, nil
+    local all, own, oldest, oldestId, oldestVoter = 0, 0, nil, nil, nil
     for id, list in pairs(ns.db.pendingVotes) do
         for who, p in pairs(list) do
             all = all + 1
-            if who == voter then his = his + 1 end
+            if who == voter then own = own + 1 end
             if not oldest or p.at < oldest then oldest, oldestId, oldestVoter = p.at, id, who end
         end
     end
-    return all, his, oldestId, oldestVoter
+    return all, own, oldestId, oldestVoter
 end
 
 local function dropPending(id, voter)
@@ -104,8 +104,8 @@ local function keepPending(id, voter, v, ts)
     local old = list and list[voter]
     if old and old.t > ts then return false end
     if not old then
-        local all, his, oldestId, oldestVoter = countPending(voter)
-        if his >= ns.PENDING_VOTE_PER then return false end   -- one voter cannot fill it
+        local all, own, oldestId, oldestVoter = countPending(voter)
+        if own >= ns.PENDING_VOTE_PER then return false end   -- one voter cannot fill it
         if all >= ns.PENDING_VOTE_MAX then dropPending(oldestId, oldestVoter) end
     end
     if not list then list = {}; ns.db.pendingVotes[id] = list end
@@ -233,7 +233,7 @@ end
 -- Already sent: an X message, accepted only from the author (the server vouches
 -- for the sender). Every client keeps a tombstone for the vestige's longest
 -- lifetime and refuses it from then on; when the author sees someone still
--- relaying it, his client sends the X again.
+-- relaying it, their client sends the X again.
 -------------------------------------------------------------------------------
 function ns.IsErased(id) return ns.db.erased[id] ~= nil end
 

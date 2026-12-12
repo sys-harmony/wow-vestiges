@@ -8,14 +8,14 @@
 --   N/R  id:author:map:x:y:inst:wx:wy:t1:w1:c:t2:w2:ts     new / relayed vestige
 --   D/E  id:author:map:x:y:inst:wx:wy:lvl:class:ts         new / relayed death
 --   V    id:vote                                           vote (+1 / -1), sent live
---   W    id:vote:ts                                        a voter repeating his own vote
+--   W    id:vote:ts                                        a voter repeating their own vote
 --   Q    map:count:hash                                    "what do you know here?"
 -- N, D, V and W must come from their author (sender is authenticated by the server).
 -- R and E are relays used by the gossip sync.
 --   S  map:count:hash:buckets   sync request; buckets = 16 x 3 hex digits, one
 --      fingerprint per bucket of ids, so peers send only what differs.
 --   Q  map:count:hash           older sync request (still answered)
---   X  id                       the author erases his own vestige (v1.7.1). Only
+--   X  id                       the author erases their own vestige (v1.7.1). Only
 --      accepted from the author; older versions ignore it (unknown op).
 
 local ADDON, ns = ...
@@ -112,7 +112,7 @@ function ns.Decode(text)
         local v = tonumber(f[3])
         if not validId(f[2]) or (v ~= 1 and v ~= -1) then return nil end
         return "vote", { id = f[2], v = v }
-    elseif op == "W" and #f == 4 then   -- v1.8.0: a voter repeating his own vote, with its time
+    elseif op == "W" and #f == 4 then   -- v1.8.0: a voter repeating their own vote, with its time
         local v, ts = tonumber(f[3]), num(f[4], 1, BIG)
         if not validId(f[2]) or (v ~= 1 and v ~= -1) or not ts or ts > ns.Now() + 600 then return nil end
         return "vote", { id = f[2], v = v, ts = ts }
@@ -399,7 +399,7 @@ end
 ns.PickForResponse = pickForResponse   -- for the tests
 
 local function answerQuery(q, sender)
-    -- Someone arrived in our zone: he may lack our votes, whatever the digest says.
+    -- Someone arrived in our zone: they may lack our votes, whatever the digest says.
     local pos = ns.GetPlayerPos and ns.GetPlayerPos()
     if pos and pos.map == q.map then announceVotesSoon(q.map, 4, 12) end
     local count, hash = ns.MapDigest(q.map)

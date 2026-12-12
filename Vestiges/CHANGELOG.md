@@ -52,7 +52,7 @@ Phrases now read naturally in every language, 13 new words, and votes reach ever
 - Players who were offline when you voted now get your vote too. Your client repeats your own votes for the zone you are in, when you arrive there and when another Vestiges user arrives there: at most 12 votes, once every 20 minutes per zone, in the slow lane of the channel.
 - The latest vote wins. Each vote carries its time, so a vote heard twice, late or out of order never undoes a newer one. Changing your mind works as before.
 - A vote that arrives before its vestige is no longer lost: it waits (up to a week) and counts as soon as the vestige arrives. One player cannot keep more than 40 votes waiting, all players together 400.
-- Still one vote per character and per vestige, and still no way to vote in someone else's name: a vote is only ever accepted from the voter himself (the game vouches for the sender), never relayed by others. Scores never travel, each client counts the votes itself.
+- Still one vote per character and per vestige, and still no way to vote in someone else's name: a vote is only ever accepted from the voter themselves (the game vouches for the sender), never relayed by others. Scores never travel, each client counts the votes itself.
 - Compatible with older versions: a new vote still leaves once, live, in the old format, so clients before 1.8.0 count it as before. They ignore the repeats.
 - Unchanged: engraving, discovery, hiding, erasing and Keeper vestiges (their votes stay on your computer).
 
@@ -209,7 +209,7 @@ Phrases now read naturally in every language, 13 new words, and votes reach ever
 
 Feedback from the first players:
 - Nothing is sent live any more, so nobody can use the addon to track players, even on PvP servers: a new vestige leaves 2 to 4 minutes after you engrave it, a death 10 to 15 minutes later. Pending ones are kept across a reload or a logout, and are never handed out by a sync before they leave.
-- Sync reaches every vestige of a zone. Before, a sync always sent back the same 14 best vestiges, deaths last, and a newcomer could never get the rest. Now each side compares a short summary of the zone, only the differences travel, vestiges not sent lately come first, deaths are mixed in, and a newcomer asks again every 20 seconds while there is still something to learn. A player asking for a sync no longer silences the players who answer him.
+- Sync reaches every vestige of a zone. Before, a sync always sent back the same 14 best vestiges, deaths last, and a newcomer could never get the rest. Now each side compares a short summary of the zone, only the differences travel, vestiges not sent lately come first, deaths are mixed in, and a newcomer asks again every 20 seconds while there is still something to learn. A player asking for a sync no longer silences the players who answer them.
 - The minimap icon tooltip no longer says 1 vestige discovered when you have discovered none. The count is now a lifetime count: it no longer counts your own vestiges, and no longer goes down when vestiges fade. `/vg purge` resets it.
 - The minimap icon is centred in its round frame and sits at the same distance from the minimap as other addons' icons.
 
