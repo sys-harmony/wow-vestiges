@@ -1,6 +1,6 @@
 -- Vestiges - Commands: /vestiges (/vg), the erase dialog, the addon menu entry
 
-local _, ns = ...
+local ADDON, ns = ...
 local L = ns.L
 
 -------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 -- Vestiges - MapPins: discovered vestiges and deaths on the world map
 
-local _, ns = ...
+local ADDON, ns = ...
 local L = ns.L
 local GOLD, SEED_TINT, classColor = ns.Style.GOLD, ns.Style.SEED_TINT, ns.Style.classColor -- UI.lua
 

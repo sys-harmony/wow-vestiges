@@ -6,7 +6,7 @@
 -- travel on the network): append-only, one entry per index, never reorder.
 -- Missing entries simply fall back to English.
 
-local _, ns = ...
+local ADDON, ns = ...
 local lang = ns.lang
 
 local T = {}

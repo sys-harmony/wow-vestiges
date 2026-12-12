@@ -1,4 +1,4 @@
--- Vestiges - Grammar: each word's little grammar card, per language (v1.8.0).
+-- Vestiges - Grammar: each word's little grammar card, per language
 -- Only indices travel: grammar is applied when a client shows a phrase, in its
 -- own language, so nothing changes on the network and older versions simply
 -- keep their plainer wording.
@@ -10,7 +10,7 @@
 -- Russian (cases) and Chinese (nothing to agree) keep their plain templates.
 -- Cards are keyed by word index (append-only, like the words themselves).
 
-local _, ns = ...
+local ADDON, ns = ...
 local lang = ns.lang
 local G = {}
 

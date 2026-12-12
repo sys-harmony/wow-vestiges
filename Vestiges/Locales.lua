@@ -1,10 +1,10 @@
--- Vestiges - Locales & phrase book
+-- Vestiges - Locales: the phrase book and the interface texts
 -- IMPORTANT (protocol): messages travel as numeric indices into the tables
 -- below, and every client renders them in its own language. These tables are
 -- therefore APPEND-ONLY: never reorder, never delete, only add at the end.
 -- Free text is never transmitted, which keeps the network tiny and abuse-free.
 
-local _, ns = ...
+local ADDON, ns = ...
 
 local LOCALE = GetLocale and GetLocale() or "enUS"
 local isFR = (LOCALE == "frFR")

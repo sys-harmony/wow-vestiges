@@ -1,6 +1,6 @@
 -- Vestiges - Store: vestiges and deaths, votes, erasing, hiding, the Keeper's seeds
 
-local _, ns = ...
+local ADDON, ns = ...
 local indexAdd, indexRemove = ns.IndexAdd, ns.IndexRemove -- Geo.lua
 
 -------------------------------------------------------------------------------

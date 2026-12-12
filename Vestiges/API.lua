@@ -1,8 +1,7 @@
--- Vestiges - Public API
--- A small, stable surface for companion addons (Vestiges_Atelier).
+-- Vestiges - API: a small, stable surface for companion addons (Vestiges_Atelier)
 -- Everything else in the addon stays private.
 
-local _, ns = ...
+local ADDON, ns = ...
 
 VestigesAPI = {
     version = 1,

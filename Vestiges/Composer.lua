@@ -1,6 +1,6 @@
 -- Vestiges - Composer: the window that engraves a new vestige
 
-local _, ns = ...
+local ADDON, ns = ...
 local L = ns.L
 local FANCY_FONT, makeButton = ns.Style.FANCY_FONT, ns.Style.makeButton -- UI.lua
 

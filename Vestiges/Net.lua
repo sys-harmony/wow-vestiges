@@ -1,4 +1,4 @@
--- Vestiges - Network: wire format, throttled sending, gossip sync
+-- Vestiges - Net: wire format, throttled sending, gossip sync
 --
 -- Transport: hidden addon messages on a custom channel, open world only.
 -- Midnight/Forever rules respected: nothing is sent inside instances or during
@@ -17,7 +17,7 @@
 --   X  id                       the author erases his own vestige (v1.7.1). Only
 --      accepted from the author; older versions ignore it (unknown op).
 
-local _, ns = ...
+local ADDON, ns = ...
 
 local PREFIX   = "VESTIGES1"
 local CHANNEL  = "VestigesNet"

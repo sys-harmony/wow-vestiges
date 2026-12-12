@@ -1,10 +1,10 @@
--- Vestiges - Minimap button
+-- Vestiges - Minimap: the minimap button
 -- Left-click: engrave (same as /vg). Right-click or Shift-click: stats.
 -- Drag it around the minimap; /vg minimap hides or shows it.
 -- Hand-made (no LibDBIcon) so the addon stays dependency-free, with the same
 -- geometry as LibDBIcon so it lines up with every other minimap button.
 
-local _, ns = ...
+local ADDON, ns = ...
 local L = ns.L
 
 local ICON = "Interface\\Icons\\INV_Misc_Rune_01"

@@ -1,6 +1,6 @@
 -- Vestiges - World: position, proximity discovery, deaths, engraving
 
-local _, ns = ...
+local ADDON, ns = ...
 local L = ns.L
 
 local READ_RADIUS     = 10    -- yards: the popup appears (scan every 0.1 s: a mount moves ~1.5 yd per scan)

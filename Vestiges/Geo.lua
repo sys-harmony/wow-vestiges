@@ -1,6 +1,6 @@
 -- Vestiges - Geo: map geometry and the spatial index of vestiges
 
-local _, ns = ...
+local ADDON, ns = ...
 
 -------------------------------------------------------------------------------
 -- Map geometry

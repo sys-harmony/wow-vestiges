@@ -1,4 +1,4 @@
--- Vestiges Atelier - atelier du Fondateur (outil de développement, jamais publié)
+-- Vestiges Atelier - Atelier: the founder's workshop, a development tool never published
 --
 --   /vga                 graver un vestige du Gardien là où tu te trouves
 --   /vga list            lister les vestiges      /vga check      rapport qualité
@@ -305,10 +305,10 @@ local function sanitize(text) return (text:gsub("[\r\n]", " "):gsub("%]%]", "] ]
 function VestigesAtelier_BuildExport(version)
     version = version or (GetServerTime and GetServerTime()) or time()
     local lines = {
-        "-- Vestiges - Seeds",
+        "-- Vestiges - Seeds: the Keeper's vestiges",
         "-- Généré par Vestiges_Atelier (/vga export). Ne pas modifier à la main :",
         "-- réexporter depuis l'Atelier.",
-        "local _, ns = ...",
+        "local ADDON, ns = ...",
         ("ns.SEED_VERSION = %d"):format(version),
         "ns.SEEDS = {",
     }
