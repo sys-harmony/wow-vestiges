@@ -118,7 +118,7 @@ In combat, the test client hands over the tables that come with an event as the 
 
 ## Checking in game
 
-The tests run on a simulated client; the real one can still differ (two warnings, from the world map and the achievement banners, were only ever seen in game). Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
+The tests run on a simulated client, and the real one can still differ: the world map warning fixed in 1.8.5 was only ever seen in game. Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
 
 - `/vg` opens the composer: engrave a vestige.
 - Open the world map: the pins show; hover one, right-click one.
