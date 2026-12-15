@@ -2,50 +2,47 @@
 
 local ADDON, ns = ...
 local L = ns.L
-local GOLD, SEED_TINT, classColor = ns.Style.GOLD, ns.Style.SEED_TINT, ns.Style.classColor -- UI.lua
+local GOLD, SEED_TINT = ns.Style.GOLD, ns.Style.SEED_TINT -- UI.lua
+local classColor, steleColor = ns.Style.classColor, ns.Style.steleColor
 
 -- World map pins
 -------------------------------------------------------------------------------
 local PIN_TEMPLATE = "VestigesMapPinTemplate"
+local STELE = "Interface\\AddOns\\" .. ADDON .. "\\Media\\stele-32.tga"   -- drawn for this size
 
 VestigesMapPinMixin = CreateFromMixins(MapCanvasPinMixin)
 
 function VestigesMapPinMixin:OnLoad()
     self:UseFrameLevelType("PIN_FRAME_LEVEL_AREA_POI")
     self:SetScalingLimits(1, 1.0, 1.25)
+    self.Halo:SetVertexColor(1, 0.86, 0.45, 0.9)
 end
 
+-- The map hands the same pins back for other entries: every property is set for every kind.
 function VestigesMapPinMixin:OnAcquired(e)
     self.entry = e
     self:SetPosition(e.x / 10000, e.y / 10000)
+    local size, alpha, halo = 18, 1, false
     if e.kind == "death" then
-        self:SetSize(12, 12)
+        size, alpha = 12, 0.75
         self.Icon:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Skull")
-        self.Icon:SetTexCoord(0, 1, 0, 1)
         self.Icon:SetVertexColor(classColor(e.class))
-        self.Icon:SetAlpha(0.75)
     else
-        local s = e.score or 0
-        self:SetSize(s >= ns.GOOD_SCORE and 20 or 16, s >= ns.GOOD_SCORE and 20 or 16)
-        self.Icon:SetTexture("Interface\\Icons\\INV_Misc_Rune_01")
-        self.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-        local sealed = not ns.IsDiscovered(e)
-        self.Icon:SetDesaturated(sealed)
-        if sealed then
-            self:SetSize(14, 14)
-            self.Icon:SetVertexColor(0.8, 0.8, 0.8)
-        elseif e.seed then
-            self.Icon:SetVertexColor(SEED_TINT[1], SEED_TINT[2], SEED_TINT[3])
-        else
-            self.Icon:SetVertexColor(1, 1, 1)
-        end
-        self.Icon:SetAlpha(sealed and 0.7 or 1)
-        if not sealed and ns.IsHidden(e) then   -- hidden by you: greyed out, right-click to show again
-            self.Icon:SetDesaturated(true)
+        self.Icon:SetTexture(STELE)
+        if not ns.IsDiscovered(e) then
+            size, alpha = 16, 0.75
+            self.Icon:SetVertexColor(0.75, 0.75, 0.75)
+        elseif ns.IsHidden(e) then   -- hidden by you: faded, right-click to show again
+            alpha = 0.45
             self.Icon:SetVertexColor(0.7, 0.7, 0.7)
-            self.Icon:SetAlpha(0.45)
+        else
+            if (e.score or 0) >= ns.GOOD_SCORE then size, halo = 22, true end
+            self.Icon:SetVertexColor(steleColor(e))
         end
     end
+    self:SetSize(size, size)
+    self.Icon:SetAlpha(alpha)
+    self.Halo:SetShown(halo)
 end
 
 function VestigesMapPinMixin:OnMouseUp(button)

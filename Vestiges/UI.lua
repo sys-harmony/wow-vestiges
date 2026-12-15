@@ -6,6 +6,13 @@ local L = ns.L
 local FANCY_FONT = "Fonts\\MORPHEUS.ttf"
 local GOLD = { 0.85, 0.71, 0.42 }
 local SEED_TINT = { 0.62, 0.86, 1 }   -- the Keeper's vestiges glow pale blue
+local STELE_GOLD = { 0.96, 0.84, 0.55 }   -- everyone else's
+
+-- The stele textures are white on black: this gives them their color.
+local function steleColor(e)
+    local c = e.seed and SEED_TINT or STELE_GOLD
+    return c[1], c[2], c[3]
+end
 
 local function classColor(class)
     local c = (C_ClassColor and C_ClassColor.GetClassColor and C_ClassColor.GetClassColor(class))
@@ -52,8 +59,7 @@ Reader:Hide()
 Reader.rune = Reader:CreateTexture(nil, "ARTWORK")
 Reader.rune:SetSize(36, 36)
 Reader.rune:SetPoint("TOPLEFT", 16, -16)
-Reader.rune:SetTexture("Interface\\Icons\\INV_Misc_Rune_01")
-Reader.rune:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+Reader.rune:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\stele-64.tga")
 
 Reader.title = Reader:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 Reader.title:SetPoint("TOPLEFT", Reader.rune, "TOPRIGHT", 10, -2)
@@ -86,7 +92,7 @@ end
 
 -- The look shared with Composer.lua and MapPins.lua.
 ns.Style = { FANCY_FONT = FANCY_FONT, GOLD = GOLD, SEED_TINT = SEED_TINT, classColor = classColor,
-    makeButton = makeButton }
+    steleColor = steleColor, makeButton = makeButton }
 
 Reader.down = makeButton(Reader, L.DISPARAGE, 96)
 Reader.down:SetPoint("BOTTOMRIGHT", -16, 14)
@@ -159,11 +165,10 @@ function Reader:ShowEntry(e, first)
     self.phrase:SetText(ns.RenderPhrase(e.t1, e.w1, e.c, e.t2, e.w2) or "?")
     if e.seed then
         self.meta:SetText(L.BY_SEED)
-        self.rune:SetVertexColor(SEED_TINT[1], SEED_TINT[2], SEED_TINT[3])
     else
         self.meta:SetText(L.BY:format(ns.ShortName(e.author), ns.Ago(e.ts)))
-        self.rune:SetVertexColor(1, 1, 1)
     end
+    self.rune:SetVertexColor(steleColor(e))
     local h = 120 + self.phrase:GetStringHeight()
     self:SetHeight(math.max(148, h))
     self:Refresh()

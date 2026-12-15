@@ -214,3 +214,44 @@ check(not K.eval('NS.ShownOnMap(NS.db.msgs["zzzz000001"], true)'), "someone else
 check(K.eval('NS.ShownOnMap({kind="death", map=1, x=1, y=1}, true)') and not K.eval('NS.ShownOnMap({kind="death", map=1, x=1, y=1}, false)'), "graves follow the graves setting")
 K.run("NS.Prune(); NS.Demo()")
 check(K.eval('VestigesDB.discovered["s00010"] ~= nil') and not K.errors(), "prune keeps discoveries; demo shows the 'new' popup; no error")
+
+print("World map steles, and the addon's own pictures")
+import re
+P = Client("Pia", seed=93)
+P.advance(15)
+P.run("""
+    PIN = setmetatable({ Icon = CreateFrame(), Halo = CreateFrame() }, { __index = VestigesMapPinMixin })
+    PIN.SetPosition = function() end
+    PIN.SetSize = function(self, w) self.size = w end
+    PIN.Icon.SetTexture = function(self, t) self.tex = t end
+    PIN.Icon.SetAlpha = function(self, a) self.alpha = a end
+    PIN.Icon.SetVertexColor = function(self, r, g, b) self.color = r .. " " .. g .. " " .. b end
+    function LOOK(id, more)   -- the same pin every time, as the map recycles them
+        local e = { id = id, kind = "msg", x = 1, y = 1, author = "Zed-Ysondre", score = 0 }
+        for k, v in pairs(more or {}) do e[k] = v end
+        PIN:OnAcquired(e)
+        return table.concat({ PIN.Icon.tex:match("[^\\\\]+$"), PIN.size, PIN.Icon.alpha, PIN.Icon.color, tostring(PIN.Halo:IsShown()) }, "|")
+    end
+    for _, id in ipairs({ "look000001", "look000002" }) do NS.db.discovered[id] = 1 end
+    NS.db.hidden["look000002"] = 1
+""")
+def look(args): return P.eval(f"LOOK({args})").split("|")
+plain, best = look("'look000001'"), look("'look000001', {score = 3}")
+check(plain[0] == "stele-32.tga" and plain[1:3] == ["18", "1"] and plain[4] == "false", "a vestige is a stele, without a halo")
+check(best[1] == "22" and best[3] == plain[3] and best[4] == "true", "a well-rated one is bigger, with a halo")
+keeper = look("'look000001', {seed = true, author = 'SEED'}")
+check(keeper[3] != plain[3] and keeper[4] == "false", "the Keeper's have their own color, and the halo is gone from the recycled pin")
+hidden = look("'look000002', {score = 5}")
+check(hidden[2] == "0.45" and hidden[4] == "false", "one you hid is faded, whatever its score")
+grave = look("'look000003', {kind = 'death', class = 'MAGE'}")
+check(grave[0] == "UI-TargetingFrame-Skull" and grave[1] == "12" and grave[4] == "false", "a death keeps its skull, without a halo")
+check(look("'look000001'") == plain and not P.errors(), "a pin that showed a death shows a vestige properly again")
+used = set()
+for path in [*ROOT.glob("*.lua"), *ROOT.glob("*.xml"), ROOT / "Vestiges.toc"]:
+    used |= set(re.findall(r"Media\\+([\w.-]+)", path.read_text(encoding="utf-8")))
+media = {f.stem: f for f in (ROOT / "Media").glob("*.tga")}
+check(used and {u.removesuffix(".tga") for u in used} == set(media), f"every picture the addon names exists, and none is left over ({len(media)})")
+def plain_tga(f):       # what the game reads: uncompressed, 32 bits, sides a power of two
+    d = f.read_bytes(); w, h = d[12] + 256 * d[13], d[14] + 256 * d[15]
+    return d[2] == 2 and d[16] == 32 and w & (w - 1) == 0 and h & (h - 1) == 0 and len(d) >= 18 + w * h * 4
+check(all(plain_tga(f) for f in media.values()), "every picture is in a format the game reads")

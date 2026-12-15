@@ -7,7 +7,7 @@
 local ADDON, ns = ...
 local L = ns.L
 
-local ICON = "Interface\\AddOns\\Vestiges\\Media\\icon"   -- the logo, drawn round for this button
+local ICON = "Interface\\AddOns\\Vestiges\\Media\\minimap"   -- the rune in a round seal, drawn for this button
 local PAD = 5             -- distance outside the minimap edge (same as LibDBIcon)
 local DEFAULT_ANGLE = 220 -- degrees, bottom-left of the minimap
 

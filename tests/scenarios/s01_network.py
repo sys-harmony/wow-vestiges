@@ -114,7 +114,7 @@ for modern in (False, True):
     U.run("NS.OpenComposer(); NS.ComposerRefresh()")
     U.run('NS.Fire("READ", {id="abcdefgh", author="Bob-Ysondre", t1=1, w1=1, c=0, t2=0, w2=0, ts=GetServerTime()-120, score=2})')
     U.run('NS.Fire("COMPASS", 33, 0.5); NS.Fire("GRAVE", 5)')
-    U.run('VestigesMapPinMixin.Icon = CreateFrame(); VestigesMapPinMixin.SetPosition = function() end; VestigesMapPinMixin.SetSize = function() end')
+    U.run('VestigesMapPinMixin.Icon = CreateFrame(); VestigesMapPinMixin.Halo = CreateFrame(); VestigesMapPinMixin.SetPosition = function() end; VestigesMapPinMixin.SetSize = function() end')
     U.run('VestigesMapPinMixin:OnAcquired({kind="msg", x=4200, y=6500, t1=1,w1=1,c=0,t2=0,w2=0, author="A-B", ts=1, score=4}); VestigesMapPinMixin:OnMouseEnter()')
     U.run('VestigesMapPinMixin:OnAcquired({kind="death", x=1, y=1, class="MAGE", author="A-B", ts=1, lvl=3}); VestigesMapPinMixin:OnMouseEnter()')
     U.run('SlashCmdList.VESTIGES("stats"); SlashCmdList.VESTIGES("help"); SlashCmdList.VESTIGES("detector")')
