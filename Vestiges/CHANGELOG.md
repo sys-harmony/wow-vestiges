@@ -4,7 +4,7 @@
 
 - **New look on the world map**: vestiges are now small engraved steles instead of the old hearthstone icon. Gold for other adventurers' and your own, pale blue for the Keeper's, faded for the ones you hid. The best-rated ones are bigger and glow.
 - The discovery window shows the same stele, in the color of its author.
-- The minimap button has a new icon: the rune in a round golden seal.
+- The minimap button has a new icon: the rune, bigger and clearer. The add-on list and the add-ons menu show it in a round golden seal.
 
 ## 1.9.0 (2026-12-12)
 
