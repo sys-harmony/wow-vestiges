@@ -1,8 +1,15 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
     <Frame name="VestigesMapPinTemplate" mixin="VestigesMapPinMixin" virtual="true" enableMouse="true">
-        <Size x="16" y="16"/>
+        <Size x="18" y="18"/>
         <Layers>
+            <!-- The glow behind the best-rated vestiges -->
+            <Layer level="BACKGROUND">
+                <Texture parentKey="Halo" file="Interface\AddOns\Vestiges\Media\halo.tga" alphaMode="ADD" hidden="true">
+                    <Size x="38" y="38"/>
+                    <Anchors><Anchor point="CENTER"/></Anchors>
+                </Texture>
+            </Layer>
             <Layer level="ARTWORK">
                 <Texture parentKey="Icon" setAllPoints="true"/>
             </Layer>
