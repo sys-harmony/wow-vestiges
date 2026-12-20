@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.1 (2026-12-20)
 
 - Opening the world map in combat no longer makes the game report that Vestiges tried to call a protected function ("ADDON_ACTION_BLOCKED").
 - Right-clicking a vestige you hid, on the world map, shows it again: the map was taking that click and zooming out instead.
