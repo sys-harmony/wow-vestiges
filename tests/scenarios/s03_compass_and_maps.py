@@ -255,3 +255,40 @@ def plain_tga(f):       # what the game reads: uncompressed, 32 bits, sides a po
     d = f.read_bytes(); w, h = d[12] + 256 * d[13], d[14] + 256 * d[15]
     return d[2] == 2 and d[16] == 32 and w & (w - 1) == 0 and h & (h - 1) == 0 and len(d) >= 18 + w * h * 4
 check(all(plain_tga(f) for f in media.values()), "every picture is in a format the game reads")
+
+print("Right clicks on the map's pins, and the map opened in combat")
+M = Client("Mona", seed=94)
+M.advance(15)
+M.run("""
+    for _, id in ipairs({ "pin0000001", "pin0000002" }) do
+        NS.AddMessage({ id = id, author = "Zed-Ysondre", map = 1429, x = 4200, y = 6500, inst = 0, wx = 9000, wy = 9000,
+            t1 = 1, w1 = 1, c = 0, t2 = 0, w2 = 0, ts = GetServerTime() })
+        NS.db.discovered[id] = 1
+    end
+    NS.db.hidden["pin0000002"] = 1
+    BLOCKED, PINS = 0, {}
+    SIM.map = {
+        GetMapID = function() return 1429 end,
+        RemoveAllPinsByTemplate = function() PINS = {} end,
+        AcquirePin = function(_, _, e)      -- the order of the game's own AcquirePin
+            local pin = setmetatable({ Icon = CreateFrame(), Halo = CreateFrame() }, { __index = VestigesMapPinMixin })
+            pin.SetPosition, pin.SetSize = function() end, function() end
+            pin.SetPassThroughButtons = function(self, ...)
+                if InCombatLockdown() then BLOCKED = BLOCKED + 1 else self.through = table.concat({ ... }, ",") end
+            end
+            pin:OnAcquired(e)
+            pin:CheckMouseButtonPassthrough("RightButton")
+            PINS[e.id] = pin
+        end,
+    }
+    WorldMapFrame:Show()
+""")
+def refreshed():
+    M.run('NS.Fire("DATA_CHANGED", 1429)'); M.advance(1)
+refreshed()
+check(M.eval('PINS["pin0000001"].through') == "RightButton", "a right click on a vestige goes through to the map (zoom out)")
+check(M.eval('PINS["pin0000002"].through') == "", "on a hidden one it stays on the pin, which shows it again")
+M.run("SIM.combat = true"); refreshed()
+check(M.eval('BLOCKED') == 0 and M.eval('PINS["pin0000001"] ~= nil'), "in combat the pins are placed without the call the game refuses")
+M.run('SIM.combat = false; SIM.Fire("PLAYER_REGEN_ENABLED")'); M.advance(1)
+check(M.eval('PINS["pin0000001"].through') == "RightButton" and not M.errors(), "...and get their right clicks when the fight ends")

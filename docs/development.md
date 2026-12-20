@@ -123,7 +123,7 @@ The tests run on a simulated client, and the real one can still differ: the worl
 - `/vg` opens the composer: engrave a vestige.
 - Open the world map: the pins show; hover one, right-click one.
 - `/vg stats` and `/vg demo`.
-- Fight once.
+- Fight once, and open the world map during the fight.
 - The minimap button and the entry in the game's add-ons menu.
 
 No error window should open. `/console scriptErrors 0` hides them again.

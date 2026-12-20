@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Opening the world map in combat no longer makes the game report that Vestiges tried to call a protected function ("ADDON_ACTION_BLOCKED").
+- Right-clicking a vestige you hid, on the world map, shows it again: the map was taking that click and zooming out instead.
+
 ## 1.10.0 (2026-12-15)
 
 - **New look on the world map**: vestiges are now small engraved steles instead of the old hearthstone icon. Gold for other adventurers' and your own, pale blue for the Keeper's, faded for the ones you hid. The best-rated ones are bigger and glow.

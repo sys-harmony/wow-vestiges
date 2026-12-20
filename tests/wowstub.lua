@@ -71,7 +71,20 @@ function CreateFromMixins(...)
     for i = 1, select("#", ...) do for k, v in pairs((select(i, ...))) do o[k] = v end end
     return o
 end
-MapCanvasPinMixin, MapCanvasDataProviderMixin = {}, { GetMap = function() return newMock() end }
+MapCanvasDataProviderMixin = { GetMap = function() return SIM.map or newMock() end }
+-- As in Blizzard_MapCanvas: the map calls CheckMouseButtonPassthrough on every pin it places.
+MapCanvasPinMixin = {
+    ShouldMouseButtonBePassthrough = function(_, button) return button == "RightButton" end,
+    CheckMouseButtonPassthrough = function(self, ...)
+        self:SetPassThroughButtons()
+        local through = {}
+        for i = 1, select("#", ...) do
+            local button = select(i, ...)
+            if self:ShouldMouseButtonBePassthrough(button) then table.insert(through, button) end
+        end
+        self:SetPassThroughButtons(unpack(through))
+    end,
+}
 SOUNDKIT = {}
 PlaySound = noop
 SlashCmdList = {}

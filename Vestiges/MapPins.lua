@@ -45,6 +45,24 @@ function VestigesMapPinMixin:OnAcquired(e)
     self.Halo:SetShown(halo)
 end
 
+-- A right click goes through a pin to the map, which zooms out, except on a vestige you hid:
+-- there it shows it again (OnMouseUp).
+function VestigesMapPinMixin:ShouldMouseButtonBePassthrough(button)
+    local e = self.entry
+    return button == "RightButton" and not (e.kind == "msg" and ns.IsHidden(e))
+end
+
+-- The map calls this for every pin it places, and the game refuses it to addons in combat:
+-- pins placed during a fight are placed again when it ends.
+local placedInCombat = false
+function VestigesMapPinMixin:CheckMouseButtonPassthrough(...)
+    if InCombatLockdown() then
+        placedInCombat = true
+    else
+        MapCanvasPinMixin.CheckMouseButtonPassthrough(self, ...)
+    end
+end
+
 function VestigesMapPinMixin:OnMouseUp(button)
     local e = self.entry
     if button == "RightButton" and e and e.kind == "msg" and ns.IsHidden(e) then
@@ -119,5 +137,11 @@ local function refreshMap()
         if WorldMapFrame and WorldMapFrame:IsShown() and Provider:GetMap() then Provider:RefreshAllData() end
     end)
 end
+ns.On("PLAYER_REGEN_ENABLED", function()
+    if placedInCombat then
+        placedInCombat = false
+        refreshMap()
+    end
+end)
 ns.Listen("DATA_CHANGED", refreshMap)
 ns.Listen("SETTINGS_CHANGED", refreshMap)
