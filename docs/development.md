@@ -49,6 +49,8 @@ Hidden addon messages on a custom channel, `:`-separated, with coordinates as in
 - `S` (and the older `Q`): "what do you know on this map?", with one fingerprint per bucket of identifiers, so that peers send only what differs.
 - `X`: the author erases their own vestige.
 
+Names have one form, `First-Surname` (`Name-Realm` without a surname): the game writes senders `First Surname`, so every name goes through `ns.FullName` before it is compared or stored.
+
 The server vouches for the sender, so `N`, `D`, `V`, `W` and `X` are only accepted from their author. Your own vestiges and deaths leave minutes later, never live, so nobody can follow you around; a token bucket keeps the traffic low. `tests/scenarios/` runs several clients exchanging these messages.
 
 ## The Keeper's vestiges

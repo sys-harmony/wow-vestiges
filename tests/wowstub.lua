@@ -96,7 +96,9 @@ RAID_CLASS_COLORS = {}
 function GetLocale() return SIM.locale end
 function GetTime() return SIM.now end
 function GetServerTime() return SIM.server + math.floor(SIM.now) end
-function UnitFullName() return SIM.name, SIM.realm end
+-- WoW Forever: the surname comes as the second value; without one, the realm.
+function UnitName() return SIM.name, SIM.surname end
+function UnitFullName() return SIM.name, SIM.surname or SIM.realm end
 function GetNormalizedRealmName() return SIM.realm end
 function IsInInstance() return SIM.inInstance end
 function InCombatLockdown() return SIM.combat end

@@ -32,5 +32,5 @@ read_globals = {
     "MapCanvasPinMixin", "MenuUtil", "Minimap", "NO", "NUM_CHAT_WINDOWS", "PlaySound",
     "RAID_CLASS_COLORS", "SOUNDKIT", "StaticPopup_Show", "time", "tinsert", "UIErrorsFrame",
     "UiMapPoint", "UIParent", "UISpecialFrames", "UnitAffectingCombat", "UnitClass", "UnitFullName",
-    "UnitLevel", "UnitOnTaxi", "UnitPosition", "wipe", "WorldMapFrame", "YES",
+    "UnitLevel", "UnitName", "UnitOnTaxi", "UnitPosition", "wipe", "WorldMapFrame", "YES",
 }

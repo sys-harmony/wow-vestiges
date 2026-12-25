@@ -13,6 +13,7 @@ SCENARIOS = [
     "s06_hide_erase_votes",
     "s07_grammar",
     "s08_secrets",
+    "s09_names",
 ]
 for name in SCENARIOS:
     importlib.import_module("scenarios." + name)

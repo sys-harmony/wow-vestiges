@@ -45,22 +45,32 @@ function ns.Now()
     return (GetServerTime and GetServerTime()) or time()
 end
 
-local myName
-function ns.Me()
-    if not myName then
-        local name, realm = UnitFullName("player")
-        realm = realm and realm ~= "" and realm or (GetNormalizedRealmName and GetNormalizedRealmName()) or "?"
-        myName = (name or "?") .. "-" .. realm
-    end
-    return myName
-end
-
--- Normalizes a sender to "Name-Realm".
+-- One form per player, whatever the game gives: "First Surname" (WoW Forever, with or
+-- without a realm after it) reads "First-Surname"; a name alone gets the realm.
 function ns.FullName(name)
     if not name or name == "" then return nil end
-    if name:find("-", 1, true) then return name end
+    local first, second = name:match("^([^ -]+)[ -]+([^ -]+)")
+    if first then return first .. "-" .. second end
     local realm = (GetNormalizedRealmName and GetNormalizedRealmName()) or select(2, UnitFullName("player")) or "?"
     return name .. "-" .. realm
+end
+
+-- How versions before 1.11.0 signed for this character.
+local function oldSignature()
+    local name, second = UnitFullName("player")
+    second = second and second ~= "" and second or (GetNormalizedRealmName and GetNormalizedRealmName()) or "?"
+    return (name or "?") .. "-" .. second
+end
+
+-- This character's name, in the form of FullName. Kept once logged in: it may be incomplete before.
+local myName, loggedIn
+function ns.Me()
+    if myName then return myName end
+    local name, surname = UnitName("player")   -- on WoW Forever, the second value is the surname
+    local known = name and not ns.IsSecret(name) and not ns.IsSecret(surname) and surname and surname ~= ""
+    local full = ns.FullName(known and name .. "-" .. surname or oldSignature())
+    if loggedIn then myName = full end
+    return full
 end
 
 function ns.ShortName(full)
@@ -142,7 +152,32 @@ end
 -- numbered versions carry version 1. A save from a newer version of the addon is
 -- left as it is. Never edit a published migration: add a new one.
 -------------------------------------------------------------------------------
-local SCHEMA = 2
+local SCHEMA = 3
+
+-- Rewrites the names of voters. Two names of one player leave one vote: the latest.
+local function renameVoters(db, rename)
+    for id, votes in pairs(db.votes) do
+        local times, newVotes, newTimes = db.voteTs[id] or {}, {}, {}
+        for who, v in pairs(votes) do
+            local name, t = rename(who), times[who] or 1   -- 1: a vote from before vote times
+            if not newVotes[name] or t > newTimes[name] then newVotes[name], newTimes[name] = v, t end
+        end
+        db.votes[id], db.voteTs[id] = newVotes, newTimes
+        ns.RecomputeScore(id)
+    end
+    for id, list in pairs(db.pendingVotes) do
+        local new = {}
+        for who, p in pairs(list) do
+            local name = rename(who)
+            if type(p) == "table" and (not new[name] or p.t > new[name].t) then new[name] = p end
+        end
+        db.pendingVotes[id] = new
+    end
+    for _, gone in pairs(db.erased) do
+        if type(gone) == "table" and gone.a then gone.a = rename(gone.a) end
+    end
+end
+
 local MIGRATIONS = {
     -- 2: the fixes earlier versions applied at every login, now applied once.
     [2] = function(db)
@@ -155,6 +190,15 @@ local MIGRATIONS = {
             if v == -1 and ns.seeds[id] and not db.hidden[id] then db.hidden[id] = ns.Now() end
         end
     end,
+    -- 3: other players were written "First Surname-Realm", which never matched the
+    -- "First-Surname" that signs their vestiges: votes counted twice, erasures were ignored.
+    [3] = function(db)
+        renameVoters(db, function(who) return who:find(" ", 1, true) and ns.FullName(who) or who end)
+        for id, gone in pairs(db.erased) do
+            local e = db.msgs[id]
+            if e and type(gone) == "table" and gone.a == e.author then ns.RemoveEntry(e) end
+        end
+    end,
 }
 
 local function migrate(db)
@@ -162,6 +206,19 @@ local function migrate(db)
     if from > SCHEMA then return end
     for v = from + 1, SCHEMA do MIGRATIONS[v](db) end
     db.version = SCHEMA
+end
+
+-- What this character signed before 1.11.0 stays theirs, should that signature differ from
+-- today's. A relayed entry may come from a namesake: it is left alone.
+local function adoptOldSignature(db)
+    local old, me = oldSignature(), ns.Me()
+    if old == me or db.version > SCHEMA then return end
+    for _, store in ipairs({ db.msgs, db.deaths }) do
+        for _, e in pairs(store) do
+            if e.author == old and not e.relayed then e.author = me end
+        end
+    end
+    renameVoters(db, function(who) return who == old and me or who end)
 end
 
 ns.On("ADDON_LOADED", function(name)
@@ -182,3 +239,7 @@ ns.On("ADDON_LOADED", function(name)
     ns.Fire("DB_READY")
 end)
 
+ns.On("PLAYER_LOGIN", function()   -- before the other files' handlers
+    loggedIn = true
+    adoptOldSignature(ns.db)
+end)

@@ -58,6 +58,7 @@ local function recomputeScore(id)
     for _, v in pairs(ns.db.votes[id] or {}) do s = s + v end
     e.score = s
 end
+ns.RecomputeScore = recomputeScore -- the saved data migrations (Core.lua)
 
 -- Enforces the per-author cap. Returns true if something was evicted.
 local function enforceAuthorCap(author)

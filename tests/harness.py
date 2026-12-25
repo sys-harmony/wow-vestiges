@@ -19,10 +19,12 @@ def check(cond, label):
         failures += 1
 
 class Client:
-    def __init__(self, name, locale="frFR", modern=False, seed=1, seeds_src=None, atelier=False, keep_delays=False, pre_lua=None):
+    def __init__(self, name, surname=None, locale="frFR", modern=False, seed=1, seeds_src=None, atelier=False, keep_delays=False, pre_lua=None):
         self.lua = lua51.LuaRuntime(unpack_returned_tuples=True)
-        self.name = name
+        self.name, self.surname = name, surname
         self.lua.execute(STUB)
+        if surname:
+            self.lua.execute(f'SIM.surname = "{surname}"')
         self.lua.execute(f'SIM.name = "{name}"; SIM.locale = "{locale}"; SIM.modernDropdown = {str(modern).lower()}; math.randomseed({seed})')
         self.lua.execute("NS = { debug = true }")
         for f in FILES:
@@ -47,7 +49,9 @@ class Client:
             self.lua.execute(f'NS.Listen("{ev}", function(a, b) table.insert(EVENTS, {{"{ev}", a, b}}) end)')
 
     @property
-    def full(self): return f"{self.name}-Ysondre"
+    def full(self):
+        """The sender's name as the game gives it with a message."""
+        return f"{self.name} {self.surname}" if self.surname else f"{self.name}-Ysondre"
     def run(self, code): return self.lua.execute(code)
     def eval(self, code): return self.lua.eval(code)
     def advance(self, s): self.lua.globals().SIM.Advance(s)

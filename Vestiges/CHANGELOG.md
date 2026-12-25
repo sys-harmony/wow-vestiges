@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Players with a surname are recognised.** The game names a sender "First Surname", which Vestiges did not match with the author "First-Surname": new vestiges were refused until another player passed them on, and `/vg delete` was ignored by others. Both now work at once between up-to-date players.
+- Your own vote no longer counts twice on your screen.
+- Your saved data is kept and repaired at the first login: double votes become one (the latest), and vestiges their author had erased go. Vestiges still travel to and from players on an older version, as before.
 - Lua errors are no longer hidden: they reach the game's error display (and addons such as BugSack), so they can be reported.
 
 ## 1.10.1 (2026-12-20)
