@@ -25,7 +25,7 @@
 - **No free text**: no insults, nothing to moderate.
 - **Open world only**: nothing is sent inside instances, in line with the addon rules introduced with Midnight and used in Forever.
 - **No combat data, no automation.**
-- **Authenticated authors**: the server vouches for who sent each message, so nobody can engrave in someone else's name.
+- **Authors come first**: the server vouches for what an author sends. A copy passed on by another player cannot be verified, but it never replaces the author's own.
 - **12 active vestiges per player.** Engrave a 13th and your oldest fades.
 
 ## ✦ Commands
@@ -75,7 +75,7 @@ Vestiges is a new addon written from scratch for WoW: Forever. The idea comes fr
 - **Pas de texte libre**, donc pas d'insultes et rien à modérer.
 - **Monde ouvert uniquement** : rien n'est envoyé en instance.
 - **Aucune donnée de combat, aucune automatisation.**
-- **Auteurs authentifiés** par le serveur : impossible de graver au nom d'un autre joueur.
+- **L'auteur d'abord** : le serveur garantit ce qu'un auteur envoie lui-même. Une copie relayée par un autre joueur n'est pas vérifiable, mais elle ne remplace jamais celle de l'auteur.
 - **12 vestiges actifs par joueur.** Le plus ancien s'efface quand vous en gravez un nouveau.
 
 ## ✦ Commandes

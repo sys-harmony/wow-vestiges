@@ -21,7 +21,7 @@ restent gravés plus longtemps.
 - Aucun texte libre : pas d'insultes possibles, rien à modérer.
 - Rien n'est envoyé en instance ni pendant le verrouillage du chat. Les valeurs secrètes reçues sont ignorées.
 - Aucune information de combat utilisée, aucune automatisation.
-- Le nom de l'auteur est authentifié par le serveur, ce qui empêche d'usurper un autre joueur.
+- Le serveur garantit ce qu'un auteur envoie lui-même. Une copie relayée par un autre joueur n'est pas vérifiable, mais elle ne remplace jamais celle de l'auteur.
 - Maximum 12 vestiges actifs par joueur : le plus ancien s'efface quand vous en gravez un nouveau.
 - Les comptes d'essai peuvent lire les vestiges, mais pas en graver (Blizzard leur interdit les messages d'addon).
 

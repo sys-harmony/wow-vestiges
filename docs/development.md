@@ -38,7 +38,7 @@ Everything below lives in `Vestiges/`, in the order of `Vestiges.toc`.
 
 ## Saved data
 
-`VestigesDB` holds the vestiges and deaths known to this player, votes, discoveries, hidden vestiges and settings. Vestiges fade after 21 days (60 once well appraised), deaths after 7; an author keeps at most 12 active vestiges. `VestigesDB` carries a version number: `MIGRATIONS` in `Core.lua` upgrades an older save one version at a time, once; a save from a newer version of the addon is left as it is. Never edit a published migration: add a new one, and a test in `tests/scenarios/`.
+`VestigesDB` holds the vestiges and deaths known to this player, votes, discoveries, hidden vestiges and settings. Vestiges fade after 21 days (60 once well appraised), deaths after 7; an author keeps at most 12 active vestiges. `VestigesDB` carries a version number: `MIGRATIONS` in `Core.lua` upgrades an older save one version at a time, once; a save from a newer version of the addon is left as it is. Never edit a published migration: add a new one, and a test in `tests/scenarios/`. Clients on older versions stay on the channel for weeks: a change to the messages must work with both.
 
 ## Network messages
 
@@ -51,7 +51,7 @@ Hidden addon messages on a custom channel, `:`-separated, with coordinates as in
 
 Names have one form, `First-Surname` (`Name-Realm` without a surname): the game writes senders `First Surname`, so every name goes through `ns.FullName` before it is compared or stored.
 
-The server vouches for the sender, so `N`, `D`, `V`, `W` and `X` are only accepted from their author. Your own vestiges and deaths leave minutes later, never live, so nobody can follow you around; a token bucket keeps the traffic low. `tests/scenarios/` runs several clients exchanging these messages.
+The server vouches for the sender, so `N`, `D`, `V`, `W` and `X` are only accepted from their author. `R` and `E` can carry any name: such an entry is marked `relayed` until its author sends it, never pushes out one received from its author, and is refused beyond `MAX_MSGS` in total. Your own vestiges and deaths leave minutes later, never live, so nobody can follow you around; a token bucket keeps the traffic low. `tests/scenarios/` runs several clients exchanging these messages.
 
 ## The Keeper's vestiges
 
