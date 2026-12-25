@@ -4,61 +4,61 @@
 #   remove ID                            vestige removed
 #   add ID MAP X Y T1 W1 C T2 W2         vestige created in the Atelier
 # After each line, the zone and the phrase as the game client showed them.
-move s00001 3164 6437   # Forêt d'Elwynn: Gare à l'ennemi rare
-move s00002 3807 8392   # Forêt d'Elwynn: Kobold en vue mais probablement un ennemi rare
-move s00003 6703 4269   # Forêt d'Elwynn: Gnoll en vue et puis peut-être un coffre ?
-move s00004 2919 8682   # Forêt d'Elwynn: Ennemi rare ?
-move s00005 4450 2616   # Marche de l'Ouest: Ennemi rare en vue
-move s00006 4596 3850   # Marche de l'Ouest: Défias ! et puis trésor ?
-move s00007 4255 7175   # Marche de l'Ouest: Défias en vue donc groupe ?
-move s00008 3771 3162   # Marche de l'Ouest: Peut-être un ennemi rare ?
-move s00009 4360 7870   # Marche de l'Ouest: Peut-être un ennemi élite ?
-move s00010 8667 5125   # Bois de la Pénombre: Araignée en vue mais probablement un ennemi rare
-move s00011 2473 3143   # Bois de la Pénombre: Cherchez un ennemi rare
-move s00012 3975 4763   # Dun Morogh: Cherchez un ennemi rare
-move s00013 3371 4067   # Dun Morogh: Ennemi rare ? et puis butin !
-move s00016 7053 5733   # Dun Morogh: Si seulement j'avais de la chance…
-move s00017 3540 1831   # Loch Modan: Ennemi rare ? et puis butin !
-move s00018 7828 5219   # Loch Modan: Araignée ?
-move s00019 7003 6625   # Loch Modan: Probablement un coffre cependant gare au trogg
-move s00020 5465 5285   # Teldrassil: Si seulement j'avais de la chance…
-move s00022 3769 4045   # Teldrassil: Ennemi rare ? mais prudence !
-move s00026 4053 4174   # Sombrivage: Peut-être un ennemi rare ? ou bien illusion ?
-move s00027 5500 3274   # Sombrivage: Ennemi rare ? mais prudence !
-move s00031 4796 7822   # Durotar: Ennemi rare ? mais prudence !
-move s00032 5890 5830   # Durotar: Probablement un ennemi rare mais patience !
-move s00033 3906 4629   # Durotar: Ennemi rare ?
-move s00034 5511 1003   # Durotar: Peut-être un ennemi élite ?
-move s00035 4711 7261   # Mulgore: Peut-être un ennemi rare ? et puis peut-être un trésor ?
-move s00036 3774 5101   # Clairières de Tirisfal: Ennemi rare ?
-move s00038 4632 3653   # Clairières de Tirisfal: Peut-être un fantôme ?
-move s00040 7480 6285   # Clairières de Tirisfal: Fantôme ?
-move s00041 3575 1398   # Forêt des Pins argentés: Peut-être un ennemi rare ?
-move s00042 6203 6418   # Forêt des Pins argentés: Probablement un ennemi rare
-move s00043 6063 7248   # Forêt des Pins argentés: Cherchez un ennemi rare
-move s00045 4740 1866   # Les Tarides: Probablement un ennemi rare
-move s00047 5363 4142   # Les Tarides: Ennemi élite ?
-move s00048 4474 5222   # Les Tarides: Cherchez un ennemi rare
-move s00050 6052 3285   # Les Tarides: Peut-être un ennemi élite ?
-move s00051 4500 9286   # Hautes-terres d'Arathi: Essayez le saut et puis regarder en bas !
-move s00052 2244 4863   # Marais des Chagrins: Rien à voir ! et pourtant regarder en bas !
-move s00053 8053 4726   # Les Hinterlands: Essayez le saut donc secret ?
-move s00054 3737 5060   # Marche de l'Ouest: Visions d'un voyage…
-move s00055 4951 1259   # Loch Modan: Gare à la chute mortelle mais essayez le saut
-move s00056 4555 3421   # Les Tarides: Cherchez un passage caché et puis quête !
-move s00057 4557 1189   # Terres ingrates: Donjon ! mais si seulement j'avais un groupe…
-move s00058 2989 6248   # Désolace: Donjon en vue donc groupe ?
-move s00059 5213 7579   # Marécage d'Âprefange: Boss ! mais si seulement j'avais une clé…
-move s00060 6982 7366   # Maleterres de l’ouest: Peut-être un donjon ? ou bien illusion ?
-move s00062 5685 4714   # Marche de l'Ouest: Vue magnifique !
-move s00063 4812 4212   # Forêt d'Elwynn: Ah… le bon vieux temps
-move s00064 4329 6885   # Durotar: Visions de nostalgie…
-move s00065 4694 5248   # Dun Morogh: L'heure de la sieste
-move s00066 2591 4774   # Marche de l'Ouest: Si seulement j'avais une quête… mais essayez le murloc
-move s00067 2440 5820   # Forêt d'Elwynn: Si seulement j'avais de la nourriture…
-move s00070 4445 8788   # Bois de la Pénombre: Pas de lieu sûr en vue donc prudence !
-move s00071 6487 6985   # Forêt d'Elwynn: Cherchez un livre donc regarder en haut !
-move s00072 5964 5195   # Clairières de Tirisfal: Livre ?
-move s00074 5955 2222   # Sombrivage: Cherchez un livre donc regarder en haut !
-move s00075 6287 3650   # Les Tarides: Visions d'un livre…
-move s00076 1627 3885   # Bois de la Pénombre: Livre ? mais prudence !
+move s00001 3164 6437   # Elwynn Forest: Be wary of the rare enemy
+move s00002 3807 8392   # Elwynn Forest: Kobold ahead but likely rare enemy
+move s00003 6703 4269   # Elwynn Forest: Gnoll ahead and then could this be a chest?
+move s00004 2919 8682   # Elwynn Forest: Rare enemy?
+move s00005 4450 2616   # Westfall: Rare enemy ahead
+move s00006 4596 3850   # Westfall: Defias! and then treasure?
+move s00007 4255 7175   # Westfall: Defias ahead therefore group?
+move s00008 3771 3162   # Westfall: Could this be a rare enemy?
+move s00009 4360 7870   # Westfall: Could this be an elite enemy?
+move s00010 8667 5125   # Duskwood: Spider ahead but likely rare enemy
+move s00011 2473 3143   # Duskwood: Seek a rare enemy
+move s00012 3975 4763   # Dun Morogh: Seek a rare enemy
+move s00013 3371 4067   # Dun Morogh: Rare enemy? and then loot!
+move s00016 7053 5733   # Dun Morogh: If only I had luck...
+move s00017 3540 1831   # Loch Modan: Rare enemy? and then loot!
+move s00018 7828 5219   # Loch Modan: Spider?
+move s00019 7003 6625   # Loch Modan: Likely chest however be wary of the trogg
+move s00020 5465 5285   # Teldrassil: If only I had luck...
+move s00022 3769 4045   # Teldrassil: Rare enemy? but caution!
+move s00026 4053 4174   # Darkshore: Could this be a rare enemy? or illusion?
+move s00027 5500 3274   # Darkshore: Rare enemy? but caution!
+move s00031 4796 7822   # Durotar: Rare enemy? but caution!
+move s00032 5890 5830   # Durotar: Likely rare enemy but patience!
+move s00033 3906 4629   # Durotar: Rare enemy?
+move s00034 5511 1003   # Durotar: Could this be an elite enemy?
+move s00035 4711 7261   # Mulgore: Could this be a rare enemy? and then could this be treasure?
+move s00036 3774 5101   # Tirisfal Glades: Rare enemy?
+move s00038 4632 3653   # Tirisfal Glades: Could this be a ghost?
+move s00040 7480 6285   # Tirisfal Glades: Ghost?
+move s00041 3575 1398   # Silverpine Forest: Could this be a rare enemy?
+move s00042 6203 6418   # Silverpine Forest: Likely rare enemy
+move s00043 6063 7248   # Silverpine Forest: Seek a rare enemy
+move s00045 4740 1866   # The Barrens: Likely rare enemy
+move s00047 5363 4142   # The Barrens: Elite enemy?
+move s00048 4474 5222   # The Barrens: Seek a rare enemy
+move s00050 6052 3285   # The Barrens: Could this be an elite enemy?
+move s00051 4500 9286   # Arathi Highlands: Try jumping and then looking down!
+move s00052 2244 4863   # Swamp of Sorrows: If only I had a quest... but try looking down
+move s00053 8053 4726   # The Hinterlands: Try jumping therefore secret?
+move s00054 3737 5060   # Westfall: Visions of a journey...
+move s00055 4951 1259   # Loch Modan: Be wary of the deadly fall but try jumping
+move s00056 4555 3421   # The Barrens: Seek a hidden passage and then quest!
+move s00057 4557 1189   # Badlands: Dungeon! but if only I had a group...
+move s00058 2989 6248   # Desolace: Dungeon ahead therefore group?
+move s00059 5213 7579   # Dustwallow Marsh: Boss! but if only I had a key...
+move s00060 6982 7366   # Western Plaguelands: Could this be a dungeon? or illusion?
+move s00062 5685 4714   # Westfall: Beautiful view!
+move s00063 4812 4212   # Elwynn Forest: Ahh, the good old days...
+move s00064 4329 6885   # Durotar: Visions of nostalgia...
+move s00065 4694 5248   # Dun Morogh: Time for napping
+move s00066 2591 4774   # Westfall: If only I had a quest... but try the murloc
+move s00067 2440 5820   # Elwynn Forest: If only I had food...
+move s00070 4445 8788   # Duskwood: No safe spot ahead therefore caution!
+move s00071 6487 6985   # Elwynn Forest: Seek a book therefore looking up!
+move s00072 5964 5195   # Tirisfal Glades: Book?
+move s00074 5955 2222   # Darkshore: Try looking down and then seek a book
+move s00075 6287 3650   # The Barrens: Visions of a book...
+move s00076 1627 3885   # Duskwood: Book? but caution!
