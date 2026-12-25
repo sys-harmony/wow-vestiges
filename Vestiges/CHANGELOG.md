@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.0 (2026-12-25)
 
 - **Players with a surname are recognised.** The game names a sender "First Surname", which Vestiges did not match with the author "First-Surname": new vestiges were refused until another player passed them on, and `/vg delete` was ignored by others. Both now work at once between up-to-date players.
 - A vestige or death still waiting to leave when you switch characters now reaches others at once, instead of being refused.
