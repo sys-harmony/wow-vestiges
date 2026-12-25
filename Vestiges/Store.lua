@@ -21,9 +21,8 @@ function ns.MarkDiscovered(e)
     return true
 end
 
--- Lifetime count of real discoveries. The 'discovered' list is cleaned when a
--- vestige expires (it only says which vestiges on the map are already found);
--- the count is a memory of the hunt and never goes down.
+-- Lifetime count of discoveries: unlike the 'discovered' list, cleaned as vestiges
+-- expire, it never goes down.
 local function validDiscoveries()
     local n, me = 0, ns.Me()
     for id in pairs(ns.db.discovered) do
@@ -92,11 +91,9 @@ local function count(t)
 end
 
 -------------------------------------------------------------------------------
--- Votes (v1.8.0)
--- One slot per voter and vestige, holding the vote and its server time. The
--- latest vote wins, so a vote can arrive twice, late or out of order: every
--- client ends with the same slot. Votes only ever come from the voter themselves
--- (the server vouches for the sender), never relayed by someone else.
+-- Votes
+-- One slot per voter and vestige: the vote and its server time. The latest wins, so votes
+-- can arrive twice, late or out of order and every client ends with the same score.
 -------------------------------------------------------------------------------
 local function countPending(voter)
     local all, own, oldest, oldestId, oldestVoter = 0, 0, nil, nil, nil
@@ -174,6 +171,8 @@ local function confirm(known, e)
     ns.Fire("DATA_CHANGED", known.map)
 end
 
+-- Adds a vestige, ours or from the network. Returns whether it is new, then whether an
+-- older one of its author had to go.
 function ns.AddMessage(e)
     local known = ns.db.msgs[e.id]
     if known then
@@ -224,6 +223,7 @@ function ns.MyVote(id)
     return votes and votes[ns.Me()]
 end
 
+-- Drops what has expired, and what pointed to it.
 function ns.Prune()
     local now = ns.Now()
     for _, e in pairs(ns.db.msgs) do
@@ -266,12 +266,10 @@ function ns.Prune()
 end
 
 -------------------------------------------------------------------------------
--- Erasing your own vestiges, for everyone (v1.7.1).
--- Still waiting in the outbox (first 2-4 minutes): it simply never leaves.
--- Already sent: an X message, accepted only from the author (the server vouches
--- for the sender). Every client keeps a tombstone for the vestige's longest
--- lifetime and refuses it from then on; when the author sees someone still
--- relaying it, their client sends the X again.
+-- Erasing your own vestiges, for everyone
+-- Still in the outbox: it never leaves. Already sent: an X message, and every client keeps
+-- a tombstone that refuses the vestige for its longest lifetime. The author sends the X
+-- again to whoever still relays it.
 -------------------------------------------------------------------------------
 function ns.IsErased(id) return ns.db.erased[id] ~= nil end
 
@@ -363,9 +361,8 @@ function ns.Counts()
 end
 
 -------------------------------------------------------------------------------
--- Seeds: hand-placed vestiges shipped with the addon. They are local only,
--- can be disparaged (hidden for that player), and retire on their own once
--- real players have engraved enough vestiges around them.
+-- Seeds: the Keeper's vestiges, shipped with the addon and never sent. They can be
+-- disparaged, and retire once players have engraved enough vestiges around them.
 -------------------------------------------------------------------------------
 -- A seed needs a map position. World coordinates (wx, wy, inst) are optional:
 -- seeds generated from map data have none, Atelier seeds have them.
@@ -421,6 +418,7 @@ function ns.VoteSeed(id, v)
     return true
 end
 
+-- Which of the map's seeds step aside for players' vestiges.
 function ns.UpdateSeedRetirement(mapID)
     for _, s in pairs(ns.seeds) do
         if not mapID or s.map == mapID then

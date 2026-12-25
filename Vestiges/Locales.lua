@@ -1,8 +1,6 @@
 -- Vestiges - Locales: the phrase book and the interface texts
--- IMPORTANT (protocol): messages travel as numeric indices into the tables
--- below, and every client renders them in its own language. These tables are
--- therefore APPEND-ONLY: never reorder, never delete, only add at the end.
--- Free text is never transmitted, which keeps the network tiny and abuse-free.
+-- Messages travel as indices into the tables below, and every client renders them in its
+-- own language. These tables are APPEND-ONLY: never reorder, never delete.
 
 local ADDON, ns = ...
 
@@ -165,12 +163,9 @@ local RAW_WORDS = {
     {1, "trogg", "trogg"},                                                               -- 94 (v1.6.8)
 }
 
--- Future words do not follow on from 94: each category gets its own block of
--- numbers, so a player on an older version who receives a vestige with a word
--- they do not know yet still reads it, with a stand-in word of the same kind
--- ("enemy" for a new creature) instead of losing the whole message.
--- Add new words to MORE_WORDS with an index inside their category's block,
--- and the same index in every language of Translations.lua. Never reuse one.
+-- New words go to MORE_WORDS, with an index inside their category's block and the same
+-- index in every language of Translations.lua. Never reuse one. An older version that
+-- does not know the index shows the block's stand-in word ("enemy" for a new creature).
 ns.WORD_BLOCKS = {          -- [category] = { first, last, stand-in word }
     { 101, 125, 1 },        -- creatures         -> "ennemi" / "enemy"
     { 126, 150, 16 },       -- people            -> "aventurier" / "adventurer"
@@ -278,10 +273,7 @@ local function elide(s)
 end
 
 -------------------------------------------------------------------------------
--- Rendering. Each language may have grammar (Grammar.lua): a template such as
--- "If only I had {a}..." asks the word for a form ("a key", "food"). A word
--- with no such form in that language uses the plain template instead
--- ("Si seulement j'avais : %s…"), so every index always renders.
+-- Rendering, with the language's grammar if it has one (see Grammar.lua)
 -- ns.Grammar = { templates = { [t] = "..." }, form = function(word, slot), post = function(s) }
 -------------------------------------------------------------------------------
 local function startsWithSlot(tpl)
@@ -289,11 +281,9 @@ local function startsWithSlot(tpl)
         or tpl:match("^¡{") or tpl:match("^¿{")
 end
 
--- One template with one word. inner: the part after a conjunction, whose
--- template's own first letter is lowercased ("mais gare à"), never a word's
--- (templates starting with the word keep "Défias", "Horde"...). Some languages
--- keep it when the template starts with a noun (German "Zeit für").
--- Returns the text and whether a grammar form was used.
+-- One template with one word. inner: the part after a conjunction, whose template starts
+-- in lower case ("mais gare à"), unless it starts with the word ("Horde") or with a noun
+-- (German "Zeit für"). Returns the text and whether a grammar form was used.
 function ns.RenderPart(t, w, inner)
     local plain, word = ns.Templates[t], ns.WordAt(w)
     if not plain or not word then return nil end

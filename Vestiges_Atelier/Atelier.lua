@@ -48,6 +48,7 @@ local function copySeed(s)
     return o
 end
 
+-- Loads the working copy and brings it up to date with the vestiges the addon ships.
 local function init()
     VestigesAtelierDB = VestigesAtelierDB or {}
     DB = VestigesAtelierDB
@@ -222,6 +223,7 @@ local function move(i)
         i, round(d or 0), phrase(new), new.x / 100, new.y / 100)
 end
 
+-- Reverts the last placement, move or deletion of this session.
 local function undo()
     local a = table.remove(HIST)
     if not a then P("Nothing to undo."); return end

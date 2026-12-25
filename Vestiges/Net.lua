@@ -1,22 +1,19 @@
 -- Vestiges - Net: wire format, throttled sending, gossip sync
 --
--- Transport: hidden addon messages on a custom channel, open world only.
--- Midnight/Forever rules respected: nothing is sent inside instances or during
--- chat lockdown, and incoming secret payloads are ignored.
+-- Hidden addon messages on a custom channel. Nothing is sent in instances or during the
+-- chat lockdown, and secret payloads are ignored.
 --
 -- Wire format (":"-separated, decimal integers, coordinates x10000):
---   N/R  id:author:map:x:y:inst:wx:wy:t1:w1:c:t2:w2:ts     new / relayed vestige
---   D/E  id:author:map:x:y:inst:wx:wy:lvl:class:ts         new / relayed death
---   V    id:vote                                           vote (+1 / -1), sent live
---   W    id:vote:ts                                        a voter repeating their own vote
---   Q    map:count:hash                                    "what do you know here?"
--- N, D, V and W must come from their author (sender is authenticated by the server).
--- R and E are relays used by the gossip sync.
---   S  map:count:hash:buckets   sync request; buckets = 16 x 3 hex digits, one
---      fingerprint per bucket of ids, so peers send only what differs.
---   Q  map:count:hash           older sync request (still answered)
---   X  id                       the author erases their own vestige (v1.7.1). Only
---      accepted from the author; older versions ignore it (unknown op).
+--   N/R  id:author:map:x:y:inst:wx:wy:t1:w1:c:t2:w2:ts   new / relayed vestige
+--   D/E  id:author:map:x:y:inst:wx:wy:lvl:class:ts       new / relayed death
+--   V    id:vote                                         vote (+1 / -1), sent live
+--   W    id:vote:ts                                      a voter repeating their own vote
+--   X    id                                              the author erases their vestige
+--   S    map:count:hash:buckets                          sync request; buckets = 16 x 3 hex
+--        digits, one fingerprint per bucket of ids, so peers send only what differs
+--   Q    map:count:hash                                  older sync request, still answered
+-- N, D, V, W and X must come from their author: the server vouches for the sender.
+-- R and E can carry any name: see e.relayed in Store.lua. Unknown ops are ignored.
 
 local ADDON, ns = ...
 
@@ -146,10 +143,8 @@ local function strHash(s)
     return h
 end
 
--- An entry still on hold (own death or vestige not broadcast yet) never leaves
--- this client, not even through the sync.
--- Our own entry not sent yet. It stays so until it really leaves (FlushOutbox
--- clears e.hold), even if its delay ran out while we were logged off.
+-- Our own entry, not broadcast yet: it never leaves, not even through the sync, until
+-- FlushOutbox sends it and clears e.hold.
 function ns.OnHold(e) return e.hold ~= nil end
 
 -- What the sync advertises and relays. Not an entry its author's newer ones replace
@@ -158,6 +153,7 @@ local function shared(e)
     return ns.IsVisible(e) and not e.seed and not ns.OnHold(e) and not e.over
 end
 
+-- How many entries we share on a map, and a fingerprint that does not depend on their order.
 function ns.MapDigest(mapID)
     local count, sum = 0, 0
     for id, e in pairs(ns.byMap[mapID] or {}) do
@@ -263,10 +259,8 @@ end
 
 -------------------------------------------------------------------------------
 -- Delayed broadcast of what the player creates
--- A death sent the second it happens would show live where a player of the
--- other faction is (PvP servers). Deaths leave 10-15 min later, new vestiges
--- 2-4 min later: by then the player is long gone. The queue is saved, so a
--- logout does not lose it.
+-- Sent live, a death would show the other faction where a player is (PvP servers).
+-- The queue is saved: a logout does not lose it.
 -------------------------------------------------------------------------------
 ns.OWN_DELAY = { msg = { 120, 240 }, death = { 600, 900 } }
 
@@ -278,6 +272,7 @@ function ns.QueueOwn(e)
     if delay <= 0 then ns.FlushOutbox() end
 end
 
+-- Sends what has waited long enough; the rest stays queued.
 function ns.FlushOutbox()
     if not ns.db or #ns.db.outbox == 0 or not ns.CanTransmit() then return end
     local now, keep = ns.Now(), {}
@@ -304,17 +299,15 @@ function ns.SendErase(id)
 end
 
 -------------------------------------------------------------------------------
--- Repeating your own votes (v1.8.0)
--- A vote is sent once, live ("V", unchanged so older clients still count it).
--- Players who were offline then never heard it, so each client repeats its own
--- votes ("W", with the vote's time) for the zone it is in: when it arrives
--- there, or when someone else arrives there. Nobody repeats anyone else's
--- vote: the server vouches for the sender, so a vote cannot be forged.
--- At most VOTE_BURST votes per zone every VOTE_COOLDOWN, in the slow queue.
+-- Repeating your own votes
+-- Players offline during the live "V" missed it: each client repeats its own votes ("W")
+-- for its zone, when it or someone else arrives there. Never anyone else's, so a vote
+-- cannot be forged. At most VOTE_BURST per zone every VOTE_COOLDOWN.
 -------------------------------------------------------------------------------
 ns.VOTE_BURST, ns.VOTE_COOLDOWN = 12, 1200
 local lastVotes = {}      -- [map] = GetTime() we last repeated our votes there
 
+-- Returns how many votes were sent.
 function ns.AnnounceVotes(mapID)
     if not mapID or not ns.CanTransmit() or isTrial() then return 0 end
     local now = GetTime()
@@ -352,6 +345,7 @@ local RESPONSE_SIZE  = 14
 local FOLLOWUP_DELAY, FOLLOWUP_MAX = 20, 12
 local rounds = {}         -- [map] = follow-up rounds in the current exchange
 
+-- Asks the channel what we lack on our map. manual: from a command, ignores the cooldown.
 function ns.RequestSync(manual, followup)
     local pos = ns.GetPlayerPos and ns.GetPlayerPos()
     if not pos or not ns.CanTransmit() then
@@ -441,6 +435,7 @@ end
 -------------------------------------------------------------------------------
 -- Receiving
 -------------------------------------------------------------------------------
+-- Everything received goes through here: nothing in a message is trusted but its sender.
 function ns.HandleIncoming(text, sender)
     local kind, p = ns.Decode(text)
     if not kind then return end

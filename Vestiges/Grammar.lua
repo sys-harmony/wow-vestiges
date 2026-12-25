@@ -1,14 +1,10 @@
--- Vestiges - Grammar: each word's little grammar card, per language
--- Only indices travel: grammar is applied when a client shows a phrase, in its
--- own language, so nothing changes on the network and older versions simply
--- keep their plainer wording.
+-- Vestiges - Grammar: each word's grammar card, per language
+-- Applied when a client shows a phrase: nothing changes on the network.
 --
--- A template asks for a form with a slot ("If only I had {a}..."); the word's
--- card says how to build it ("a key", "an NPC", "food", "the Horde"). A word
--- with no such form (a set phrase, a verb in a slot that needs a noun) uses
--- the plain template of Locales.lua / Translations.lua instead.
--- Russian (cases) and Chinese (nothing to agree) keep their plain templates.
--- Cards are keyed by word index (append-only, like the words themselves).
+-- A template asks for a form with a slot ("If only I had {a}..."), and the word's card
+-- says how to build it ("a key", "food", "the Horde"). A word with no such form uses the
+-- plain template of Locales.lua / Translations.lua. Russian and Chinese only have those.
+-- Cards are keyed by word index: append-only, like the words.
 
 local ADDON, ns = ...
 local lang = ns.lang
@@ -50,9 +46,8 @@ G.en = {
 
 -------------------------------------------------------------------------------
 -- French: gender, elision, partitive, à/de + article.
--- Card: m/f gender · p plural · * mass (du, de la) · d abstract, "la mort" rather
--- than "de la mort" · ! always with its article
--- (la Horde) · x set phrase, as is · v infinitive ("regarder en haut").
+-- Card: m/f gender · p plural · * mass (du, de la) · d abstract ("la mort", not "de la
+-- mort") · ! always with its article (la Horde) · x set phrase · v infinitive.
 -- Slots: a (un, une, du, de la), the (le, la, l'), one (un / l'espoir),
 -- a0 after "de" (d'un dragon, de gloire), try (le…, or "de" + infinitive),
 -- the_v (le…, or the infinitive itself).

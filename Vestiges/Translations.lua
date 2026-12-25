@@ -1,10 +1,6 @@
--- Vestiges - Translations: every language of the WoW Forever client
--- (German, Spanish, Italian, Brazilian Portuguese, Russian, Korean, Traditional
--- Chinese). Forever has no Simplified Chinese client.
--- French and English live in Locales.lua. Each language here replaces the
--- English texts. Phrase tables keep the SAME ORDER as Locales.lua (indices
--- travel on the network): append-only, one entry per index, never reorder.
--- Missing entries simply fall back to English.
+-- Vestiges - Translations: the other languages of the WoW Forever client (French and
+-- English are in Locales.lua). Phrase tables keep the SAME ORDER as Locales.lua:
+-- append-only, one entry per index. A missing entry falls back to English.
 
 local ADDON, ns = ...
 local lang = ns.lang

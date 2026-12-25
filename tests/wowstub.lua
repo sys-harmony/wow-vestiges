@@ -110,14 +110,10 @@ function UnitClass() return "Mage", "MAGE" end
 function UnitLevel() return 23 end
 SIM.facing = 0
 function GetPlayerFacing() return SIM.facing end
--- Secret values. In combat the game hides part of what it hands addons: a
--- secret can be passed along or tested with issecretvalue, and nothing else
--- (comparing it, adding to it, indexing or joining it errors). SIM.Secret(v)
--- makes one. Tables that come with an event are secret field by field in
--- combat, all together: SIM.Fire fails when the addon read fields of such a
--- table without asking issecretvalue about any of them, since testing one
--- directly errors in the game (an "if" on a secret is the one misuse only the
--- game itself can see).
+-- Secret values: in combat, some of what the game hands addons can only be passed along
+-- or tested with issecretvalue; anything else errors. SIM.Secret(v) makes one.
+-- The fields of an event's table are secret all together: SIM.Fire fails when the addon
+-- read some without testing any (a plain "if" on a secret errors only in the game).
 local secretMT, checked = {}, setmetatable({}, { __mode = "k" })
 local function misuse(op) return function() error("SECRET MISUSE: " .. op, 2) end end
 for _, op in ipairs({ "index", "newindex", "call", "concat", "add", "sub", "mul", "div", "mod", "pow", "unm", "lt", "le", "eq" }) do

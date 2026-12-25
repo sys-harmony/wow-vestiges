@@ -12,12 +12,9 @@ local GRAVE_MIN       = 4
 local REARM_MARGIN    = 5     -- re-armed beyond READ_RADIUS + this (15 yd)
 local GRAVE_WARN_GAP  = 10 * 60
 
--- A vestige is "discovered" once its popup has been shown, or when it is the
--- one we just engraved and are still standing on. The compass and the popup
--- both work on vestiges that are NOT discovered. A discovered vestige is armed
--- again as soon as the player steps REARM_MARGIN yards beyond reading range:
--- the compass points back to it and walking up to it reopens the popup.
--- (Session only: nothing is saved, so /reload simply re-arms everything.)
+-- For this session only, a vestige is "discovered" once its popup was shown, or when we
+-- just engraved it: the compass and the popup leave it alone. Stepping REARM_MARGIN yards
+-- beyond reading range arms it again.
 local justEngraved, shown, sensed = {}, {}, {}
 
 local function discovered(e)
@@ -56,6 +53,7 @@ function ns.CanEngrave()
     return true
 end
 
+-- Engraves a vestige where the player stands, or says why not.
 function ns.Engrave(t1, w1, c, t2, w2)
     local ok, why = ns.CanEngrave()
     if not ok then ns.Print(why); return false end
@@ -112,9 +110,8 @@ end)
 -------------------------------------------------------------------------------
 -- Bearing of an entry from the player, in radians, using the same convention as
 -- GetPlayerFacing: 0 = north, growing counter-clockwise (pi/2 = west).
--- Preferred path: the map's own geometry (map x grows east, map y grows south),
--- which is documented and unambiguous. World axes (x north, y west) are only
--- the fallback for an entry engraved on another map than the one we are on.
+-- Uses the map's geometry (x grows east, y south), or world axes (x north, y west) for an
+-- entry engraved on another map.
 function ns.DirectionTo(e, pos)
     if e.map == pos.map and C_Map.GetMapWorldSize then
         local w, h = C_Map.GetMapWorldSize(pos.map)
@@ -140,6 +137,7 @@ end
 -- /vg where is a troubleshooting tool: French or English only, on purpose.
 local function tr(fr, en) return ns.isFR and fr or en end
 
+-- What the addon sees from here, to find out why a popup does not open.
 function ns.Diagnose()
     local pos = ns.GetPlayerPos()
     if not pos then ns.Print(tr("position indisponible (instance ou position de carte inconnue)", "position unavailable (instance, or unknown map position)")); return end
@@ -183,6 +181,7 @@ end
 -------------------------------------------------------------------------------
 local lastGraveWarn = 0
 
+-- Looks around the player: opens the popup, feeds the compass, warns of mass graves.
 local function scan()
     if not ns.db then return end
     local pos = ns.GetPlayerPos()

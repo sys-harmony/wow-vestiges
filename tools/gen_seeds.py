@@ -216,20 +216,14 @@ def load_corrections(path=CORRECTIONS):
     return moves, removed, added, errors
 
 # --- Approach shift for dangerous seeds (rare, elite) --------------------------
-# The vestige should be read BEFORE the monster: it moves APPROACH_YD along the
-# most likely way in. Same 10 yd trigger for every vestige; an in-game
-# correction (/vga move) always wins over this automatic shift.
+# The vestige moves APPROACH_YD along the most likely way in, to be read before the
+# monster aggroes. A correction made in game (/vga move) always wins.
 #
-# The direction is a weighted mix of what we know, without terrain data:
-#   1. villages and quest hubs: players come from there. Every hub pulls,
-#      the nearest ones much harder (weight 1 / distance^2).
-#   2. probable roads: roads link villages, so the road network is approximated
-#      by linking each hub to its nearest neighbours (minimum spanning tree).
-#      The nearest of those links pulls the point towards it.
-#   3. map edges: zone borders are mostly mountains or coast. Closer than
-#      EDGE_YD to an edge, the point is pushed away from it.
-# The vestige is then read ~45 yd from the monster (10 yd trigger), before it
-# aggroes (~20 yd at the same level).
+# The direction is a weighted mix, without terrain data:
+#   1. villages and quest hubs, where players come from (weight 1 / distance^2);
+#   2. probable roads: each hub linked to its nearest neighbours (minimum spanning
+#      tree), the nearest link pulls the point;
+#   3. map edges, mostly mountains or coast: closer than EDGE_YD, the point is pushed away.
 APPROACH_YD = 35
 ROAD_YD = 400       # roads further than this have no pull
 EDGE_YD = 250       # edges closer than this push

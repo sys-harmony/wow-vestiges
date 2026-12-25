@@ -102,14 +102,10 @@ Reader.up:SetPoint("RIGHT", Reader.down, "LEFT", -6, 0)
 Reader.close = CreateFrame("Button", nil, Reader, "UIPanelCloseButton")
 Reader.close:SetPoint("TOPRIGHT", -2, -2)
 
--- "Never show this vestige again": a quiet grey text link under the vote buttons,
--- the usual place for a secondary action, so it is never taken for a vote.
 local demoVote             -- /vg demo: the vote shown, never saved
 local hiddenNow = false   -- the popup's vestige was just hidden (link reads "click to undo")
--- "Don't show this vestige again": a quiet grey link on the left, in line with
--- the vote buttons, under the author line. Nothing sits under the buttons.
--- The text is a plain FontString built exactly like the author line and pinned
--- to it (same font, same x); an invisible button on top takes the clicks.
+-- "Don't show this vestige again": a grey link under the author line, in line with the
+-- vote buttons but quieter. An invisible button over the text takes the clicks.
 Reader.hideText = Reader:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 Reader.hideText:SetPoint("TOPLEFT", Reader.meta, "BOTTOMLEFT", 0, -8)
 Reader.hideText:SetJustifyH("LEFT")
