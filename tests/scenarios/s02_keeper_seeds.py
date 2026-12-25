@@ -35,7 +35,7 @@ S1.advance(2)
 check(len(S1.outbox()) == 0, "seed votes stay local")
 check(S1.eval('NS.IsHidden(NS.seeds["s00001"])'), "disparaged seed hidden for that player (undoable)")
 check(not S2.eval('NS.IsHidden(NS.seeds["s00001"])'), "...but still shown for others")
-forged = "N:s00002:Mal-Ysondre:1429:1:1:0:0:0:1:1:0:0:0:1"
+forged = "N:s00002:Mal-Ysondre:1429:1:1:0:0:0:1:1:0:0:0:1780000000"
 S2.deliver(forged, "Mal-Ysondre")
 check(S2.eval('NS.seeds["s00002"].author') == "SEED" and S2.eval('NS.db.msgs["s00002"] == nil'), "network message can't hijack a seed id")
 S2.move(1200 + 10, -9000)

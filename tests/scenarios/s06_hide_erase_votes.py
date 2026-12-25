@@ -3,8 +3,8 @@ from harness import Client, check
 
 print("25. Never show this vestige again (local), and undo")
 HV = Client("Hider", seed=210)
-HV.deliver("N:hid00001:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:3:0:0:0:1", "Neo-Ysondre")
-HV.deliver("N:hid00002:Neo-Ysondre:1429:5100:5000:0:1300:-8900:1:4:0:0:0:1", "Neo-Ysondre")
+HV.deliver("N:hid00001:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:3:0:0:0:1780000000", "Neo-Ysondre")
+HV.deliver("N:hid00002:Neo-Ysondre:1429:5100:5000:0:1300:-8900:1:4:0:0:0:1780000000", "Neo-Ysondre")
 HV.move(902, -8900); HV.clear_events(); HV.advance(1)
 check(len(HV.events("READ")) == 1, "first visit opens the popup")
 HV.run('_G.VestigesReader.hideBtn:GetScript("OnClick")()')
@@ -128,7 +128,7 @@ check(not any(c.errors() for c in (LO, LO2, ALT)), "no Lua error")
 
 print("27b. Real vestige: the chosen vote button keeps its glow")
 RV = Client("Voter", seed=241)
-RV.deliver("N:vote0001:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:3:0:0:0:1", "Neo-Ysondre")
+RV.deliver("N:vote0001:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:3:0:0:0:1780000000", "Neo-Ysondre")
 RV.move(902, -8900); RV.advance(1)
 RV.run('_G.VestigesReader.up:GetScript("OnClick")()')
 check(RV.eval("_G.VestigesReader.up:IsLit()") and RV.eval("_G.VestigesReader.down:IsEnabled()") and RV.eval('NS.MyVote("vote0001")') == 1,

@@ -120,9 +120,9 @@ check("No vestige s99999" in "\n".join(ST.lua.globals().SIM.prints.values()) and
 # a forged author cannot smuggle WoW escape codes (icons, colors, links)
 XS = Client("Xss", seed=190)
 for evil in ["|TInterface\\Icons\\X:500|t-Realm", "|cffff0000Fake|r-Realm", "|Hitem:1|h[x]|h-Realm", "Bad\tName-Realm"]:
-    payload = f"R:abc123def:{evil}:1429:5000:5000:0:0:0:1:1:0:0:0:1795000000"
+    payload = f"R:abc123def:{evil}:1429:5000:5000:0:0:0:1:1:0:0:0:1780000000"
     check(XS.eval(f"NS.Decode([==[{payload}]==]) == nil") == True, f"forged author with escape codes rejected ({evil[:12]}...)")
-check(XS.eval("NS.Decode([==[R:abc123def:Lyra-Realm:1429:5000:5000:0:0:0:1:1:0:0:0:1795000000]==]) ~= nil") == True, "a normal Name-Realm still passes")
+check(XS.eval("NS.Decode([==[R:abc123def:Lyra-Realm:1429:5000:5000:0:0:0:1:1:0:0:0:1780000000]==]) ~= nil") == True, "a normal Name-Realm still passes")
 # anti-tracking: own deaths and vestiges leave later, never live, not even via sync
 P1 = Client("Rogue", seed=200, keep_delays=True); P2 = Client("Hunter", seed=201, keep_delays=True)
 network_step([P1, P2], seconds=2, rounds=10)

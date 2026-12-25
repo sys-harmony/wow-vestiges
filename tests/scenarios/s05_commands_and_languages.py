@@ -120,7 +120,7 @@ check(FW.eval("NS.RenderPhrase(1, 3, 2, 3, 170)") == "Murloc en vue mais gare au
 check(FW.eval("NS.RenderPhrase(1, 95, 0, 0, 0)") is None and FW.eval("NS.RenderPhrase(1, 251, 0, 0, 0)") is None
       and FW.eval("NS.RenderPhrase(1, 0, 0, 0, 0)") is None, "numbers outside every block are still refused")
 def fmsg(mid, w1, w2=0, c=0, t2=0):
-    return f"N:{mid}:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:{w1}:{c}:{t2}:{w2}:1"
+    return f"N:{mid}:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:{w1}:{c}:{t2}:{w2}:1780000000"
 FW.deliver(fmsg("fw0001aa", 120), "Neo-Ysondre")
 FW.deliver(fmsg("fw0002aa", 1, 120, 2, 3), "Neo-Ysondre")
 FW.deliver(fmsg("fw0003aa", 97), "Neo-Ysondre")
@@ -145,7 +145,7 @@ check(NW.eval("NS.RenderPhrase(1, 115, 0, 0, 0)") == "Satyre en vue" and NW.eval
 
 print("24. Flight paths: nothing shows while flying")
 TX = Client("Flyer", seed=200)
-TX.deliver("N:fly00001:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:3:0:0:0:1", "Neo-Ysondre")
+TX.deliver("N:fly00001:Neo-Ysondre:1429:5000:5000:0:900:-8900:1:3:0:0:0:1780000000", "Neo-Ysondre")
 TX.run("SIM.taxi = true"); TX.move(960, -8900); TX.clear_events(); TX.advance(1)
 check(TX.eval('NS.db.msgs["fly00001"] ~= nil') and not [e for e in TX.events("COMPASS") if e[2] is not None],
       "no detector arrow on a flight path")

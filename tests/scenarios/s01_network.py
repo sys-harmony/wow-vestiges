@@ -24,8 +24,8 @@ mid = A.eval("(next(NS.db.msgs))")
 forged = A.eval(f'NS.EncodeMessage(NS.db.msgs["{mid}"])').replace(mid, "zzzzzz9999")
 B.deliver(forged, "Mallory-Ysondre")
 check(B.eval('NS.db.msgs["zzzzzz9999"] == nil'), "forged author rejected")
-bad = ["N:abc", "N:" + ":".join(["x"] * 14), "V:abcdef:5", "Q:1:2", "N:abcdef12:A-B:1:1:1:0:0:0:99:1:0:0:0:1",
-       "N:abcdef12:A-B:1:1:1:0:0:0:1:1:0:3:0:1", "x" * 300, "", "R:ABCDEFGH:A-B:1:1:1:0:0:0:1:1:0:0:0:1"]
+bad = ["N:abc", "N:" + ":".join(["x"] * 14), "V:abcdef:5", "Q:1:2", "N:abcdef12:A-B:1:1:1:0:0:0:99:1:0:0:0:1780000000",
+       "N:abcdef12:A-B:1:1:1:0:0:0:1:1:0:3:0:1780000000", "x" * 300, "", "R:ABCDEFGH:A-B:1:1:1:0:0:0:1:1:0:0:0:1780000000"]
 check(all(B.eval(f'NS.Decode([[{s}]]) == nil') for s in bad), "malformed payloads rejected")
 random.seed(5)
 crashed = False

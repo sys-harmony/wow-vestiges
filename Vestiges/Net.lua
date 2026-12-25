@@ -63,6 +63,13 @@ local function validAuthor(s)
 end
 
 local COORD, WORLD, BIG = 10000, 100000, 2 ^ 31 - 1
+local CLOCK_SLACK = 600   -- seconds a time may be ahead of our server clock
+
+-- When something was created: not in the future, not older than it can live.
+local function validTime(v, ttl)
+    local now = ns.Now()
+    return num(v, now - ttl, now + CLOCK_SLACK)
+end
 
 local function decodeCommon(f)
     if not validId(f[2]) or not validAuthor(f[3]) then return nil end
@@ -88,7 +95,7 @@ function ns.Decode(text)
         e.t1 = num(f[10], 1, #ns.Templates); e.w1 = num(f[11], 1, ns.WORD_MAX)
         e.c  = num(f[12], 0, #ns.Conjunctions)
         e.t2 = num(f[13], 0, #ns.Templates); e.w2 = num(f[14], 0, ns.WORD_MAX)
-        e.ts = num(f[15], 0, BIG)
+        e.ts = validTime(f[15], ns.GOOD_TTL)
         if not (e.t1 and e.w1 and e.c and e.t2 and e.w2 and e.ts) then return nil end
         if e.c == 0 then
             if e.t2 ~= 0 or e.w2 ~= 0 then return nil end
@@ -104,7 +111,7 @@ function ns.Decode(text)
         if not e then return nil end
         e.lvl = num(f[10], 1, 200)
         e.class = f[11]:match("^%u+$") and #f[11] <= 16 and f[11] or nil
-        e.ts = num(f[12], 0, BIG)
+        e.ts = validTime(f[12], ns.DEATH_TTL)
         if not (e.lvl and e.class and e.ts) then return nil end
         e.relayed = (op == "E") or nil
         return "death", e
@@ -114,7 +121,7 @@ function ns.Decode(text)
         return "vote", { id = f[2], v = v }
     elseif op == "W" and #f == 4 then   -- v1.8.0: a voter repeating their own vote, with its time
         local v, ts = tonumber(f[3]), num(f[4], 1, BIG)
-        if not validId(f[2]) or (v ~= 1 and v ~= -1) or not ts or ts > ns.Now() + 600 then return nil end
+        if not validId(f[2]) or (v ~= 1 and v ~= -1) or not ts or ts > ns.Now() + CLOCK_SLACK then return nil end
         return "vote", { id = f[2], v = v, ts = ts }
     elseif op == "S" and #f == 5 then
         local q = { map = num(f[2], 1, 100000), count = num(f[3], 0, 100000), hash = num(f[4], 0, 16777215) }
@@ -145,10 +152,16 @@ end
 -- clears e.hold), even if its delay ran out while we were logged off.
 function ns.OnHold(e) return e.hold ~= nil end
 
+-- What the sync advertises and relays. Not an entry its author's newer ones replace
+-- (e.over, see Store.lua): every client then advertises the same set.
+local function shared(e)
+    return ns.IsVisible(e) and not e.seed and not ns.OnHold(e) and not e.over
+end
+
 function ns.MapDigest(mapID)
     local count, sum = 0, 0
     for id, e in pairs(ns.byMap[mapID] or {}) do
-        if ns.IsVisible(e) and not e.seed and not ns.OnHold(e) then
+        if shared(e) then
             count = count + 1
             sum = (sum + strHash(id)) % 16777216
         end
@@ -166,7 +179,7 @@ function ns.BucketDigest(mapID)
     local count, sum = {}, {}
     for b = 0, BUCKETS - 1 do count[b], sum[b] = 0, 0 end
     for id, e in pairs(ns.byMap[mapID] or {}) do
-        if ns.IsVisible(e) and not e.seed and not ns.OnHold(e) then
+        if shared(e) then
             local b = bucketOf(id)
             count[b] = count[b] + 1
             sum[b] = (sum[b] + strHash(id)) % 16777216
@@ -376,7 +389,7 @@ local function pickForResponse(mapID, theirBuckets)
     local now = GetTime()
     local msgs, deaths = {}, {}
     for id, e in pairs(ns.byMap[mapID] or {}) do
-        if ns.IsVisible(e) and not e.seed and not ns.OnHold(e) and differs[bucketOf(id)] then
+        if shared(e) and differs[bucketOf(id)] then
             local list = e.kind == "msg" and msgs or deaths
             list[#list + 1] = e
         end
@@ -435,16 +448,19 @@ function ns.HandleIncoming(text, sender)
     if not sender or sender == ns.Me() then return end
 
     if kind == "msg" or kind == "death" then
-        if not p.relayed and p.author ~= sender then return end   -- anti-spoof
+        local live = not p.relayed
+        if live and p.author ~= sender then return end   -- anti-spoof
         local waiting = pending[p.map]
         if p.relayed and seenRelay[p.map] and not (waiting and waiting.from == sender) then
             seenRelay[p.map] = seenRelay[p.map] + 1
         end
         -- Someone still spreads a vestige we erased: tell them again (rate-limited).
         if kind == "msg" and p.author == ns.Me() and ns.IsErased(p.id) then ns.SendErase(p.id) end
+        -- Anyone can put any name on a relay: only what its author sends is proven theirs.
+        p.relayed = p.author ~= sender or nil
         local fresh
         if kind == "msg" then fresh = ns.AddMessage(p) else fresh = ns.AddDeath(p) end
-        if fresh and not p.relayed then ns.Fire("NEW_REMOTE", p) end
+        if fresh and live then ns.Fire("NEW_REMOTE", p) end
     elseif kind == "erase" then
         ns.ApplyErase(p.id, sender)
     elseif kind == "vote" then

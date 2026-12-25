@@ -14,6 +14,7 @@ SCENARIOS = [
     "s07_grammar",
     "s08_secrets",
     "s09_names",
+    "s10_forged_relays",
 ]
 for name in SCENARIOS:
     importlib.import_module("scenarios." + name)

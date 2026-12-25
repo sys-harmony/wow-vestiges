@@ -60,16 +60,35 @@ local function recomputeScore(id)
 end
 ns.RecomputeScore = recomputeScore -- the saved data migrations (Core.lua)
 
--- Enforces the per-author cap. Returns true if something was evicted.
+-- An author's oldest vestiges beyond MAX_PER_AUTHOR go. One received from its author
+-- (not e.relayed) only gives way to others proven too: relayed ones, maybe forged, just
+-- take it out of the sync (e.over). Returns true if something was evicted.
 local function enforceAuthorCap(author)
     local list = {}
     for _, e in pairs(ns.db.msgs) do
         if e.author == author then list[#list + 1] = e end
     end
     if #list <= ns.MAX_PER_AUTHOR then return false end
-    table.sort(list, function(a, b) return a.ts > b.ts end)
-    for i = ns.MAX_PER_AUTHOR + 1, #list do ns.RemoveEntry(list[i]) end
-    return true
+    table.sort(list, function(a, b) if a.ts ~= b.ts then return a.ts > b.ts end return a.id < b.id end)
+    local proven, evicted = 0, false
+    for i, e in ipairs(list) do
+        if not e.relayed then proven = proven + 1 end
+        if i > ns.MAX_PER_AUTHOR then
+            if e.relayed or proven > ns.MAX_PER_AUTHOR then
+                ns.RemoveEntry(e)
+                evicted = true
+            else
+                e.over = true
+            end
+        end
+    end
+    return evicted
+end
+
+local function count(t)
+    local n = 0
+    for _ in pairs(t) do n = n + 1 end
+    return n
 end
 
 -------------------------------------------------------------------------------
@@ -144,10 +163,27 @@ end
 
 function ns.PendingVoteCount() return (countPending(nil)) end
 
+-- The author sends a vestige we only had from a relay: their copy is the right one.
+local PROVEN_FIELDS = { "map", "x", "y", "inst", "wx", "wy", "t1", "w1", "c", "t2", "w2", "ts" }
+local function confirm(known, e)
+    indexRemove(known)
+    for _, k in ipairs(PROVEN_FIELDS) do known[k] = e[k] end
+    known.relayed = nil
+    indexAdd(known)
+    enforceAuthorCap(known.author)
+    ns.Fire("DATA_CHANGED", known.map)
+end
+
 function ns.AddMessage(e)
-    if ns.db.msgs[e.id] or ns.seeds[e.id] then return false end
+    local known = ns.db.msgs[e.id]
+    if known then
+        if known.relayed and not e.relayed and known.author == e.author then confirm(known, e) end
+        return false
+    end
+    if ns.seeds[e.id] then return false end
     local gone = ns.db.erased[e.id]
     if gone and gone.a == e.author then return false end   -- erased by its author: refused
+    if e.relayed and count(ns.db.msgs) >= ns.MAX_MSGS then return false end
     e.kind = "msg"
     e.score = e.score or 0
     ns.db.msgs[e.id] = e
@@ -161,6 +197,7 @@ end
 
 function ns.AddDeath(e)
     if ns.db.deaths[e.id] then return false end
+    if e.relayed and count(ns.db.deaths) >= ns.MAX_DEATHS * 1.25 then return false end   -- until the next Prune
     e.kind = "death"
     ns.db.deaths[e.id] = e
     indexAdd(e)
@@ -246,7 +283,7 @@ end
 function ns.ApplyErase(id, sender)
     local e = ns.db.msgs[id]
     if e and e.author ~= sender then return false end
-    if ns.db.erased[id] then return false end
+    if ns.db.erased[id] or (not e and count(ns.db.erased) >= ns.MAX_ERASED) then return false end
     tombstone(id, sender)   -- also for a vestige we have not received yet
     if e then
         ns.RemoveEntry(e)
@@ -320,11 +357,9 @@ function ns.HiddenList()
 end
 
 function ns.Counts()
-    local m, d, s = 0, 0, 0
-    for _ in pairs(ns.db.msgs) do m = m + 1 end
-    for _ in pairs(ns.db.deaths) do d = d + 1 end
+    local s = 0
     for _, e in pairs(ns.seeds) do if ns.IsVisible(e) then s = s + 1 end end
-    return m, d, s
+    return count(ns.db.msgs), count(ns.db.deaths), s
 end
 
 -------------------------------------------------------------------------------
