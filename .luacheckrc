@@ -26,7 +26,7 @@ globals = {
 read_globals = {
     "C_ChatInfo", "C_ClassColor", "C_Map", "C_SuperTrack", "C_Timer", "C_XMLUtil", "ChatFontNormal",
     "ChatFrame_RemoveChannel", "ChatFrameUtil", "CreateFrame", "CreateFromMixins", "GameTooltip",
-    "GetChannelName", "GetCursorPosition", "GetLocale", "GetNormalizedRealmName", "GetPlayerFacing",
+    "GetChannelName", "GetCursorPosition", "geterrorhandler", "GetLocale", "GetNormalizedRealmName", "GetPlayerFacing",
     "GetServerTime", "GetTime", "InCombatLockdown", "IsInInstance", "issecretvalue", "IsShiftKeyDown",
     "IsTrialAccount", "IsVeteranTrialAccount", "JoinTemporaryChannel", "MapCanvasDataProviderMixin",
     "MapCanvasPinMixin", "MenuUtil", "Minimap", "NO", "NUM_CHAT_WINDOWS", "PlaySound",

@@ -88,6 +88,8 @@ MapCanvasPinMixin = {
 SOUNDKIT = {}
 PlaySound = noop
 SlashCmdList = {}
+SIM.errors = {}   -- what reached the game's error handler
+function geterrorhandler() return function(err) table.insert(SIM.errors, tostring(err)) end end
 NUM_CHAT_WINDOWS = 1
 RAID_CLASS_COLORS = {}
 

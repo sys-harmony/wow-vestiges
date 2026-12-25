@@ -60,7 +60,7 @@ class Client:
     def move(self, x, y):
         self.run(f"SIM.pos.x = {x}; SIM.pos.y = {y}")
     def errors(self):
-        return [p for p in self.lua.globals().SIM.prints.values() if "ff5555" in p]
+        return list(self.lua.globals().SIM.errors.values())
 
 def network_step(clients, seconds=1.0, rounds=30):
     """Advance everyone and broadcast outboxes until quiet."""

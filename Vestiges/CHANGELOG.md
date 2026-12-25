@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Lua errors are no longer hidden: they reach the game's error display (and addons such as BugSack), so they can be reported.
+
 ## 1.10.1 (2026-12-20)
 
 - Opening the world map in combat no longer makes the game report that Vestiges tried to call a protected function ("ADDON_ACTION_BLOCKED").

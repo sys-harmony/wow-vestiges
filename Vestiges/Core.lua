@@ -100,11 +100,16 @@ function ns.On(event, fn)
     end
     table.insert(handlers[event], fn)
 end
+-- An error stops only its own handler, and still reaches the game's error handler.
+local function run(name, fn, ...)
+    local ok, err = pcall(fn, ...)
+    if ok then return end
+    if ns.debug then ns.Print("|cffff5555%s|r %s", name, tostring(err)) end
+    geterrorhandler()(err)
+end
+
 eventFrame:SetScript("OnEvent", function(_, event, ...)
-    for _, fn in ipairs(handlers[event]) do
-        local ok, err = pcall(fn, ...)
-        if not ok and ns.debug then ns.Print("|cffff5555%s|r %s", event, tostring(err)) end
-    end
+    for _, fn in ipairs(handlers[event]) do run(event, fn, ...) end
 end)
 
 -- Lightweight internal callbacks (UI refresh etc.)
@@ -114,10 +119,7 @@ function ns.Listen(name, fn)
     table.insert(callbacks[name], fn)
 end
 function ns.Fire(name, ...)
-    for _, fn in ipairs(callbacks[name] or {}) do
-        local ok, err = pcall(fn, ...)
-        if not ok and ns.debug then ns.Print("|cffff5555%s|r %s", name, tostring(err)) end
-    end
+    for _, fn in ipairs(callbacks[name] or {}) do run(name, fn, ...) end
 end
 
 -------------------------------------------------------------------------------
