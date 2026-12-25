@@ -117,7 +117,14 @@ LO2.run('for _, e in pairs(NS.db.msgs) do e.hold = NS.Now() - 3600 end; NS.db.ou
 LO2.advance(20)
 check([m for m in LO2.outbox() if m.startswith("N:")] and LO2.eval("#VestigesDB.outbox") == 0,
       "back in game, it leaves within seconds")
-check(not LO.errors() and not LO2.errors(), "no Lua error")
+ALT = Client("Other", seed=232, keep_delays=True, pre_lua="""VestigesDB = { msgs = { alt0000001 = { id = "alt0000001", author = "Back-Ysondre",
+    map = 1429, x = 5000, y = 5000, inst = 0, wx = 900, wy = -8900, t1 = 1, w1 = 3, c = 0, t2 = 0, w2 = 0, ts = GetServerTime(), hold = 1 } },
+    outbox = { { id = "alt0000001", kind = "msg", at = 1 } } }""")
+ALT.advance(20)
+sent = [m for m in ALT.outbox() if "alt0000001" in m]
+LO.deliver(sent[0], ALT.full)
+check(sent[0].startswith("R:") and LO.eval('NS.db.msgs["alt0000001"] ~= nil'), "back on another character, it leaves as a relay and is accepted")
+check(not any(c.errors() for c in (LO, LO2, ALT)), "no Lua error")
 
 print("27b. Real vestige: the chosen vote button keeps its glow")
 RV = Client("Voter", seed=241)

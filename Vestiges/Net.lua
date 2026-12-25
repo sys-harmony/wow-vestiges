@@ -272,7 +272,9 @@ function ns.FlushOutbox()
         local e = (item.kind == "death" and ns.db.deaths or ns.db.msgs)[item.id]
         if e and item.at <= now then
             e.hold = nil
-            ns.Send(item.kind == "death" and ns.EncodeDeath(e) or ns.EncodeMessage(e), true)
+            -- The save is shared by all your characters: another one's entry leaves as a relay.
+            local relay = e.author ~= ns.Me()
+            ns.Send(item.kind == "death" and ns.EncodeDeath(e, relay) or ns.EncodeMessage(e, relay), true)
         elseif e then
             keep[#keep + 1] = item
         end
