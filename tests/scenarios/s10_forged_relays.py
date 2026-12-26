@@ -22,6 +22,21 @@ check("real000001" not in [e.id for e in BO.eval("NS.PickForResponse(1429, nil)"
 for i in range(12): BO.deliver(msg("N", f"next{i:06d}", "Alice-Val", now + 20 + i), ALICE)
 check(not known(BO, "real000001") and BO.eval("NS.Counts()")[0] == 12, "12 newer ones from the author do replace it")
 
+# Kept aside only while the relays stand: erased by the author, or expired, they give its place back.
+UM = Client("Uma", "Bleu", seed=323)
+relayed = lambda: "real000003" in [e.id for e in UM.eval("NS.PickForResponse(1429, nil)").values()]
+UM.deliver(msg("N", "real000003", "Alice-Val", now - 60), ALICE)
+for i in range(12): UM.deliver(msg("R", f"mock{i:06d}", "Alice-Val", now + i), EVE)
+aside = not relayed()
+UM.deliver("X:mock000000", ALICE)
+check(aside and relayed(), "a vestige kept aside is shared again once its author erases a relay")
+UM.deliver(msg("R", "mock000012", "Alice-Val", now + 12), EVE)
+aside = not relayed()
+UM.run('NS.db.msgs["mock000001"].ts = NS.Now() - 100 * 86400; NS.Prune()')
+check(aside and relayed(), "...or once a relay expires")
+UM.run('NS.db.msgs["real000003"].over = true; NS.Prune()')
+check(relayed(), "...and a stale mark in the saved data goes at login")
+
 BO.deliver(msg("R", "swap000001", "Cid-Brun", now, x=1000, w1=4), EVE)
 BO.deliver(msg("R", "swap000001", "Cid-Brun", now, x=2000, w1=5), "Zoe Roux")
 check(BO.eval('NS.db.msgs["swap000001"].x') == 1000, "a second relay changes nothing")
@@ -52,4 +67,4 @@ check(m == 50 and d == 50 and FL.eval("(function() local n = 0 for _ in pairs(NS
 FL.deliver(msg("N", "real000002", "Alice-Val", now), ALICE)
 FL.run("NS.Engrave(1, 3, 0, 0, 0)")
 check(known(FL, "real000002") and FL.eval("#NS.MyVestiges()") == 1, "...and still leaves room for authors, and for you")
-check(not any(c.errors() for c in (BO, OT, FL)), "no Lua error")
+check(not any(c.errors() for c in (BO, OT, UM, FL)), "no Lua error")

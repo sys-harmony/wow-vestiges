@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A real vestige set aside because of copies passed on under its author's name is shared with other players again once those copies are gone. Until now it never was.
+
 ## 1.11.0 (2026-12-25)
 
 - **Players with a surname are recognised.** The game names a sender "First Surname", which Vestiges did not match with the author "First-Surname": new vestiges were refused until another player passed them on, and `/vg delete` was ignored by others. Both now work at once between up-to-date players.

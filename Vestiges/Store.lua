@@ -61,17 +61,18 @@ ns.RecomputeScore = recomputeScore -- the saved data migrations (Core.lua)
 
 -- An author's oldest vestiges beyond MAX_PER_AUTHOR go. One received from its author
 -- (not e.relayed) only gives way to others proven too: relayed ones, maybe forged, just
--- take it out of the sync (e.over). Returns true if something was evicted.
+-- take it out of the sync (e.over) for as long as they stand. Returns true if something
+-- was evicted.
 local function enforceAuthorCap(author)
     local list = {}
     for _, e in pairs(ns.db.msgs) do
         if e.author == author then list[#list + 1] = e end
     end
-    if #list <= ns.MAX_PER_AUTHOR then return false end
     table.sort(list, function(a, b) if a.ts ~= b.ts then return a.ts > b.ts end return a.id < b.id end)
     local proven, evicted = 0, false
     for i, e in ipairs(list) do
         if not e.relayed then proven = proven + 1 end
+        e.over = nil
         if i > ns.MAX_PER_AUTHOR then
             if e.relayed or proven > ns.MAX_PER_AUTHOR then
                 ns.RemoveEntry(e)
@@ -230,6 +231,11 @@ function ns.Prune()
         local ttl = (e.score or 0) >= ns.GOOD_SCORE and ns.GOOD_TTL or ns.MSG_TTL
         if now - e.ts > ttl or e.ts > now + 86400 then ns.RemoveEntry(e) end
     end
+    local aside = {}   -- authors with a vestige out of the sync: there may be room for it now
+    for _, e in pairs(ns.db.msgs) do
+        if e.over then aside[e.author] = true end
+    end
+    for author in pairs(aside) do enforceAuthorCap(author) end
     local deaths = {}
     for _, e in pairs(ns.db.deaths) do
         if now - e.ts > ns.DEATH_TTL or e.ts > now + 86400 then
@@ -285,6 +291,7 @@ function ns.ApplyErase(id, sender)
     tombstone(id, sender)   -- also for a vestige we have not received yet
     if e then
         ns.RemoveEntry(e)
+        enforceAuthorCap(e.author)
         ns.db.hidden[id], ns.db.discovered[id] = nil, nil
         ns.Fire("DATA_CHANGED", e.map)
     end
@@ -310,6 +317,7 @@ function ns.EraseOwn(id)
         if ns.db.outbox[i].id == id then table.remove(ns.db.outbox, i) end
     end
     ns.RemoveEntry(e)
+    enforceAuthorCap(e.author)
     ns.db.hidden[id] = nil
     ns.Fire("DATA_CHANGED", e.map)
     if unsent then return "local" end
