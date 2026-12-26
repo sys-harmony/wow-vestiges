@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.1 (2026-12-26)
 
 - A real vestige set aside because of copies passed on under its author's name is shared with other players again once those copies are gone. Until now it never was.
 
